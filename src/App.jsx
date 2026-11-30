@@ -5,6 +5,7 @@ import BrandPhilosophy from './components/brand/BrandPhilosophy.jsx'
 import Experience from './components/Experience.jsx'
 import Itinerary from './components/Itinerary.jsx'
 import StayTravel from './components/StayTravel.jsx'
+import BlogsSection from './components/BlogsSection.jsx'
 import PriceParticipation from './components/PriceParticipation.jsx'
 import EnquirySection from './components/EnquirySection.jsx'
 import EnquiryModal from './components/form/EnquiryModal.jsx'
@@ -64,7 +65,10 @@ export default function App() {
         {/* Section 05: Stay, Food & Travel */}
         <StayTravel />
 
-        {/* Section 06: Price & Participation (Single ₹26,999 / Double ₹17,999, Health Notice, 4 FAQs) */}
+        {/* Section 06: The Koovalam Journal (Blogs) */}
+        <BlogsSection />
+
+        {/* Section 07: Price & Participation (Single ₹26,999 / Double ₹17,999, Health Notice, 4 FAQs) */}
         <PriceParticipation />
 
         {/* Section 07: Enquiry & Registration (Primary Conversion Engine) */}

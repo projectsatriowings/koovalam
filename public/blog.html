@@ -12,24 +12,29 @@
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png?v=3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
   <style>
     :root {
       --deep-forest: #102C24;
       --primary-forest: #16382C;
+      --botanical-green: #3F5E4B;
       --warm-ivory: #F7F4EC;
+      --warm-cream: #F5F0E5;
       --bg-canvas: #FAF8F3;
       --card-bg: #FFFFFF;
-      --text-main: #202A24;
+      --text-main: #27342B;
       --text-muted: #536257;
+      --antique-gold: #B69A61;
+      --antique-gold-soft: #D5C299;
       --antique-brass: #BCA369;
       --brass-dark: #8E733F;
-      --line-subtle: rgba(16, 44, 36, 0.08);
-      --line-card: rgba(16, 44, 36, 0.09);
-      --radius-sm: 6px;
-      --radius-md: 12px;
-      --radius-lg: 18px;
-      --header-h: 80px;
+      --line-subtle: rgba(182, 154, 97, 0.22);
+      --line-card: rgba(16, 44, 36, 0.08);
+      --radius-xs: 2px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 14px;
+      --header-h: 74px;
       --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
       --transition-normal: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -40,12 +45,12 @@
       font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--bg-canvas);
       color: var(--text-main);
-      line-height: 1.7;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       padding-top: var(--header-h);
     }
 
-    /* ── Shared Header (Exact match with Main Website) ── */
+    /* ── Shared Header ── */
     .header {
       position: fixed;
       inset: 0 0 auto;
@@ -60,7 +65,7 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line-subtle);
-      box-shadow: 0 4px 20px rgba(16, 44, 36, 0.06);
+      box-shadow: 0 2px 14px rgba(16, 44, 36, 0.04);
     }
 
     .wrap {
@@ -78,15 +83,13 @@
       display: inline-flex;
       align-items: center;
       text-decoration: none;
-      transition: opacity var(--transition-fast), transform var(--transition-fast);
+      transition: opacity var(--transition-fast);
     }
-    .header-logo-link:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
-    }
+    .header-logo-link:hover { opacity: 0.9; }
     .header-logo-img {
-      height: 50px;
+      height: 46px;
       width: auto;
+      max-height: 46px;
       display: block;
       object-fit: contain;
     }
@@ -126,7 +129,7 @@
       left: 0;
       width: 0;
       height: 2px;
-      background: var(--antique-brass);
+      background: var(--antique-gold);
       transition: width var(--transition-normal);
     }
 
@@ -136,7 +139,7 @@
     }
 
     .nav-link.nav-link-active {
-      color: var(--antique-brass);
+      color: var(--brass-dark);
     }
 
     .header-actions {
@@ -153,20 +156,20 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 11px 22px;
+      padding: 10px 20px;
       border-radius: var(--radius-sm);
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       transition: all var(--transition-fast);
-      box-shadow: 0 4px 12px rgba(16, 44, 36, 0.15);
+      box-shadow: 0 4px 12px rgba(16, 44, 36, 0.12);
     }
 
     .header-cta:hover {
-      background: #183E33;
+      background: var(--primary-forest);
+      color: #FFFFFF;
       transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(16, 44, 36, 0.22);
     }
 
     /* Mobile Hamburger */
@@ -176,8 +179,8 @@
       justify-content: center;
       align-items: center;
       gap: 5px;
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       background: transparent;
       border: 1px solid var(--line-subtle);
       border-radius: var(--radius-sm);
@@ -191,7 +194,6 @@
       height: 2px;
       background-color: currentColor;
       border-radius: 1px;
-      transition: transform var(--transition-fast), opacity var(--transition-fast);
     }
 
     /* Mobile Drawer */
@@ -199,7 +201,7 @@
       position: fixed;
       top: 0;
       right: -100%;
-      width: min(360px, 86vw);
+      width: min(340px, 86vw);
       height: 100vh;
       height: 100dvh;
       background: #FFFFFF;
@@ -213,9 +215,7 @@
       overflow-y: auto;
     }
 
-    .mobile-drawer.open {
-      right: 0;
-    }
+    .mobile-drawer.open { right: 0; }
 
     .drawer-backdrop {
       position: fixed;
@@ -247,54 +247,44 @@
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--antique-brass);
+      color: var(--antique-gold);
     }
 
     .drawer-close {
-      background: rgba(16, 44, 36, 0.05);
+      background: transparent;
       border: none;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
+      font-size: 1.5rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       color: var(--deep-forest);
     }
 
-    .drawer-links {
+    .drawer-nav {
       display: flex;
       flex-direction: column;
       gap: 16px;
+      margin-bottom: auto;
     }
 
-    .drawer-links a {
+    .drawer-link {
+      font-family: 'DM Sans', sans-serif;
       font-size: 1.05rem;
       font-weight: 600;
       color: var(--deep-forest);
       text-decoration: none;
       padding: 6px 0;
-      border-bottom: 1px solid rgba(16, 44, 36, 0.04);
     }
 
-    .drawer-links a.active {
-      color: var(--antique-brass);
-    }
-
-    .drawer-footer {
-      border-top: 1px solid var(--line-subtle);
-      padding-top: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .drawer-link.active {
+      color: var(--brass-dark);
+      font-weight: 700;
     }
 
     .drawer-cta {
+      margin-top: 24px;
       background: var(--deep-forest);
-      color: #FFFFFF;
-      text-align: center;
+      color: var(--warm-ivory);
       padding: 12px;
+      text-align: center;
       border-radius: var(--radius-sm);
       font-weight: 700;
       font-size: 0.85rem;
@@ -303,101 +293,86 @@
       text-decoration: none;
     }
 
-    /* ── Journal Hero Header ── */
-    .journal-hero {
-      position: relative;
-      background: linear-gradient(180deg, #F5F1E6 0%, #FAF8F3 100%);
-      padding: 4.5rem 1.5rem 2.5rem;
-      border-bottom: 1px solid var(--line-subtle);
+    /* ── Compact Header & Toolbar (Articles visible immediately) ── */
+    .journal-masthead {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.75rem 1.5rem 0.5rem;
       text-align: center;
     }
 
-    .journal-hero-inner {
-      max-width: 860px;
-      margin: 0 auto;
-    }
-
-    .journal-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--brass-dark);
-      background: rgba(188, 163, 105, 0.12);
-      border: 1px solid rgba(188, 163, 105, 0.28);
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 1.25rem;
-    }
-
-    h1.journal-title {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(2rem, 3.8vw, 3rem);
-      font-weight: 700;
-      line-height: 1.22;
-      color: var(--deep-forest);
-      margin-bottom: 0.85rem;
-      letter-spacing: 0.02em;
-    }
-
-    h2.journal-subtitle {
+    .journal-masthead h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(1.22rem, 2.2vw, 1.6rem);
-      font-weight: 400;
+      font-size: clamp(1.85rem, 3.2vw, 2.4rem);
+      font-weight: 600;
+      color: var(--deep-forest);
+      line-height: 1.18;
+      margin-bottom: 0.35rem;
+      letter-spacing: -0.01em;
+    }
+
+    .journal-masthead h1 em {
       font-style: italic;
-      line-height: 1.4;
       color: var(--brass-dark);
-      margin-bottom: 1.2rem;
+      font-weight: 400;
     }
 
-    .journal-lead {
-      font-size: 1rem;
-      line-height: 1.75;
+    .journal-masthead p {
+      font-size: 0.95rem;
       color: var(--text-muted);
-      max-width: 680px;
-      margin: 0 auto 2rem;
+      max-width: 620px;
+      margin: 0 auto;
+      line-height: 1.55;
     }
 
-    /* ── Category Filter & Search Bar ── */
-    .journal-controls {
-      max-width: 1140px;
-      margin: -1.5rem auto 3rem;
+    /* Toolbar: Filters + Compact Search */
+    .journal-toolbar {
+      max-width: 1200px;
+      margin: 0.75rem auto 1.75rem;
       padding: 0 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-      align-items: center;
-    }
-
-    .filter-pills-bar {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .filter-pills-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       flex-wrap: wrap;
       background: #FFFFFF;
-      padding: 6px;
+      padding: 5px;
       border-radius: 999px;
-      border: 1px solid var(--line-card);
-      box-shadow: 0 4px 16px rgba(16, 44, 36, 0.04);
+      border: 1px solid var(--line-subtle);
+      box-shadow: 0 2px 10px rgba(16, 44, 36, 0.03);
     }
 
     .filter-pill {
       background: transparent;
       color: var(--text-muted);
-      border: none;
-      padding: 8px 18px;
+      border: 1px solid transparent;
+      padding: 7px 15px;
       border-radius: 999px;
       font-family: 'DM Sans', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       transition: all var(--transition-fast);
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .filter-pill .pill-count {
+      font-size: 0.72rem;
+      opacity: 0.75;
+      font-weight: 500;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: rgba(16, 44, 36, 0.06);
     }
 
     .filter-pill:hover {
@@ -408,191 +383,162 @@
     .filter-pill.active {
       background: var(--deep-forest);
       color: var(--warm-ivory);
+      border-color: var(--deep-forest);
       box-shadow: 0 2px 8px rgba(16, 44, 36, 0.18);
     }
 
+    .filter-pill.active .pill-count {
+      background: rgba(247, 244, 236, 0.2);
+      color: #FFFFFF;
+    }
+
     .search-box-wrap {
-      width: 100%;
-      max-width: 520px;
       position: relative;
+      width: 260px;
     }
 
     .search-icon-svg {
       position: absolute;
-      left: 16px;
+      left: 14px;
       top: 50%;
       transform: translateY(-50%);
-      color: #8C9990;
+      color: var(--antique-gold);
       pointer-events: none;
     }
 
     .search-input {
       width: 100%;
-      padding: 12px 18px 12px 44px;
+      padding: 9px 36px 9px 38px;
       background: #FFFFFF;
-      border: 1px solid var(--line-card);
+      border: 1px solid var(--line-subtle);
       border-radius: 999px;
       font-family: 'DM Sans', sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.85rem;
       color: var(--text-main);
       outline: none;
-      box-shadow: 0 2px 10px rgba(16, 44, 36, 0.03);
+      box-shadow: 0 2px 8px rgba(16, 44, 36, 0.02);
       transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
     }
 
     .search-input:focus {
-      border-color: var(--antique-brass);
-      box-shadow: 0 0 0 3px rgba(188, 163, 105, 0.18);
+      border-color: var(--antique-gold);
+      box-shadow: 0 0 0 3px rgba(182, 154, 97, 0.18);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.1rem;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
     }
 
     /* ── Main Layout Container ── */
     main.journal-main {
-      max-width: 1140px;
-      margin: 0 auto 5rem;
+      max-width: 1200px;
+      margin: 0 auto 4.5rem;
       padding: 0 1.5rem;
     }
 
-    /* ── Lead Featured Article Card ── */
-    .featured-card {
-      background: #FFFFFF;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--line-card);
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      margin-bottom: 3.5rem;
-      box-shadow: 0 10px 30px rgba(16, 44, 36, 0.04);
-      transition: transform var(--transition-normal), box-shadow var(--transition-normal);
-    }
-
-    .featured-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 16px 40px rgba(16, 44, 36, 0.08);
-    }
-
-    .featured-media {
-      position: relative;
-      min-height: 340px;
-      overflow: hidden;
-      background: var(--deep-forest);
-    }
-
-    .featured-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.6s ease;
-    }
-
-    .featured-card:hover .featured-media img {
-      transform: scale(1.04);
-    }
-
-    .featured-info {
-      padding: 2.75rem 2.25rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .badge-tag {
-      align-self: flex-start;
-      display: inline-block;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--brass-dark);
-      background: rgba(188, 163, 105, 0.14);
-      padding: 4px 10px;
-      border-radius: 4px;
-      margin-bottom: 1rem;
-    }
-
-    .featured-info h3 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.55rem;
-      color: var(--deep-forest);
-      line-height: 1.32;
-      margin-bottom: 0.85rem;
-    }
-
-    .meta-row {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 1.1rem;
-    }
-
-    .meta-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .article-snippet {
-      font-size: 0.95rem;
-      line-height: 1.7;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
-    }
-
-    .btn-read-story {
-      align-self: flex-start;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: transparent;
-      border: none;
-      color: var(--deep-forest);
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 700;
-      font-size: 0.88rem;
-      letter-spacing: 0.02em;
-      border-bottom: 2px solid var(--antique-brass);
-      padding-bottom: 3px;
-      cursor: pointer;
-      transition: color var(--transition-fast), border-color var(--transition-fast);
-    }
-
-    .btn-read-story:hover {
-      color: var(--brass-dark);
-      border-color: var(--deep-forest);
-    }
-
-    /* ── Articles Grid ── */
+    /* ── Articles Grid (Directly visible above fold) ── */
     .articles-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 2rem;
       margin-bottom: 4rem;
     }
 
+    @keyframes cardEntrance {
+      0% {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     .article-card {
+      position: relative;
       background: #FFFFFF;
-      border: 1px solid var(--line-card);
-      border-radius: var(--radius-md);
+      border: 1px solid rgba(182, 154, 97, 0.22);
+      border-radius: 12px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 4px 16px rgba(16, 44, 36, 0.03);
-      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+      box-shadow: 0 4px 20px -2px rgba(16, 44, 36, 0.04), 0 2px 6px -1px rgba(0, 0, 0, 0.02);
+      cursor: pointer;
+      isolation: isolate;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.3s ease;
+      animation: cardEntrance 0.65s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+
+    .article-card:nth-child(1) { animation-delay: 0.04s; }
+    .article-card:nth-child(2) { animation-delay: 0.10s; }
+    .article-card:nth-child(3) { animation-delay: 0.16s; }
+    .article-card:nth-child(4) { animation-delay: 0.22s; }
+    .article-card:nth-child(5) { animation-delay: 0.28s; }
+    .article-card:nth-child(6) { animation-delay: 0.34s; }
+    .article-card:nth-child(7) { animation-delay: 0.40s; }
+
+    /* Top gold shimmer accent hairline */
+    .article-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, rgba(182, 154, 97, 0.8), rgba(213, 194, 153, 0.95), rgba(182, 154, 97, 0.8), transparent);
+      opacity: 0;
+      transform: scaleX(0.2);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 5;
     }
 
     .article-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 28px rgba(16, 44, 36, 0.08);
+      transform: translateY(-8px);
+      box-shadow: 0 22px 42px -10px rgba(16, 44, 36, 0.12), 0 8px 18px -4px rgba(182, 154, 97, 0.16);
+      border-color: rgba(182, 154, 97, 0.5);
+    }
+
+    .article-card:hover::before {
+      opacity: 1;
+      transform: scaleX(1);
     }
 
     .card-media {
-      height: 215px;
       position: relative;
+      aspect-ratio: 16 / 10.5;
       overflow: hidden;
       background: var(--deep-forest);
+    }
+
+    .card-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 44, 36, 0.05) 0%, rgba(16, 44, 36, 0.0) 40%, rgba(16, 44, 36, 0.42) 100%);
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      z-index: 1;
+    }
+
+    .article-card:hover .card-media::after {
+      opacity: 0.6;
     }
 
     .card-media img {
@@ -600,43 +546,290 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.5s ease;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+      filter: brightness(0.98);
     }
 
     .article-card:hover .card-media img {
-      transform: scale(1.05);
+      transform: scale(1.08);
+      filter: brightness(1.03);
+    }
+
+    .card-floating-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      background: rgba(250, 248, 243, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--deep-forest);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      border: 1px solid rgba(182, 154, 97, 0.32);
+      box-shadow: 0 4px 14px rgba(16, 44, 36, 0.1);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 2;
+      transition: transform 0.35s ease, background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card-floating-badge::before {
+      content: '✦';
+      color: var(--antique-gold);
+      font-size: 0.6rem;
+      line-height: 1;
+    }
+
+    .article-card:hover .card-floating-badge {
+      transform: translateY(-2px);
+      background: #FFFFFF;
+      border-color: var(--antique-gold);
+      box-shadow: 0 6px 18px rgba(16, 44, 36, 0.14);
+    }
+
+    .card-read-tag {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(16, 44, 36, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #FAF8F3;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      z-index: 2;
+      transition: background 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card-read-tag svg {
+      color: var(--antique-gold-soft);
+    }
+
+    .article-card:hover .card-read-tag {
+      background: rgba(16, 44, 36, 0.88);
+      border-color: rgba(182, 154, 97, 0.4);
+      transform: translateY(2px);
     }
 
     .card-content {
-      padding: 1.75rem 1.6rem;
+      padding: 1.6rem 1.5rem 1.4rem;
       display: flex;
       flex-direction: column;
       flex: 1;
+      background: #FFFFFF;
     }
 
-    .card-content h3 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.24rem;
-      color: var(--deep-forest);
-      line-height: 1.35;
+    .card-meta-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--antique-gold);
       margin-bottom: 0.75rem;
+    }
+
+    .meta-source {
+      color: var(--antique-gold);
+    }
+
+    .meta-edition {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .meta-dot {
+      color: var(--antique-gold-soft);
+      font-size: 0.65rem;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.42rem;
+      font-weight: 600;
+      color: var(--deep-forest);
+      line-height: 1.28;
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.015em;
+      transition: color 0.3s ease;
+    }
+
+    .article-card:hover .card-title {
+      color: #164032;
     }
 
     .card-content .article-snippet {
       flex: 1;
       font-size: 0.92rem;
+      line-height: 1.7;
+      color: #4b5850;
       margin-bottom: 1.35rem;
+    }
+
+    .card-footer-action {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(182, 154, 97, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-read-story {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .btn-read-text {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.84rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--deep-forest);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .btn-read-text::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 100%;
+      height: 1.5px;
+      background: var(--antique-gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .article-card:hover .btn-read-text::after {
+      transform: scaleX(1);
+    }
+
+    .article-card:hover .btn-read-text {
+      color: var(--brass-dark);
+    }
+
+    .read-arrow-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(247, 244, 236, 0.9);
+      border: 1px solid rgba(182, 154, 97, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--deep-forest);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      flex-shrink: 0;
+    }
+
+    .read-arrow-circle svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      color: currentColor;
+    }
+
+    .article-card:hover .read-arrow-circle {
+      background: var(--deep-forest);
+      border-color: var(--deep-forest);
+      color: #FAF8F3;
+      transform: translateX(4px);
+      box-shadow: 0 4px 12px rgba(16, 44, 36, 0.22);
+    }
+
+    .article-card:hover .read-arrow-circle svg {
+      transform: translateX(2px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .article-card {
+        animation: none !important;
+        transition: none !important;
+      }
+      .article-card:hover {
+        transform: none !important;
+      }
+      .article-card .card-media img,
+      .article-card .read-arrow-circle,
+      .article-card .card-floating-badge,
+      .article-card .btn-read-text::after,
+      .article-card::before {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+
+    /* ── Empty State ── */
+    .no-results-box {
+      display: none;
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--line-subtle);
+      margin-bottom: 3rem;
+    }
+
+    .no-results-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.6rem;
+      color: var(--deep-forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .no-results-lead {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .btn-reset-filters {
+      background: var(--deep-forest);
+      color: var(--warm-ivory);
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
     }
 
     /* ── Wayanad Retreat Invitation Banner ── */
     .retreat-cta-card {
-      background: linear-gradient(135deg, #102C24 0%, #173D32 100%);
+      background: linear-gradient(135deg, #0E261F 0%, #173D32 100%);
       color: #FFFFFF;
       border-radius: var(--radius-md);
-      padding: 3.5rem 2rem;
+      padding: 3.25rem 2rem;
       text-align: center;
-      border: 1px solid var(--antique-brass);
-      box-shadow: 0 16px 40px rgba(16, 44, 36, 0.12);
+      border: 1px solid var(--antique-gold);
+      box-shadow: 0 16px 40px rgba(16, 44, 36, 0.14);
       position: relative;
       overflow: hidden;
     }
@@ -646,35 +839,50 @@
       position: absolute;
       top: -50%;
       right: -20%;
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(188, 163, 105, 0.12) 0%, transparent 70%);
+      width: 440px;
+      height: 440px;
+      background: radial-gradient(circle, rgba(182, 154, 97, 0.14) 0%, transparent 70%);
       pointer-events: none;
     }
 
     .cta-eyebrow {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--antique-brass);
+      color: var(--antique-gold-soft);
       margin-bottom: 0.75rem;
     }
 
-    .retreat-cta-card h3 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.6rem, 3vw, 2.1rem);
+    .cta-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      font-weight: 600;
       color: #FFFFFF;
       margin-bottom: 0.85rem;
-      line-height: 1.28;
+      line-height: 1.22;
     }
 
-    .retreat-cta-card p {
-      max-width: 640px;
-      margin: 0 auto 2rem;
+    .cta-lead {
+      max-width: 680px;
+      margin: 0 auto 1.5rem;
       color: rgba(247, 244, 236, 0.88);
       font-size: 0.98rem;
       line-height: 1.7;
+    }
+
+    .cta-date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(247, 244, 236, 0.1);
+      border: 1px solid rgba(182, 154, 97, 0.35);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--antique-gold-soft);
+      margin-bottom: 1.75rem;
+      font-weight: 600;
     }
 
     .cta-btn-group {
@@ -685,25 +893,25 @@
     }
 
     .btn-cta-gold {
-      background: var(--antique-brass);
+      background: var(--antique-gold);
       color: var(--deep-forest);
       font-family: 'DM Sans', sans-serif;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       letter-spacing: 0.04em;
-      padding: 13px 26px;
+      padding: 12px 24px;
       border-radius: var(--radius-sm);
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       transition: all var(--transition-fast);
-      box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
     }
 
     .btn-cta-gold:hover {
-      background: #D1B87D;
-      transform: translateY(-1px);
+      background: #C7AD76;
+      transform: translateY(-2px);
     }
 
     .btn-cta-ghost {
@@ -711,9 +919,9 @@
       color: var(--warm-ivory);
       border: 1px solid rgba(247, 244, 236, 0.35);
       font-family: 'DM Sans', sans-serif;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      padding: 13px 26px;
+      padding: 12px 24px;
       border-radius: var(--radius-sm);
       text-decoration: none;
       display: inline-flex;
@@ -723,18 +931,18 @@
     }
 
     .btn-cta-ghost:hover {
-      background: rgba(247, 244, 236, 0.16);
+      background: rgba(247, 244, 236, 0.18);
       border-color: var(--warm-ivory);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
 
     /* ── Modal Story Reader ── */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(10, 26, 18, 0.82);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(10, 26, 18, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       z-index: 1000;
       display: none;
       align-items: center;
@@ -749,14 +957,32 @@
     .modal-dialog {
       background: #FFFFFF;
       width: 100%;
-      max-width: 780px;
-      max-height: 90vh;
+      max-width: 800px;
+      max-height: 88vh;
       overflow-y: auto;
       border-radius: var(--radius-md);
-      padding: 2.75rem 2.5rem;
+      padding: 2.75rem 2.5rem 2.25rem;
       position: relative;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
-      border: 1px solid var(--line-card);
+      box-shadow: 0 28px 70px rgba(0,0,0,0.38);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .modal-progress-wrap {
+      position: sticky;
+      top: -2.75rem;
+      left: 0;
+      right: 0;
+      margin: -2.75rem -2.5rem 1.75rem;
+      height: 3px;
+      background: rgba(16, 44, 36, 0.08);
+      z-index: 15;
+    }
+
+    .modal-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--antique-gold);
+      transition: width 0.1s ease;
     }
 
     .modal-close-btn {
@@ -764,7 +990,7 @@
       top: 1.25rem;
       right: 1.25rem;
       background: rgba(16, 44, 36, 0.06);
-      border: none;
+      border: 1px solid var(--line-subtle);
       width: 36px;
       height: 36px;
       border-radius: 50%;
@@ -773,199 +999,347 @@
       align-items: center;
       justify-content: center;
       color: var(--deep-forest);
-      font-size: 1.25rem;
-      transition: background var(--transition-fast);
+      transition: all var(--transition-fast);
+      z-index: 20;
     }
 
     .modal-close-btn:hover {
-      background: rgba(16, 44, 36, 0.12);
+      background: var(--deep-forest);
+      color: var(--warm-ivory);
+      transform: rotate(90deg);
     }
 
-    .modal-dialog h3 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.6rem;
+    .modal-article-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 0.85rem;
+    }
+
+    .badge-tag {
+      display: inline-block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass-dark);
+      background: rgba(182, 154, 97, 0.12);
+      padding: 4px 10px;
+      border-radius: var(--radius-xs);
+      border: 1px solid rgba(182, 154, 97, 0.25);
+    }
+
+    .modal-read-time {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .modal-article-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.85rem, 3.2vw, 2.35rem);
+      font-weight: 600;
       color: var(--deep-forest);
-      line-height: 1.32;
+      line-height: 1.22;
       margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
     }
 
-    .modal-dialog p {
-      margin-bottom: 1.2rem;
+    .modal-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--line-subtle);
+      padding-bottom: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .modal-hero-media {
+      margin-bottom: 1.75rem;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      max-height: 300px;
+      background: var(--deep-forest);
+    }
+
+    .modal-hero-media img {
+      width: 100%;
+      height: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-article-body {
+      font-size: 1.02rem;
       line-height: 1.8;
-      color: #38423B;
-      font-size: 1rem;
+      color: #27342B;
     }
 
-    .modal-dialog ul {
-      margin: 1rem 0 1.5rem 1.5rem;
+    .modal-article-body > p:first-of-type::first-letter {
+      float: left;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 3.2rem;
+      line-height: 0.8;
+      font-weight: 700;
+      color: var(--antique-gold);
+      padding-right: 6px;
+      margin-right: 2px;
+      padding-top: 4px;
+    }
+
+    .modal-article-body p {
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-article-body ul {
+      margin: 1.25rem 0 1.5rem;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .modal-article-body li {
+      position: relative;
+      padding-left: 1.4rem;
+      margin-bottom: 0.65rem;
+      line-height: 1.7;
       color: #38423B;
     }
 
-    .modal-dialog li {
-      margin-bottom: 0.5rem;
+    .modal-article-body li::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--antique-gold);
+      font-size: 0.65rem;
     }
 
     .quote-box {
-      border-left: 3px solid var(--antique-brass);
-      padding: 1rem 1.4rem;
+      border-left: 3px solid var(--antique-gold);
+      padding: 1.1rem 1.5rem;
       background: #F7F4EC;
-      border-radius: 0 6px 6px 0;
-      margin: 1.5rem 0;
+      border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+      margin: 1.6rem 0;
       font-style: italic;
       color: var(--deep-forest);
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
+      line-height: 1.55;
     }
 
-    /* ── Shared Footer (Exact match with Main Website) ── */
+    .modal-retreat-box {
+      margin-top: 2.5rem;
+      padding: 1.35rem 1.5rem;
+      background: #F8F5EE;
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .modal-retreat-info {
+      max-width: 440px;
+    }
+
+    .modal-retreat-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--antique-gold);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .modal-retreat-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--deep-forest);
+      margin-bottom: 4px;
+    }
+
+    .modal-retreat-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .modal-retreat-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-modal-retreat {
+      background: var(--deep-forest);
+      color: var(--warm-ivory);
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all var(--transition-fast);
+      display: inline-block;
+    }
+
+    .btn-modal-retreat:hover {
+      background: var(--primary-forest);
+    }
+
+    .btn-modal-whatsapp {
+      background: #FFFFFF;
+      color: var(--deep-forest);
+      border: 1px solid var(--line-subtle);
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-decoration: none;
+      transition: all var(--transition-fast);
+      display: inline-block;
+    }
+
+    .btn-modal-whatsapp:hover {
+      background: rgba(16, 44, 36, 0.06);
+    }
+
+    /* ── Shared Footer ── */
     .site-footer {
       background: var(--deep-forest);
       color: #e2ddd0;
-      padding: 4.5rem 1.5rem 2.5rem;
-      border-top: 1px solid rgba(188, 163, 105, 0.3);
+      padding: 4rem 1.5rem 2.25rem;
+      border-top: 1px solid rgba(182, 154, 97, 0.22);
     }
 
     .footer-wrap {
-      max-width: 1240px;
+      max-width: 1200px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 2fr 1.2fr 1.2fr 1.4fr;
+      grid-template-columns: 2fr 1fr 1fr 1.2fr;
       gap: 3rem;
       margin-bottom: 3rem;
     }
 
     .footer-brand-logo {
-      height: 48px;
+      height: 46px;
       width: auto;
-      margin-bottom: 1rem;
-      display: block;
+      margin-bottom: 1.1rem;
     }
 
     .footer-brand-motto {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      color: var(--antique-brass);
-      font-size: 1.1rem;
+      font-size: 1.15rem;
+      color: var(--antique-gold-soft);
       margin-bottom: 0.85rem;
     }
 
     .footer-brand-desc {
-      color: #b2aba0;
       font-size: 0.88rem;
       line-height: 1.65;
+      color: #a8b0a9;
       max-width: 360px;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.1rem;
     }
 
     .footer-location {
-      font-size: 0.82rem;
-      color: var(--warm-ivory);
       display: flex;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 1.25rem;
-    }
-
-    .footer-social-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .footer-social-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: transparent;
-      border: none;
-      padding: 0;
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform var(--transition-fast), filter var(--transition-fast);
-    }
-
-    .footer-social-btn:hover {
-      transform: translateY(-2px) scale(1.08);
-      filter: brightness(1.1);
-    }
-
-    .brand-social-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      overflow: hidden;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-    }
-
-    .brand-social-instagram {
-      background: #d6249f;
-      background-image: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
-    }
-
-    .brand-social-facebook {
-      background: #1877F2;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--antique-gold-soft);
+      font-weight: 500;
     }
 
     .footer-col-title {
       font-family: 'DM Sans', sans-serif;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--antique-brass);
-      margin-bottom: 1.25rem;
+      color: var(--antique-gold);
+      margin-bottom: 1.1rem;
     }
 
-    .footer-links-list {
+    .footer-links {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 9px;
     }
 
-    .footer-links-list a {
-      color: #d1cbc0;
+    .footer-links a {
+      color: #c7cecb;
       text-decoration: none;
       font-size: 0.88rem;
       transition: color var(--transition-fast);
     }
 
-    .footer-links-list a:hover {
-      color: #FFFFFF;
-      text-decoration: underline;
+    .footer-links a:hover { color: var(--warm-ivory); }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: #c7cecb;
+      font-size: 0.86rem;
+      margin-bottom: 10px;
+      line-height: 1.5;
     }
 
-    .footer-whatsapp-btn {
-      display: inline-flex;
+    .footer-contact-item a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .footer-contact-item a:hover { color: var(--antique-gold-soft); }
+
+    .footer-social-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 1rem;
+    }
+
+    .footer-social-link {
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      background: #25D366;
-      color: #0b2e1b;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      padding: 10px 16px;
-      border-radius: 4px;
-      text-decoration: none;
-      margin-top: 1rem;
-      transition: transform var(--transition-fast);
+      width: 34px;
+      height: 34px;
+      background: rgba(247, 244, 236, 0.08);
+      border-radius: 50%;
+      color: var(--warm-ivory);
+      transition: all var(--transition-fast);
     }
 
-    .footer-whatsapp-btn:hover {
-      transform: translateY(-1px);
+    .footer-social-link:hover {
+      background: var(--antique-gold);
+      color: var(--deep-forest);
     }
 
-    .footer-bottom-bar {
-      max-width: 1240px;
+    .footer-bottom {
+      max-width: 1200px;
       margin: 0 auto;
-      padding-top: 2rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 1.75rem;
+      border-top: 1px solid rgba(247, 244, 236, 0.12);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -976,23 +1350,29 @@
     }
 
     /* Responsive */
-    @media (max-width: 960px) {
+    @media (max-width: 1024px) {
+      .articles-grid { grid-template-columns: repeat(2, 1fr); gap: 1.75rem; }
+    }
+
+    @media (max-width: 900px) {
       .header-nav { display: none; }
       .mobile-menu-btn { display: flex; }
-      .featured-card { grid-template-columns: 1fr; }
+      .journal-toolbar { flex-direction: column; align-items: stretch; }
+      .search-box-wrap { width: 100%; }
       .footer-wrap { grid-template-columns: 1fr 1fr; gap: 2rem; }
     }
 
     @media (max-width: 640px) {
+      .articles-grid { grid-template-columns: 1fr; gap: 1.5rem; }
       .footer-wrap { grid-template-columns: 1fr; }
-      .modal-dialog { padding: 2rem 1.5rem; }
-      .journal-controls { margin-top: -1rem; }
-      .filter-pills-bar { border-radius: 12px; }
+      .modal-dialog { padding: 2.25rem 1.25rem 1.5rem; }
+      .modal-progress-wrap { margin: -2.25rem -1.25rem 1.25rem; }
+      .retreat-cta-card { padding: 2.5rem 1.25rem; }
     }
   </style>
 </head>
 <body>
-  <!-- Header & Desktop Navigation (Identical to Main Website) -->
+  <!-- Header & Desktop Navigation -->
   <header class="header header-solid" role="banner">
     <div class="wrap">
       <a href="/#top" aria-label="Koovalam — Return to home" class="header-logo-link">
@@ -1006,15 +1386,19 @@
           <a href="/#experience" class="nav-link"><span class="nav-link-text">Experience</span></a>
           <a href="/#itinerary" class="nav-link"><span class="nav-link-text">Itinerary</span></a>
           <a href="/#stay-travel" class="nav-link"><span class="nav-link-text">Stay &amp; Travel</span></a>
-          <a href="/#price" class="nav-link"><span class="nav-link-text">Investment</span></a>
           <a href="/blogs.html" class="nav-link nav-link-active" aria-current="page"><span class="nav-link-text">Blogs</span></a>
+          <a href="/#price" class="nav-link"><span class="nav-link-text">Investment</span></a>
         </div>
       </nav>
 
-      <!-- Actions -->
+      <!-- Desktop Header CTA Button -->
       <div class="header-actions">
-        <a href="/#enquiry" class="header-cta">Enquire Now</a>
-        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <a href="/#enquiry" class="header-cta" role="button">
+          <span>Enquire Now</span>
+        </a>
+
+        <!-- Mobile Menu Trigger -->
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open mobile navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
           <span class="menu-btn-bar"></span>
           <span class="menu-btn-bar"></span>
           <span class="menu-btn-bar"></span>
@@ -1025,271 +1409,334 @@
 
   <!-- Mobile Navigation Drawer -->
   <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
-  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true">
-    <div>
-      <div class="drawer-top">
-        <span class="drawer-tag">Rooted in Nature · Connected to Soul</span>
-        <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">&times;</button>
-      </div>
-      <div class="drawer-links">
-        <a href="/#philosophy">Philosophy</a>
-        <a href="/#experience">Experience</a>
-        <a href="/#itinerary">Itinerary</a>
-        <a href="/#stay-travel">Stay &amp; Travel</a>
-        <a href="/#price">Investment</a>
-        <a href="/blogs.html" class="active" aria-current="page">Blogs</a>
-      </div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="drawer-top">
+      <span class="drawer-tag">The Koovalam Journal</span>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Close navigation menu">&times;</button>
     </div>
-    <div class="drawer-footer">
-      <a href="/#enquiry" class="drawer-cta">Enquire Now</a>
-      <div class="footer-social-row" style="justify-content: center;">
-        <a href="https://www.instagram.com/_koovalam_/" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="Follow Koovalam on Instagram" aria-label="Koovalam on Instagram">
-          <span class="brand-social-icon brand-social-instagram" style="width: 34px; height: 34px; border-radius: 50%;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#ffffff" stroke-width="2.1"/><circle cx="12" cy="12" r="4.2" stroke="#ffffff" stroke-width="2.1"/><circle cx="16.8" cy="7.2" r="1.15" fill="#ffffff"/></svg>
-          </span>
-        </a>
-        <a href="https://www.facebook.com/profile.php?id=61596928650585" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="Follow Koovalam on Facebook" aria-label="Koovalam on Facebook">
-          <span class="brand-social-icon brand-social-facebook" style="width: 34px; height: 34px; border-radius: 50%;">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="#ffffff"><path d="M15.12 12.4l.43-2.81h-2.7v-1.82c0-.77.38-1.52 1.58-1.52h1.23V3.86s-1.11-.19-2.18-.19c-2.22 0-3.68 1.35-3.68 3.79v2.13H7.3v2.81h2.48V19.2c.5.08 1.01.12 1.53.12s1.03-.04 1.53-.12v-6.8h2.28z"/></svg>
-          </span>
-        </a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Hero Header Section -->
-  <section class="journal-hero">
-    <div class="journal-hero-inner">
-      <div class="journal-eyebrow">✦ KOOVALAM JOURNAL · WISDOM &amp; NATURE.</div>
-      <h1 class="journal-title">The Koovalam Journal — Stories of Nature, Spirit &amp; Slow Living.</h1>
-      <h2 class="journal-subtitle">Reflections, Ayurvedic Wisdom, and Practical Guides for Mindful Living.</h2>
-      <p class="journal-lead">
-        Welcome to the Koovalam Journal. Read our simple guides on natural living, gentle breath, and quiet forest retreats in Wayanad. Learn how to care for your body, calm your mind, and live with peace.
-      </p>
-    </div>
-  </section>
-
-  <!-- Category Filter & Search Row -->
-  <div class="journal-controls">
-    <nav class="filter-pills-bar" role="tablist" aria-label="Story categories">
-      <button type="button" class="filter-pill active" data-category="all" role="tab" aria-selected="true">All Stories</button>
-      <button type="button" class="filter-pill" data-category="ayurveda" role="tab" aria-selected="false">Ayurveda &amp; Food</button>
-      <button type="button" class="filter-pill" data-category="mindfulness" role="tab" aria-selected="false">Mindfulness &amp; Breath</button>
-      <button type="button" class="filter-pill" data-category="nature" role="tab" aria-selected="false">Wayanad &amp; Nature</button>
-      <button type="button" class="filter-pill" data-category="heritage" role="tab" aria-selected="false">Spiritual Heritage</button>
+    <nav class="drawer-nav">
+      <a href="/#philosophy" class="drawer-link">Philosophy</a>
+      <a href="/#experience" class="drawer-link">Experience</a>
+      <a href="/#itinerary" class="drawer-link">Itinerary</a>
+      <a href="/#stay-travel" class="drawer-link">Stay &amp; Travel</a>
+      <a href="/blogs.html" class="drawer-link active">Blogs</a>
+      <a href="/#price" class="drawer-link">Investment</a>
     </nav>
+    <a href="/#enquiry" class="drawer-cta">Enquire for Retreat</a>
+  </aside>
+
+  <!-- Compact Masthead (Articles visible immediately) -->
+  <div class="journal-masthead">
+    <h1>The Koovalam <em>Journal</em></h1>
+    <p>Articles and field notes on Ayurvedic wisdom, gentle yoga, and nature sanctuary living in Wayanad, Kerala.</p>
+  </div>
+
+  <!-- Streamlined Toolbar: Filters + Compact Search -->
+  <div class="journal-toolbar">
+    <nav class="filter-pills-bar" aria-label="Filter essays by topic" role="tablist">
+      <button type="button" class="filter-pill active" data-category="all" role="tab" aria-selected="true">
+        <span>All</span>
+        <span class="pill-count">7</span>
+      </button>
+      <button type="button" class="filter-pill" data-category="nature" role="tab" aria-selected="false">
+        <span>Wayanad &amp; Nature</span>
+        <span class="pill-count">2</span>
+      </button>
+      <button type="button" class="filter-pill" data-category="mindfulness" role="tab" aria-selected="false">
+        <span>Mindfulness &amp; Breath</span>
+        <span class="pill-count">2</span>
+      </button>
+      <button type="button" class="filter-pill" data-category="ayurveda" role="tab" aria-selected="false">
+        <span>Ayurveda &amp; Food</span>
+        <span class="pill-count">2</span>
+      </button>
+      <button type="button" class="filter-pill" data-category="heritage" role="tab" aria-selected="false">
+        <span>Spiritual Heritage</span>
+        <span class="pill-count">1</span>
+      </button>
+    </nav>
+
     <div class="search-box-wrap">
-      <svg class="search-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg class="search-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
-      <input type="text" id="article-search" class="search-input" placeholder="Search by topic, e.g., breath, yoga, Bilva, Wayanad..." aria-label="Search articles" />
+      <input type="text" id="article-search" class="search-input" placeholder="Search stories..." aria-label="Search articles" />
+      <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Clear search input">&times;</button>
     </div>
   </div>
 
-  <!-- Main Content Area -->
+  <!-- Main Content Area: Articles Grid directly visible above the fold -->
   <main class="journal-main" id="main">
-    <!-- Featured Lead Magazine Story -->
-    <article class="featured-card" data-category="ayurveda">
-      <div class="featured-media">
-        <img src="images/bilva-leaves.webp" alt="Sacred Bilva leaves and morning light" width="800" height="500" loading="eager" />
-      </div>
-      <div class="featured-info">
-        <span class="badge-tag">Ayurveda &amp; Symbolism.</span>
-        <h3>The Wisdom of the Sacred Bilva Tree: Balancing Sharira, Manas &amp; Atman.</h3>
-        <div class="meta-row">
-          <span class="meta-item">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-            6 min read.
-          </span>
-          <span class="meta-item">Published: November 2026.</span>
-          <span class="meta-item">Koovalam Sanctuary.</span>
-        </div>
-        <p class="article-snippet">
-          The Bilva leaf has three joined parts. They stand for body, mind, and soul. When you care for all three, you feel peaceful, steady, and whole.
-        </p>
-        <button type="button" class="btn-read-story" data-article-id="art-bilva">
-          Read Full Story &rarr;.
-        </button>
-      </div>
-    </article>
+    <!-- Empty State for Search / Filter -->
+    <div class="no-results-box" id="no-results-state">
+      <h3 class="no-results-title">No articles found</h3>
+      <p class="no-results-lead">Try searching for other topics such as breath, silence, nature, food, or Tirunelli.</p>
+      <button type="button" class="btn-reset-filters" id="btn-reset-filters">Show All Stories</button>
+    </div>
 
-    <!-- Articles Grid -->
+    <!-- Complete Articles Grid -->
     <div class="articles-grid" id="articles-container">
-      <!-- Article 1: Wayanad Nature Immersion -->
+      <!-- Article 1: Sacred Bilva Tree -->
+      <article class="article-card" data-category="ayurveda">
+        <div class="card-media">
+          <img src="images/bilva-leaves.webp" alt="Sacred Bilva leaves bathed in gentle morning mist" width="500" height="320" loading="eager" />
+          <span class="card-floating-badge">Ayurveda &amp; Symbolism</span>
+          <span class="card-read-tag">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            6 min read
+          </span>
+        </div>
+        <div class="card-content">
+          <div class="card-meta-top">
+            <span class="meta-source">Koovalam Sanctuary</span>
+            <span class="meta-dot">&bull;</span>
+            <span class="meta-edition">Issue No. 01</span>
+          </div>
+          <h2 class="card-title">The Wisdom of the Sacred Bilva Tree: Balancing Sharira, Manas &amp; Atman</h2>
+          <p class="article-snippet">
+            The Bilva leaf's three joined leaflets symbolize body, mind, and spirit. Caring for all three in equal measure brings steady peace and radiant vitality.
+          </p>
+          <div class="card-footer-action">
+            <div class="btn-read-story" data-article-id="art-bilva">
+              <span class="btn-read-text">Read Full Story</span>
+              <span class="read-arrow-circle" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 2: Wayanad Nature Immersion -->
       <article class="article-card" data-category="nature">
         <div class="card-media">
           <img src="images/tea-plantation-walk.jpg" alt="Misty green tea gardens in Wayanad hills" width="500" height="320" loading="lazy" />
+          <span class="card-floating-badge">Wayanad &amp; Nature</span>
+          <span class="card-read-tag">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            5 min read
+          </span>
         </div>
         <div class="card-content">
-          <span class="badge-tag">Wayanad &amp; Nature.</span>
-          <h3>Finding Silence in the Mist: Healing Digital Fatigue in Wayanad.</h3>
-          <div class="meta-row">
-            <span class="meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              5 min read.
-            </span>
-            <span class="meta-item">Nature Living.</span>
+          <div class="card-meta-top">
+            <span class="meta-source">Nature Living</span>
+            <span class="meta-dot">&bull;</span>
+            <span class="meta-edition">Field Notes</span>
           </div>
+          <h2 class="card-title">Finding Silence in the Mist: Healing Digital Fatigue in Wayanad</h2>
           <p class="article-snippet">
-            Daily screens and rush make us tired. A calm retreat in Wayanad helps you slow down. Walk on green trails and breathe clean forest air.
+            Constant alerts and screens tire our nervous system. A gentle sanctuary stay in Wayanad invites you to step onto misty trails and rediscover mental calm.
           </p>
-          <button type="button" class="btn-read-story" data-article-id="art-nature">
-            Read Full Story &rarr;.
-          </button>
+          <div class="card-footer-action">
+            <div class="btn-read-story" data-article-id="art-nature">
+              <span class="btn-read-text">Read Full Story</span>
+              <span class="read-arrow-circle" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </span>
+            </div>
+          </div>
         </div>
       </article>
 
-      <!-- Article 2: Pranayama & Gentle Yoga -->
+      <!-- Article 3: Pranayama & Gentle Yoga -->
       <article class="article-card" data-category="mindfulness">
         <div class="card-media">
           <img src="images/practice-pranayama.webp" alt="Quiet morning breathwork overlooking lush Kerala hills" width="500" height="320" loading="lazy" />
+          <span class="card-floating-badge">Mindfulness &amp; Breath</span>
+          <span class="card-read-tag">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            4 min read
+          </span>
         </div>
         <div class="card-content">
-          <span class="badge-tag">Mindfulness &amp; Breath.</span>
-          <h3>The Power of Gentle Breathing: Why Slow Pranayama Calms the Modern Heart.</h3>
-          <div class="meta-row">
-            <span class="meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              4 min read.
-            </span>
-            <span class="meta-item">Daily Practice.</span>
+          <div class="card-meta-top">
+            <span class="meta-source">Daily Practice</span>
+            <span class="meta-dot">&bull;</span>
+            <span class="meta-edition">Pranayama</span>
           </div>
+          <h2 class="card-title">The Power of Gentle Breathing: Why Slow Pranayama Calms the Modern Heart</h2>
           <p class="article-snippet">
-            You do not need hard poses to practice yoga. Slow, steady breathing calms the heart. Practice simple morning breath to feel fresh all day.
+            Authentic yoga starts in the cadence of the breath. Three classical pranayama flows that settle the vagus nerve and anchor the racing mind.
           </p>
-          <button type="button" class="btn-read-story" data-article-id="art-breath">
-            Read Full Story &rarr;.
-          </button>
+          <div class="card-footer-action">
+            <div class="btn-read-story" data-article-id="art-breath">
+              <span class="btn-read-text">Read Full Story</span>
+              <span class="read-arrow-circle" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </span>
+            </div>
+          </div>
         </div>
       </article>
 
-      <!-- Article 3: Ancient Heritage & Temple Walk -->
+      <!-- Article 4: Ancient Heritage & Temple Walk -->
       <article class="article-card" data-category="heritage">
         <div class="card-media">
           <img src="images/tirunelli-valley.jpg" alt="Ancient stone pillars and green valley surrounding Tirunelli Temple" width="500" height="320" loading="lazy" />
+          <span class="card-floating-badge">Spiritual Heritage</span>
+          <span class="card-read-tag">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            6 min read
+          </span>
         </div>
         <div class="card-content">
-          <span class="badge-tag">Spiritual Heritage.</span>
-          <h3>Morning at Tirunelli: Ancient Stone Pillars and Sacred Mountain Streams.</h3>
-          <div class="meta-row">
-            <span class="meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              6 min read.
-            </span>
-            <span class="meta-item">Kerala Culture.</span>
+          <div class="card-meta-top">
+            <span class="meta-source">Kerala Culture</span>
+            <span class="meta-dot">&bull;</span>
+            <span class="meta-edition">Ancient Lore</span>
           </div>
+          <h2 class="card-title">Morning at Tirunelli: Ancient Stone Pillars and Sacred Mountain Streams</h2>
           <p class="article-snippet">
-            Ancient Tirunelli Temple rests beneath green hills. Clean mountain streams flow past old stone pillars. Walking here at dawn brings quiet joy.
+            Resting beneath the green Brahmagiri hills, Tirunelli's weathered granite columns and sacred Papanasini stream offer a sanctuary of timeless spiritual calm.
           </p>
-          <button type="button" class="btn-read-story" data-article-id="art-heritage">
-            Read Full Story &rarr;.
-          </button>
+          <div class="card-footer-action">
+            <div class="btn-read-story" data-article-id="art-heritage">
+              <span class="btn-read-text">Read Full Story</span>
+              <span class="read-arrow-circle" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </span>
+            </div>
+          </div>
         </div>
       </article>
 
-      <!-- Article 4: Sattvic Food & Cooking -->
+      <!-- Article 5: Sattvic Food & Cooking -->
       <article class="article-card" data-category="ayurveda">
         <div class="card-media">
           <img src="images/included-meals.jpg" alt="Wholesome Kerala vegetarian meals served on natural banana leaf" width="500" height="320" loading="lazy" />
+          <span class="card-floating-badge">Ayurveda &amp; Food</span>
+          <span class="card-read-tag">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            5 min read
+          </span>
         </div>
         <div class="card-content">
-          <span class="badge-tag">Ayurveda &amp; Food.</span>
-          <h3>The Sattvic Kitchen: Nourishing the Body with Fresh Local Kerala Produce.</h3>
-          <div class="meta-row">
-            <span class="meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              5 min read.
-            </span>
-            <span class="meta-item">Holistic Nutrition.</span>
+          <div class="card-meta-top">
+            <span class="meta-source">Holistic Nutrition</span>
+            <span class="meta-dot">&bull;</span>
+            <span class="meta-edition">Farm to Table</span>
           </div>
+          <h2 class="card-title">The Sattvic Kitchen: Nourishing the Body with Fresh Local Kerala Produce</h2>
           <p class="article-snippet">
-            Good food brings clear thoughts and easy digestion. We cook fresh vegetarian meals with local farm produce and mild spices. Every meal feels light.
+            Ayurvedic cuisine emphasizes natural vitality. Fresh farm vegetables, hand-pressed coconut milk, and gentle spices bring light, effortless digestion.
           </p>
-          <button type="button" class="btn-read-story" data-article-id="art-food">
-            Read Full Story &rarr;.
-          </button>
+          <div class="card-footer-action">
+            <div class="btn-read-story" data-article-id="art-food">
+              <span class="btn-read-text">Read Full Story</span>
+              <span class="read-arrow-circle" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </span>
+            </div>
+          </div>
         </div>
       </article>
 
-      <!-- Article 5: Guided Rest & Yoga Nidra -->
+      <!-- Article 6: Guided Rest & Yoga Nidra -->
       <article class="article-card" data-category="mindfulness">
         <div class="card-media">
           <img src="images/practice-yoga-nidra.webp" alt="Quiet relaxation deck under the Kerala forest canopy" width="500" height="320" loading="lazy" />
+          <span class="card-floating-badge">Mindfulness &amp; Breath</span>
+          <span class="card-read-tag">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            4 min read
+          </span>
         </div>
         <div class="card-content">
-          <span class="badge-tag">Mindfulness &amp; Breath.</span>
-          <h3>Yoga Nidra: The Art of Conscious Deep Sleep for Physical Regeneration.</h3>
-          <div class="meta-row">
-            <span class="meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              4 min read.
-            </span>
-            <span class="meta-item">Restorative Rest.</span>
+          <div class="card-meta-top">
+            <span class="meta-source">Restorative Rest</span>
+            <span class="meta-dot">&bull;</span>
+            <span class="meta-edition">Deep Renewal</span>
           </div>
+          <h2 class="card-title">Yoga Nidra: The Art of Conscious Deep Sleep for Physical Regeneration</h2>
           <p class="article-snippet">
-            Yoga Nidra is guided deep rest. You lie down in comfort and relax from head to toe. Thirty minutes of quiet rest renews your mind and body.
+            Lying in complete comfort on soft mats while guided through bodily awareness, Yoga Nidra renews mental and physical energy in thirty minutes of deep rest.
           </p>
-          <button type="button" class="btn-read-story" data-article-id="art-nidra">
-            Read Full Story &rarr;.
-          </button>
+          <div class="card-footer-action">
+            <div class="btn-read-story" data-article-id="art-nidra">
+              <span class="btn-read-text">Read Full Story</span>
+              <span class="read-arrow-circle" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </span>
+            </div>
+          </div>
         </div>
       </article>
 
-      <!-- Article 6: Forest Bathing & Botanical Peace -->
+      <!-- Article 7: Forest Bathing & Botanical Peace -->
       <article class="article-card" data-category="nature">
         <div class="card-media">
           <img src="images/gurukula-botanical-sanctuary.jpg" alt="Sunlight streaming through tall trees and lush ferns" width="500" height="320" loading="lazy" />
+          <span class="card-floating-badge">Wayanad &amp; Nature</span>
+          <span class="card-read-tag">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            5 min read
+          </span>
         </div>
         <div class="card-content">
-          <span class="badge-tag">Wayanad &amp; Nature.</span>
-          <h3>Forest Bathing in the Western Ghats: Why Tree Canopies Heal Our Senses.</h3>
-          <div class="meta-row">
-            <span class="meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              5 min read.
-            </span>
-            <span class="meta-item">Ecological Wellness.</span>
+          <div class="card-meta-top">
+            <span class="meta-source">Ecological Wellness</span>
+            <span class="meta-dot">&bull;</span>
+            <span class="meta-edition">Canopy Walk</span>
           </div>
+          <h2 class="card-title">Forest Bathing in the Western Ghats: Why Tree Canopies Heal Our Senses</h2>
           <p class="article-snippet">
-            Walking under tall trees brings deep calm. Listen to birds and the wind in the bamboo. Spending quiet time in nature lowers stress naturally.
+            Walking beneath ancient tree canopies releases airborne plant oils that lower stress and restore calm. An unhurried nature walk for all senses.
           </p>
-          <button type="button" class="btn-read-story" data-article-id="art-forest">
-            Read Full Story &rarr;.
-          </button>
+          <div class="card-footer-action">
+            <div class="btn-read-story" data-article-id="art-forest">
+              <span class="btn-read-text">Read Full Story</span>
+              <span class="read-arrow-circle" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </span>
+            </div>
+          </div>
         </div>
       </article>
     </div>
 
     <!-- Retreat Invitation Banner -->
-    <div class="retreat-cta-card">
-      <div class="cta-eyebrow">✦ EXPERIENCE THIS IN PERSON.</div>
-      <h3>Join the Koovalam Retreat in Wayanad.</h3>
-      <p>
-        Step away from busy schedules. Reconnect with quiet nature, gentle morning yoga, and pure vegetarian meals in the mist-covered hills of Wayanad.
-      </p>
-      <div class="cta-btn-group">
-        <a href="/#enquiry" class="btn-cta-gold">
-          <span>Enquire for Dec 25–28 Retreat.</span>
-        </a>
-        <a href="https://wa.me/917358400296" target="_blank" rel="noopener noreferrer" class="btn-cta-ghost">
-          <span>Chat on WhatsApp (+91 73584 00296).</span>
-        </a>
+    <section class="retreat-cta-card" aria-labelledby="retreat-banner-title">
+      <div class="cta-inner">
+        <div class="cta-eyebrow">✦ EXPERIENCE THIS IN PERSON ✦</div>
+        <h2 id="retreat-banner-title" class="cta-title">Join Our Spiritual Wellness Retreat in Wayanad</h2>
+        <p class="cta-lead">
+          A 4-day, 3-night intimate retreat at Oxyfarm Resorts. Guided morning breathwork, ancient forest walks, wholesome sattvic food, and sacred temple visits.
+        </p>
+        <div class="cta-date-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <span>Upcoming Retreat: December 25 &ndash; 28, 2026 &bull; Limited to 16 Sanctuary Guests</span>
+        </div>
+        <div class="cta-btn-group">
+          <a href="/#enquiry" class="btn-cta-gold">
+            <span>Enquire for Retreat</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a href="https://wa.me/917358400296" target="_blank" rel="noopener noreferrer" class="btn-cta-ghost">
+            <span>Chat on WhatsApp (+91 73584 00296)</span>
+          </a>
+        </div>
       </div>
-    </div>
+    </section>
   </main>
 
   <!-- Article Reader Modal Overlay -->
   <div class="modal-overlay" id="article-modal" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-dialog">
-      <button type="button" class="modal-close-btn" id="modal-close" aria-label="Close article">&times;</button>
+      <!-- Reading Progress Bar -->
+      <div class="modal-progress-wrap">
+        <div class="modal-progress-bar" id="modal-progress-bar"></div>
+      </div>
+      <button type="button" class="modal-close-btn" id="modal-close" aria-label="Close article">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
       <div class="modal-body" id="modal-content">
         <!-- Injected via JavaScript -->
       </div>
     </div>
   </div>
 
-  <!-- Shared Footer (Exact match with Main Website) -->
+  <!-- Shared Footer -->
   <footer class="site-footer" role="contentinfo">
     <div class="footer-wrap">
       <div class="footer-brand-col">
@@ -1302,93 +1749,85 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
           <span>Oxyfarm Resorts, Wayanad</span>
         </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">The Sanctuary</h4>
+        <ul class="footer-links">
+          <li><a href="/#philosophy">Philosophy &amp; Pillars</a></li>
+          <li><a href="/#experience">Sanctuary Experience</a></li>
+          <li><a href="/#itinerary">4-Day Itinerary</a></li>
+          <li><a href="/#stay-travel">Stay &amp; Travel Guide</a></li>
+          <li><a href="/#investment">Retreat Investment</a></li>
+          <li><a href="/blogs.html">The Koovalam Journal</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Wisdom Topics</h4>
+        <ul class="footer-links">
+          <li><a href="/blogs.html">Wayanad Nature Walks</a></li>
+          <li><a href="/blogs.html">Gentle Pranayama</a></li>
+          <li><a href="/blogs.html">Ayurvedic Sattvic Food</a></li>
+          <li><a href="/blogs.html">Tirunelli Temple Heritage</a></li>
+          <li><a href="/blogs.html">Yoga Nidra Deep Rest</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Concierge &amp; Care</h4>
+        <div class="footer-contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          <a href="tel:+917358400296">+91 73584 00296</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          <a href="mailto:contact@koovalam.com">contact@koovalam.com</a>
+        </div>
         <div class="footer-social-row">
-          <a href="https://www.instagram.com/_koovalam_/" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="Follow Koovalam on Instagram" aria-label="Koovalam on Instagram">
-            <span class="brand-social-icon brand-social-instagram" style="width: 36px; height: 36px; border-radius: 50%;">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#ffffff" stroke-width="2.1"/><circle cx="12" cy="12" r="4.2" stroke="#ffffff" stroke-width="2.1"/><circle cx="16.8" cy="7.2" r="1.15" fill="#ffffff"/></svg>
-            </span>
+          <a href="https://www.instagram.com/_koovalam_/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Follow Koovalam on Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
           </a>
-          <a href="https://www.facebook.com/profile.php?id=61596928650585" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="Follow Koovalam on Facebook" aria-label="Koovalam on Facebook">
-            <span class="brand-social-icon brand-social-facebook" style="width: 36px; height: 36px; border-radius: 50%;">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff"><path d="M15.12 12.4l.43-2.81h-2.7v-1.82c0-.77.38-1.52 1.58-1.52h1.23V3.86s-1.11-.19-2.18-.19c-2.22 0-3.68 1.35-3.68 3.79v2.13H7.3v2.81h2.48V19.2c.5.08 1.01.12 1.53.12s1.03-.04 1.53-.12v-6.8h2.28z"/></svg>
-            </span>
+          <a href="https://www.facebook.com/profile.php?id=61596928650585" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Follow Koovalam on Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
           </a>
         </div>
       </div>
-
-      <div class="footer-col">
-        <h4 class="footer-col-title">Explore Koovalam</h4>
-        <nav class="footer-nav" aria-label="Explore Koovalam">
-          <ul class="footer-links-list">
-            <li><a href="/#top">Home</a></li>
-            <li><a href="/#philosophy">Body, Mind &amp; Soul</a></li>
-            <li><a href="/#experience">Spiritual Wellness Retreat</a></li>
-            <li><a href="/#itinerary">Proposed Flow</a></li>
-            <li><a href="/#stay-travel">Stay &amp; Transport</a></li>
-            <li><a href="/#price">Retreat Investment</a></li>
-            <li><a href="/blogs.html">The Koovalam Journal (Blogs)</a></li>
-            <li><a href="/faq.html">Frequently Asked Questions</a></li>
-          </ul>
-        </nav>
-      </div>
-
-      <div class="footer-col">
-        <h4 class="footer-col-title">Retreat Information</h4>
-        <nav class="footer-nav" aria-label="Retreat Information">
-          <ul class="footer-links-list">
-            <li><span style="color:#d1cbc0;">Venue: Oxyfarm Resorts, Wayanad</span></li>
-            <li><span style="color:#d1cbc0;">Dates: Dec 25–28, 2026 (4 Days)</span></li>
-            <li><span style="color:#d1cbc0;">Stay: Twin &amp; Single Rooms</span></li>
-            <li><span style="color:#d1cbc0;">Dining: Wholesome vegetarian meals</span></li>
-            <li><a href="/privacy-policy.html">Privacy Policy</a></li>
-            <li><a href="/terms.html">Terms &amp; Conditions</a></li>
-          </ul>
-        </nav>
-      </div>
-
-      <div class="footer-col">
-        <h4 class="footer-col-title">Enquiry Support</h4>
-        <p style="font-size: 0.85rem; color: #b2aba0; line-height: 1.6; margin-bottom: 1rem;">
-          Have questions regarding retreat suitability or room options? Speak directly with our team.
-        </p>
-        <a href="/#enquiry" style="display: block; background: rgba(247, 244, 236, 0.1); border: 1px solid rgba(247, 244, 236, 0.25); color: #FFFFFF; font-size: 0.82rem; font-weight: 700; text-align: center; padding: 10px 14px; border-radius: 4px; text-decoration: none; margin-bottom: 8px;">
-          ENQUIRY INFORMATION &rarr;
-        </a>
-        <a href="https://wa.me/917358400296" target="_blank" rel="noopener noreferrer" class="footer-whatsapp-btn">
-          <span>WhatsApp (+91 73584 00296)</span>
-        </a>
-      </div>
     </div>
 
-    <div class="footer-bottom-bar">
-      <p>&copy; 2026 Koovalam. All rights reserved.</p>
-      <p>Retreat practices support personal mindfulness and holistic well-being.</p>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Koovalam. All rights reserved. Oxyfarm Resorts, Wayanad, Kerala.</span>
+      <span>Rooted in Nature. Connected to Soul.</span>
     </div>
   </footer>
 
-  <!-- Client-side Interactive Filter, Search, Drawer & Reader Script -->
+  <!-- Script Logic: Filters, Search, Modal Reader & Progress -->
   <script>
     (function () {
-      // Mobile Drawer Toggle
+      // Mobile Drawer Logic
       const menuBtn = document.getElementById('mobile-menu-btn');
       const drawer = document.getElementById('mobile-drawer');
-      const backdrop = document.getElementById('drawer-backdrop');
       const closeBtn = document.getElementById('drawer-close');
+      const backdrop = document.getElementById('drawer-backdrop');
 
       function openDrawer() {
-        drawer.classList.add('open');
-        backdrop.classList.add('open');
-        drawer.setAttribute('aria-hidden', 'false');
-        menuBtn.setAttribute('aria-expanded', 'true');
-        document.body.style.overflow = 'hidden';
+        if (drawer && backdrop) {
+          drawer.classList.add('open');
+          backdrop.classList.add('open');
+          drawer.setAttribute('aria-hidden', 'false');
+          menuBtn?.setAttribute('aria-expanded', 'true');
+          document.body.style.overflow = 'hidden';
+        }
       }
 
       function closeDrawer() {
-        drawer.classList.remove('open');
-        backdrop.classList.remove('open');
-        drawer.setAttribute('aria-hidden', 'true');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
+        if (drawer && backdrop) {
+          drawer.classList.remove('open');
+          backdrop.classList.remove('open');
+          drawer.setAttribute('aria-hidden', 'true');
+          menuBtn?.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        }
       }
 
       if (menuBtn) menuBtn.addEventListener('click', openDrawer);
@@ -1401,113 +1840,142 @@
           title: 'The Wisdom of the Sacred Bilva Tree: Balancing Sharira, Manas & Atman',
           tag: 'Ayurveda & Symbolism',
           readTime: '6 min read',
-          date: 'November 2026',
+          date: 'Winter 2026',
+          image: 'images/bilva-leaves.webp',
+          imageAlt: 'Sacred Bilva leaves bathed in gentle morning mist',
+          author: 'Koovalam Sanctuary Naturalists',
           content: `
-            <p>In traditional Kerala living, the Bilva tree holds a sacred place. Its three-part leaf represents body, mind, and spirit working as one.</p>
+            <p>In traditional Kerala living, the Bilva tree holds an elevated, sacred place. Its three-part leaf represents body (Sharira), mind (Manas), and spirit (Atman) working as an unbroken, conscious unity.</p>
             <div class="quote-box">
               "When body, mind, and spirit are cared for in equal measure, health is no longer a struggle; it becomes our natural state of being."
             </div>
-            <p>Ancient Ayurvedic teachers shared simple ways to care for health:</p>
+            <p>Ancient Ayurvedic sages shared three accessible principles for enduring physical and mental equilibrium:</p>
             <ul>
-              <li><strong>Sharira (The Body):</strong> Move with gentle morning stretching. Eat fresh warm vegetarian meals. Drink clean mountain spring water.</li>
-              <li><strong>Manas (The Mind):</strong> Step away from screens. Practice slow quiet breathing. Allow thoughts to settle without rush.</li>
-              <li><strong>Atman (The Soul):</strong> Walk among tall trees and quiet forest streams. Sit peacefully by the evening fire.</li>
+              <li><strong>Sharira (The Body):</strong> Move with gentle, unforced morning stretching. Nourish your cells with warm, freshly cooked vegetarian meals. Drink pristine mountain spring water.</li>
+              <li><strong>Manas (The Mind):</strong> Consciously step away from notification rings and glowing screens. Cultivate gentle breath awareness. Allow racing thoughts to settle like sediment in calm water.</li>
+              <li><strong>Atman (The Soul):</strong> Walk quietly among towering mountain canopies and sacred forest streams. Gather peacefully around the evening fire under star-filled hill skies.</li>
             </ul>
-            <p>During our Wayanad retreat, this three-leaf wisdom guides our daily flow. We never rush. We give you time to rest and renew.</p>
+            <p>During our Wayanad sanctuary retreat, this sacred three-leaf wisdom guides the cadence of every single day. We never rush. We give you generous time to pause, breathe, and genuinely reconnect.</p>
           `
         },
         'art-nature': {
           title: 'Finding Silence in the Mist: Healing Digital Fatigue in Wayanad',
           tag: 'Wayanad & Nature',
           readTime: '5 min read',
-          date: 'November 2026',
+          date: 'Winter 2026',
+          image: 'images/tea-plantation-walk.jpg',
+          imageAlt: 'Misty green tea gardens in Wayanad hills',
+          author: 'Koovalam Retreat Guide',
           content: `
-            <p>Modern work life keeps our minds very busy. Constant phone alerts, message pings, and bright screens tire our senses. Over time, this leads to restless sleep and shallow breathing.</p>
-            <p>Visiting the quiet green hills of Wayanad brings an immediate sense of relief. At Oxyfarm Resorts, morning starts with cool mist rolling across the valley and the sweet song of forest birds.</p>
+            <p>Modern work life keeps our sensory nervous systems on high alert. Relentless phone notifications, message pings, and unnatural blue light exhaust our cognitive reserves, leading to shallow breathing, fragmented sleep, and persistent fatigue.</p>
+            <p>Stepping into the tranquil green hills of Wayanad brings an immediate, tangible relief. At Oxyfarm Resorts, every morning begins with silver mountain mist drifting through the valley and the resonant choruses of forest birds.</p>
             <div class="quote-box">
               "Silence is not the absence of sound; it is the presence of nature speaking without hurry."
             </div>
-            <p>When you walk barefoot on soft grass trails, breathe fresh mountain air, and put your phone away, your mind calms down. Four peaceful days in nature reset your natural sleep and bring deep renewal.</p>
+            <p>When you walk barefoot upon damp, soft grass trails, breathe crisp Western Ghats oxygen, and surrender your devices, your parasympathetic nervous system turns back on. Four days surrounded by untamed greenery resets your circadian rhythm and restores mental clarity.</p>
           `
         },
         'art-breath': {
           title: 'The Power of Gentle Breathing: Why Slow Pranayama Calms the Modern Heart',
           tag: 'Mindfulness & Breath',
           readTime: '4 min read',
-          date: 'November 2026',
+          date: 'Winter 2026',
+          image: 'images/practice-pranayama.webp',
+          imageAlt: 'Quiet morning breathwork overlooking lush Kerala hills',
+          author: 'Yoga & Pranayama Practitioner',
           content: `
-            <p>Many people think yoga needs hard body poses. In truth, real yoga begins with simple, gentle breathing. The breath connects our physical body to our calm inner feelings.</p>
-            <p>During morning practice at Koovalam, we practice gentle breathing exercises suitable for everyone:</p>
+            <p>Many believe yoga requires demanding physical contortions. In reality, authentic classical yoga begins in the quiet cadence of the breath. The breath serves as the living bridge between our involuntary physiology and our inner stillness.</p>
+            <p>During morning sunrise practice at Koovalam, we practice gentle breathing flows suitable for every body:</p>
             <ul>
-              <li><strong>Dirgha Pranayama (Three-Part Breath):</strong> Breathe into the belly, then the ribs, and gently fill the chest. This expands breath capacity naturally.</li>
-              <li><strong>Nadi Shodhana (Alternate Nostril Breath):</strong> A gentle practice that balances energy and brings calm focus before morning quiet time.</li>
-              <li><strong>Bhramari (Humming Bee Breath):</strong> Gentle humming sounds that relax the nervous system and calm busy thoughts within minutes.</li>
+              <li><strong>Dirgha Pranayama (Three-Part Breath):</strong> Inhale smoothly into the low abdomen, gently expand the ribcage, and fill the chest collarbones. This effortlessly expands lung capacity without muscular tension.</li>
+              <li><strong>Nadi Shodhana (Alternate Nostril Breath):</strong> A foundational practice that balances the left and right hemispheres of the brain and settles cognitive chatter before quiet meditation.</li>
+              <li><strong>Bhramari (Humming Bee Breath):</strong> Gentle low humming vibrations that immediately stimulate the vagus nerve and dissolve anxiety within minutes.</li>
             </ul>
-            <p>We teach these techniques simply so you can practice them at home every morning.</p>
+            <p>We impart these timeless practices with absolute simplicity, equipping you to maintain a peaceful morning sanctuary within your own home long after returning from Wayanad.</p>
           `
         },
         'art-heritage': {
           title: 'Morning at Tirunelli: Ancient Stone Pillars and Sacred Mountain Streams',
           tag: 'Spiritual Heritage',
           readTime: '6 min read',
-          date: 'November 2026',
+          date: 'Winter 2026',
+          image: 'images/tirunelli-valley.jpg',
+          imageAlt: 'Ancient stone pillars and green valley surrounding Tirunelli Temple',
+          author: 'Kerala Cultural Historian',
           content: `
-            <p>Nestled in northern Wayanad under the green Brahmagiri hills stands the ancient temple of Tirunelli. Its old stone pillars and carved granite aqueducts have stood for centuries.</p>
-            <p>Visiting Tirunelli in the quiet morning is a memorable part of our retreat. We visit as the first warm sunbeams shine through mountain mist. The sacred Papanasini stream flows quietly over smoothed rocks, bringing fresh mountain water from the forest.</p>
+            <p>Nestled deep in northern Wayanad under the emerald ramparts of the Brahmagiri hills stands the venerable temple of Tirunelli. Its hand-hewn granite columns and carved stone aqueducts have stood silently through centuries of monsoons.</p>
+            <p>A dawn pilgrimage to Tirunelli is among the most contemplative moments of our retreat. We arrive just as the first amber rays pierce the mountain mist. The sacred Papanasini stream flows quietly across smoothed river stones, carrying pure, mineral-rich forest water from the mountain heights.</p>
             <div class="quote-box">
               "Sitting in silence beside granite temple pillars carved hundreds of years ago brings a rare sense of perspective and inner grounding."
             </div>
-            <p>There is no commercial rush. Guests have peaceful time to sit by the stream, breathe clean air, and enjoy timeless spiritual calm.</p>
+            <p>There are no hurried tourist queues or commercial stalls. Guests are gifted uninterrupted time to sit beside the mountain brook, inhale the scent of wild incense and damp earth, and absorb timeless spiritual peace.</p>
           `
         },
         'art-food': {
           title: 'The Sattvic Kitchen: Nourishing the Body with Fresh Local Kerala Produce',
           tag: 'Ayurveda & Food',
           readTime: '5 min read',
-          date: 'November 2026',
+          date: 'Winter 2026',
+          image: 'images/included-meals.jpg',
+          imageAlt: 'Wholesome Kerala vegetarian meals served on natural banana leaf',
+          author: 'Sanctuary Ayurvedic Chef',
           content: `
-            <p>Ayurvedic wisdom teaches that fresh vegetarian food brings peace and steady physical energy. Our retreat kitchen prepares nourishing meals every day.</p>
-            <p>We use farm-fresh vegetables, hand-pressed coconut milk, and mild spices like ginger and turmeric. Meals are served warm and feel very light to digest.</p>
+            <p>Ayurvedic science teaches that fresh, pure vegetarian food (Ahara) directly shapes the clarity of the mind (Sattva). Our retreat kitchen honors this principle with culinary devotion each day.</p>
+            <p>We source indigenous vegetables from Wayanad organic farms, freshly press coconut milk by hand, and season dishes with balancing spices like fresh crushed ginger, turmeric, and cumin seeds. Meals are served warm and feel delightfully light upon digestion.</p>
             <ul>
-              <li><strong>Morning Herbal Brews:</strong> Warm infusions of ginger, tulsi, and cumin to kindle gentle digestion.</li>
-              <li><strong>Traditional Kerala Lunches:</strong> Steamed red rice, garden-fresh vegetables, moru curry, and roasted papadams.</li>
-              <li><strong>Evening Light Broths:</strong> Soothing vegetable soups and warm khichdi that support easy sleep.</li>
+              <li><strong>Morning Herbal Brews:</strong> Warm infusions of garden tulsi, crushed ginger, and cumin seeds to gently awaken metabolic fire (Agni).</li>
+              <li><strong>Traditional Kerala Lunches:</strong> Steamed red rice, garden-fresh thorans, fragrant moru curry, and roasted papadams served on natural plantain leaves.</li>
+              <li><strong>Evening Soothing Suppers:</strong> Warm lentil khichdi, comforting roasted pumpkin broths, and soothing chamomile tisanes that encourage restful sleep.</li>
             </ul>
-            <p>Guests often note that after two days of sattvic food, digestion feels effortless and afternoon energy stays clear.</p>
+            <p>Guests routinely remark that within forty-eight hours of sattvic dining, chronic bloating vanishes and natural afternoon vitality returns.</p>
           `
         },
         'art-nidra': {
           title: 'Yoga Nidra: The Art of Conscious Deep Sleep for Physical Regeneration',
           tag: 'Mindfulness & Breath',
           readTime: '4 min read',
-          date: 'November 2026',
+          date: 'Winter 2026',
+          image: 'images/practice-yoga-nidra.webp',
+          imageAlt: 'Quiet relaxation deck under the Kerala forest canopy',
+          author: 'Restorative Meditation Teacher',
           content: `
-            <p>Yoga Nidra is guided deep relaxation. You lie down comfortably supported on a soft mat. A gentle voice guides you to relax every muscle from head to toe.</p>
-            <p>Unlike regular sleep where dreams wander, Yoga Nidra keeps a light thread of calm awareness while the body rests deeply. Thirty minutes of guided rest renews energy as much as hours of ordinary nap time.</p>
-            <p>We practice in the calm late afternoon at Oxyfarm Resorts, surrounded by gentle forest breezes. Guests wake up feeling refreshed and light.</p>
+            <p>Yoga Nidra is guided, systematic psychic sleep. Supported by natural organic bolsters and woven mats, you lie down comfortably while a gentle voice guides awareness through every muscle, joint, and nerve fiber from crown to toe.</p>
+            <p>Unlike ordinary nocturnal sleep where unconscious dreams wander restlessly, Yoga Nidra maintains a delicate thread of conscious witnessing while the physical body enters restorative delta-wave stillness. Thirty minutes of guided relaxation restores the nervous system as deeply as hours of fragmented sleep.</p>
+            <p>We practice in the serene late afternoon on the open timber deck at Oxyfarm Resorts, surrounded by whispering mountain bamboo. Guests emerge feeling light, unburdened, and deeply refreshed.</p>
           `
         },
         'art-forest': {
           title: 'Forest Bathing in the Western Ghats: Why Tree Canopies Heal Our Senses',
           tag: 'Wayanad & Nature',
           readTime: '5 min read',
-          date: 'November 2026',
+          date: 'Winter 2026',
+          image: 'images/gurukula-botanical-sanctuary.jpg',
+          imageAlt: 'Sunlight streaming through tall trees and lush ferns',
+          author: 'Western Ghats Botanist',
           content: `
-            <p>Spending mindful time under forest trees is known to reduce stress and boost health. Trees release natural aromatic plant oils into the cool mountain air.</p>
-            <p>The green forests of Wayanad are rich with native plants and birds. Walking gently along shady forest paths brings calm to every sense. Listening to bird songs and rustling bamboo relaxes the heart naturally.</p>
-            <p>Our guided nature walks are slow and easy. Anyone can join, enjoy clean air, and experience nature as a gentle healer.</p>
+            <p>Immersion beneath ancient forest canopies &mdash; known classically as Shinrin-yoku &mdash; is proven to dramatically reduce salivary cortisol and enhance natural immune defenses. Forest trees release volatile airborne aromatic compounds called phytoncides into the mountain air.</p>
+            <p>The ancient bio-reserve of Wayanad is among the richest ecological sanctuaries in the Western Ghats. Gentle walks along shaded trails allow the senses to unpack: the rhythm of falling water, the fragrance of wet bark, and the filtered emerald sunlight streaming through giant ferns.</p>
+            <p>Our guided nature walks are intentionally slow and accessible. There is no summit to conquer or pace to maintain &mdash; only the gentle invitation to listen and be healed by the living earth.</p>
           `
         }
       };
 
       // Filter and Search Handling
       const filterPills = document.querySelectorAll('.filter-pill');
-      const cards = document.querySelectorAll('.article-card, .featured-card');
+      const cards = document.querySelectorAll('.article-card');
       const searchInput = document.getElementById('article-search');
+      const searchClearBtn = document.getElementById('search-clear-btn');
+      const emptyState = document.getElementById('no-results-state');
+      const resetFiltersBtn = document.getElementById('btn-reset-filters');
 
       function filterArticles() {
         const activeCategory = document.querySelector('.filter-pill.active')?.getAttribute('data-category') || 'all';
         const query = (searchInput?.value || '').toLowerCase().trim();
+        let visibleCount = 0;
+
+        if (searchClearBtn) {
+          searchClearBtn.style.display = query ? 'flex' : 'none';
+        }
 
         cards.forEach(card => {
           const cardCategory = card.getAttribute('data-category');
@@ -1517,11 +1985,22 @@
           const matchesQuery = !query || cardText.includes(query);
 
           if (matchesCategory && matchesQuery) {
-            card.style.display = card.classList.contains('featured-card') ? 'grid' : 'flex';
+            const wasHidden = card.style.display === 'none';
+            card.style.display = 'flex';
+            if (wasHidden) {
+              card.style.animation = 'none';
+              card.offsetHeight; /* trigger reflow */
+              card.style.animation = '';
+            }
+            visibleCount++;
           } else {
             card.style.display = 'none';
           }
         });
+
+        if (emptyState) {
+          emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
       }
 
       filterPills.forEach(pill => {
@@ -1540,34 +2019,103 @@
         searchInput.addEventListener('input', filterArticles);
       }
 
-      // Modal Logic
+      if (searchClearBtn) {
+        searchClearBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          searchInput.focus();
+          filterArticles();
+        });
+      }
+
+      if (resetFiltersBtn) {
+        resetFiltersBtn.addEventListener('click', () => {
+          if (searchInput) searchInput.value = '';
+          filterPills.forEach(p => {
+            if (p.getAttribute('data-category') === 'all') {
+              p.classList.add('active');
+              p.setAttribute('aria-selected', 'true');
+            } else {
+              p.classList.remove('active');
+              p.setAttribute('aria-selected', 'false');
+            }
+          });
+          filterArticles();
+        });
+      }
+
+      // Modal Reader Logic
       const modal = document.getElementById('article-modal');
       const modalClose = document.getElementById('modal-close');
       const modalContent = document.getElementById('modal-content');
+      const modalDialog = modal ? modal.querySelector('.modal-dialog') : null;
+      const progressBar = document.getElementById('modal-progress-bar');
+
+      function updateReadingProgress() {
+        if (!modalDialog || !progressBar) return;
+        const scrollRange = modalDialog.scrollHeight - modalDialog.clientHeight;
+        if (scrollRange <= 0) {
+          progressBar.style.width = '0%';
+          return;
+        }
+        const progress = Math.min(100, Math.max(0, (modalDialog.scrollTop / scrollRange) * 100));
+        progressBar.style.width = `${progress}%`;
+      }
+
+      if (modalDialog) {
+        modalDialog.addEventListener('scroll', updateReadingProgress, { passive: true });
+      }
 
       function openArticle(id) {
         const art = articlesData[id];
         if (!art) return;
 
         modalContent.innerHTML = `
-          <span class="badge-tag">\${art.tag}</span>
-          <h3>\${art.title}</h3>
-          <div class="meta-row">
-            <span class="meta-item">\${art.readTime}</span>
-            <span class="meta-item">\${art.date}</span>
-            <span class="meta-item">Koovalam Journal</span>
+          <div class="modal-article-header">
+            <div class="modal-badge-row">
+              <span class="badge-tag">${art.tag}</span>
+              <span class="modal-read-time">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                ${art.readTime}
+              </span>
+            </div>
+            <h2 class="modal-article-title">${art.title}</h2>
+            <div class="modal-meta-row">
+              <span>By ${art.author || 'Koovalam Sanctuary'}</span>
+              <span class="meta-dot">&bull;</span>
+              <span>${art.date}</span>
+              <span class="meta-dot">&bull;</span>
+              <span>Wayanad, Kerala</span>
+            </div>
           </div>
-          <div class="modal-article-text">
-            \${art.content}
+          ${art.image ? `
+            <div class="modal-hero-media">
+              <img src="${art.image}" alt="${art.imageAlt || art.title}" loading="lazy" />
+            </div>
+          ` : ''}
+          <div class="modal-article-body">
+            ${art.content}
           </div>
-          <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-            <span style="font-size: 0.88rem; color: var(--text-muted);">Experience this in Wayanad:</span>
-            <a href="/#enquiry" style="background: var(--deep-forest); color: var(--warm-ivory); padding: 10px 20px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none;">Enquire for Retreat</a>
+          <div class="modal-retreat-box">
+            <div class="modal-retreat-info">
+              <span class="modal-retreat-tag">✦ Living Sanctuary Experience</span>
+              <h4 class="modal-retreat-title">Experience this in Wayanad</h4>
+              <p class="modal-retreat-desc">Join our intimate 4-day spiritual retreat at Oxyfarm Resorts, Kerala.</p>
+            </div>
+            <div class="modal-retreat-actions">
+              <a href="/#enquiry" class="btn-modal-retreat">Enquire for Retreat</a>
+              <a href="https://wa.me/917358400296" target="_blank" rel="noopener noreferrer" class="btn-modal-whatsapp">WhatsApp Concierge</a>
+            </div>
           </div>
         `;
+
         modal.classList.add('active');
         modal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
+
+        if (modalDialog) {
+          modalDialog.scrollTop = 0;
+          updateReadingProgress();
+        }
       }
 
       function closeModal() {
@@ -1576,11 +2124,12 @@
         document.body.style.overflow = '';
       }
 
-      document.querySelectorAll('.btn-read-story').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          const id = btn.getAttribute('data-article-id');
-          openArticle(id);
+      document.querySelectorAll('.article-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('a')) return;
+          const btn = card.querySelector('.btn-read-story');
+          const id = btn ? btn.getAttribute('data-article-id') : null;
+          if (id) openArticle(id);
         });
       });
 
@@ -1592,7 +2141,7 @@
       }
 
       window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+        if (e.key === 'Escape' && modal && modal.classList.contains('active')) closeModal();
       });
     })();
   </script>

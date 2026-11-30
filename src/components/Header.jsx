@@ -19,8 +19,8 @@ export default function Header({ onOpenEnquiry }) {
     { href: '#experience', id: 'experience', label: 'Experience' },
     { href: '#itinerary', id: 'itinerary', label: 'Itinerary' },
     { href: '#stay-travel', id: 'stay-travel', label: 'Stay & Travel' },
+    { href: '#blogs', id: 'blogs', label: 'Blogs' },
     { href: '#price', id: 'price', label: 'Investment' },
-    { href: '/blogs.html', id: 'blogs', label: 'Blogs' },
   ]
 
   // Track header solid state on scroll
@@ -35,7 +35,7 @@ export default function Header({ onOpenEnquiry }) {
 
   // Active section scroll spy using IntersectionObserver
   useEffect(() => {
-    const sectionIds = ['philosophy', 'experience', 'itinerary', 'stay-travel', 'price', 'enquiry']
+    const sectionIds = ['philosophy', 'experience', 'itinerary', 'stay-travel', 'blogs', 'price', 'enquiry']
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter(Boolean)
