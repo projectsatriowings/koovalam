@@ -1,0 +1,424 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   KOOVALAM — EDITORIAL BLOG ADMIN & JOURNAL STYLES
+   Brand Tokens: Forest Green (#183D32), Warm Ivory (#F7F4EC), Antique Gold (#A1844D)
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.kvl-admin-shell {
+  min-height: 100vh;
+  background: var(--warm-ivory, #F7F4EC);
+  color: var(--deep-charcoal, #282B27);
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+}
+
+.kvl-admin-header {
+  background: var(--dark-evergreen, #102C24);
+  color: var(--warm-ivory, #F7F4EC);
+  border-bottom: 1px solid rgba(161, 132, 77, 0.28);
+  padding: 0 24px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.kvl-admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--warm-ivory, #F7F4EC);
+}
+
+.kvl-admin-brand-title {
+  font-family: var(--font-brand, 'Cinzel', serif);
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+}
+
+.kvl-admin-brand-sub {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--antique-gold-soft, #C8AF7B);
+}
+
+.kvl-admin-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kvl-nav-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: rgba(247, 244, 236, 0.78);
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.kvl-nav-btn:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.kvl-nav-btn.active {
+  background: rgba(161, 132, 77, 0.2);
+  border-color: rgba(161, 132, 77, 0.45);
+  color: #FFFFFF;
+}
+
+.kvl-admin-main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+}
+
+.kvl-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kvl-page-title {
+  font-family: var(--font-head, 'Cormorant Garamond', serif);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--dark-evergreen, #102C24);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.kvl-page-sub {
+  margin: 4px 0 0;
+  color: var(--secondary-text, #595E57);
+  font-size: 0.92rem;
+}
+
+/* Buttons */
+.kvl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.kvl-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.kvl-btn-primary {
+  background: var(--deep-forest, #183D32);
+  color: var(--warm-ivory, #F7F4EC);
+}
+
+.kvl-btn-primary:hover:not(:disabled) {
+  background: var(--dark-evergreen, #102C24);
+}
+
+.kvl-btn-gold {
+  background: var(--antique-brass, #A1844D);
+  color: #FFFFFF;
+}
+
+.kvl-btn-gold:hover:not(:disabled) {
+  background: #8E733F;
+}
+
+.kvl-btn-outline {
+  background: #FFFFFF;
+  color: var(--deep-forest, #183D32);
+  border-color: rgba(24, 61, 50, 0.22);
+}
+
+.kvl-btn-outline:hover:not(:disabled) {
+  border-color: var(--deep-forest, #183D32);
+  background: rgba(24, 61, 50, 0.04);
+}
+
+.kvl-btn-danger {
+  background: #FFFFFF;
+  color: #9E2A2B;
+  border-color: rgba(158, 42, 43, 0.25);
+}
+
+.kvl-btn-danger:hover:not(:disabled) {
+  background: #FDF2F2;
+  border-color: #9E2A2B;
+}
+
+.kvl-btn-sm {
+  padding: 6px 11px;
+  font-size: 0.8rem;
+}
+
+/* Cards & Panels */
+.kvl-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(161, 132, 77, 0.22);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(16, 44, 36, 0.04);
+}
+
+.kvl-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kvl-stat-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(161, 132, 77, 0.22);
+  border-radius: 10px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kvl-stat-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--secondary-text, #595E57);
+  font-weight: 600;
+}
+
+.kvl-stat-value {
+  font-family: var(--font-head, 'Cormorant Garamond', serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--dark-evergreen, #102C24);
+  line-height: 1.1;
+}
+
+.kvl-stat-sub {
+  font-size: 0.8rem;
+  color: var(--antique-brass, #A1844D);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Forms & Inputs */
+.kvl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.kvl-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--dark-evergreen, #102C24);
+}
+
+.kvl-input,
+.kvl-select,
+.kvl-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid rgba(24, 61, 50, 0.22);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--deep-charcoal, #282B27);
+  background: #FFFFFF;
+  transition: border-color 0.2s ease;
+}
+
+.kvl-input:focus,
+.kvl-select:focus,
+.kvl-textarea:focus {
+  outline: none;
+  border-color: var(--antique-brass, #A1844D);
+  box-shadow: 0 0 0 3px rgba(161, 132, 77, 0.14);
+}
+
+/* Tables */
+.kvl-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.kvl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.kvl-table th {
+  text-align: left;
+  padding: 12px 14px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--secondary-text, #595E57);
+  border-bottom: 1px solid rgba(24, 61, 50, 0.14);
+  white-space: nowrap;
+}
+
+.kvl-table td {
+  padding: 14px;
+  border-bottom: 1px solid rgba(24, 61, 50, 0.07);
+  vertical-align: middle;
+}
+
+.kvl-table tr:hover td {
+  background: rgba(247, 244, 236, 0.55);
+}
+
+/* Status Badges */
+.kvl-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.kvl-badge-published {
+  background: rgba(24, 61, 50, 0.12);
+  color: #183D32;
+}
+
+.kvl-badge-draft {
+  background: rgba(161, 132, 77, 0.18);
+  color: #7A5F2E;
+}
+
+.kvl-badge-archived {
+  background: rgba(40, 43, 39, 0.1);
+  color: #595E57;
+}
+
+/* Rich Text Editor */
+.kvl-rte {
+  border: 1px solid rgba(24, 61, 50, 0.22);
+  border-radius: 8px;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+.kvl-rte-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 10px;
+  background: var(--warm-ivory, #F7F4EC);
+  border-bottom: 1px solid rgba(24, 61, 50, 0.12);
+}
+
+.kvl-rte-btn {
+  background: #FFFFFF;
+  border: 1px solid rgba(24, 61, 50, 0.16);
+  border-radius: 4px;
+  padding: 5px 9px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--dark-evergreen, #102C24);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kvl-rte-btn:hover {
+  background: rgba(161, 132, 77, 0.15);
+  border-color: var(--antique-brass, #A1844D);
+}
+
+.kvl-rte-body {
+  min-height: 320px;
+  padding: 18px 20px;
+  outline: none;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--deep-charcoal, #282B27);
+}
+
+.kvl-rte-body h2 {
+  font-family: var(--font-head, 'Cormorant Garamond', serif);
+  font-size: 1.75rem;
+  color: var(--dark-evergreen, #102C24);
+  margin: 1.2em 0 0.5em;
+}
+
+.kvl-rte-body h3 {
+  font-family: var(--font-head, 'Cormorant Garamond', serif);
+  font-size: 1.35rem;
+  color: var(--dark-evergreen, #102C24);
+  margin: 1em 0 0.4em;
+}
+
+.kvl-rte-body blockquote {
+  border-left: 3px solid var(--antique-brass, #A1844D);
+  margin: 1em 0;
+  padding: 8px 16px;
+  background: var(--warm-ivory, #F7F4EC);
+  font-style: italic;
+}
+
+.kvl-rte-body img {
+  max-width: 100%;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+
+/* Editor 2-column layout */
+.kvl-editor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .kvl-editor-grid {
+    grid-template-columns: 1fr;
+  }
+  .kvl-admin-header {
+    padding: 0 14px;
+  }
+  .kvl-admin-main {
+    padding: 20px 14px 48px;
+  }
+}
+
+@media (max-width: 600px) {
+  .kvl-admin-brand-sub {
+    display: none;
+  }
+  .kvl-nav-btn span {
+    display: none;
+  }
+}

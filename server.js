@@ -3,6 +3,11 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { processEnquiry } from './api/enquire.js'
+import {
+  handleApiRequest,
+  generateDynamicSitemap,
+  injectBlogSeoHtml,
+} from './api/router.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -130,6 +135,22 @@ const server = http.createServer(async (req, res) => {
     return
   }
 
+  // API 3: Blog & Admin APIs
+  if (pathname.startsWith('/api/admin/') || pathname === '/api/blogs' || pathname.startsWith('/api/blogs/')) {
+    const handled = await handleApiRequest(req, res, pathname, parsedUrl.searchParams)
+    if (handled) return
+  }
+
+  // Dynamic Sitemap
+  if (pathname === '/sitemap.xml' && (req.method === 'GET' || req.method === 'HEAD')) {
+    const xml = await generateDynamicSitemap(process.env.SITE_URL || 'https://koovalam.com')
+    res.statusCode = 200
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8')
+    res.setHeader('Cache-Control', 'public, max-age=300')
+    res.end(req.method === 'HEAD' ? undefined : xml)
+    return
+  }
+
   // Static files handling (from dist/)
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.statusCode = 405
@@ -137,9 +158,11 @@ const server = http.createServer(async (req, res) => {
     return
   }
 
-  // Safe file path resolution within DIST_DIR
+  // Safe file path resolution within DIST_DIR (and public/uploads for runtime uploads)
   let safePath = path.normalize(pathname).replace(/^(\.\.[/\\])+/, '')
-  let filePath = path.join(DIST_DIR, safePath)
+  let filePath = pathname.startsWith('/uploads/')
+    ? path.join(__dirname, 'public', safePath)
+    : path.join(DIST_DIR, safePath)
 
   // Check if requested path points to an existing file (or .html file)
   let stat = null
@@ -156,12 +179,27 @@ const server = http.createServer(async (req, res) => {
     }
   } catch {}
 
-  // SPA fallback: if file does not exist, serve index.html
+  // SPA fallback: if file does not exist, serve index.html (with SEO injection for /blog/:slug)
   if (!stat) {
     filePath = path.join(DIST_DIR, 'index.html')
     try {
       stat = fs.existsSync(filePath) ? fs.statSync(filePath) : null
     } catch {}
+
+    const blogSlugMatch = pathname.match(/^\/blog\/([a-z0-9-]+)\/?$/)
+    if (stat && blogSlugMatch && req.method === 'GET') {
+      const template = fs.readFileSync(filePath, 'utf8')
+      const html = await injectBlogSeoHtml(
+        template,
+        blogSlugMatch[1],
+        process.env.SITE_URL || 'https://koovalam.com'
+      )
+      res.statusCode = 200
+      res.setHeader('Content-Type', 'text/html; charset=utf-8')
+      res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate')
+      res.end(html)
+      return
+    }
   }
 
   if (!stat) {

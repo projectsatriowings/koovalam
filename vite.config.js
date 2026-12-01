@@ -45,6 +45,30 @@ function enquiryApiPlugin() {
           res.end(JSON.stringify({ success: false, error: err.message }))
         }
       })
+
+      server.middlewares.use(async (req, res, next) => {
+        const url = new URL(req.url, 'http://localhost')
+        if (
+          url.pathname.startsWith('/api/admin/') ||
+          url.pathname === '/api/blogs' ||
+          url.pathname.startsWith('/api/blogs/')
+        ) {
+          try {
+            const currentEnv = loadEnv('development', process.cwd(), '')
+            Object.assign(process.env, currentEnv)
+            const { handleApiRequest } = await import('./api/router.js')
+            const handled = await handleApiRequest(req, res, url.pathname, url.searchParams)
+            if (handled) return
+          } catch (err) {
+            console.error('[Vite Blog API Error]', err)
+            res.statusCode = 500
+            res.setHeader('Content-Type', 'application/json')
+            res.end(JSON.stringify({ success: false, error: err.message }))
+            return
+          }
+        }
+        next()
+      })
     },
   }
 }
@@ -55,6 +79,6 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), enquiryApiPlugin()],
-    base: './',
+    base: '/',
   }
 })

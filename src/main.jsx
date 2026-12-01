@@ -1,10 +1,39 @@
-import React from 'react'
+import React, { Suspense, lazy } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
 import './styles/tokens.css'
 import './styles/base.css'
 import './styles/components.css'
 
+const AdminLogin = lazy(() => import('./admin/AdminLogin.jsx'))
+const AdminDashboard = lazy(() => import('./admin/AdminDashboard.jsx'))
+const PublicBlogsPage = lazy(() => import('./pages/PublicBlogsPage.jsx'))
+const PublicBlogDetailPage = lazy(() => import('./pages/PublicBlogDetailPage.jsx'))
+
+function RootRouter() {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/'
+
+  if (path === '/admin/login') {
+    return <AdminLogin />
+  }
+  if (path === '/admin' || path.startsWith('/admin/')) {
+    return <AdminDashboard />
+  }
+  if (path === '/blogs') {
+    return <PublicBlogsPage />
+  }
+  const blogMatch = path.match(/^\/blog\/([a-z0-9-]+)$/)
+  if (blogMatch) {
+    return <PublicBlogDetailPage slug={blogMatch[1]} />
+  }
+
+  return <App />
+}
+
 createRoot(document.getElementById('root')).render(
-  <React.StrictMode><App /></React.StrictMode>
+  <React.StrictMode>
+    <Suspense fallback={<div style={{ padding: '48px', textAlign: 'center' }}>Loading…</div>}>
+      <RootRouter />
+    </Suspense>
+  </React.StrictMode>
 )

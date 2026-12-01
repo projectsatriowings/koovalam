@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { LeafMark } from './Logo.jsx'
 
 const FEATURED_BLOGS = [
@@ -31,6 +32,33 @@ const FEATURED_BLOGS = [
 ]
 
 export default function BlogsSection() {
+  const [blogs, setBlogs] = useState(FEATURED_BLOGS)
+
+  useEffect(() => {
+    let active = true
+    fetch('/api/blogs?limit=3')
+      .then((r) => r.json())
+      .then((json) => {
+        if (active && json.success && Array.isArray(json.posts) && json.posts.length > 0) {
+          setBlogs(
+            json.posts.map((p) => ({
+              id: p.id,
+              slug: p.slug,
+              title: p.title,
+              category: p.category,
+              readTime: 'Journal Story',
+              image: p.cover_image_url || '/images/bilva-leaves.webp',
+              snippet: p.excerpt,
+            }))
+          )
+        }
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [])
+
   return (
     <section className="section-home-blogs" id="blogs" aria-label="The Koovalam Journal — Articles and Reflections">
       <div className="wrap">
@@ -51,9 +79,13 @@ export default function BlogsSection() {
 
         {/* 3-Card Grid */}
         <div className="home-blogs-grid">
-          {FEATURED_BLOGS.map((blog) => (
+          {blogs.map((blog) => (
             <article key={blog.id} className="home-blog-card">
-              <a href="/blogs.html" className="home-blog-link" aria-label={`Read ${blog.title}`}>
+              <a
+                href={blog.slug ? `/blog/${blog.slug}` : '/blogs'}
+                className="home-blog-link"
+                aria-label={`Read ${blog.title}`}
+              >
                 <div className="home-blog-media">
                   <img src={blog.image} alt={blog.title} loading="lazy" />
                   <span className="home-blog-badge">{blog.category}</span>
