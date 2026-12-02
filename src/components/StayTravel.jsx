@@ -108,11 +108,11 @@ export default function StayTravel() {
                 <ul className="card-specs-list">
                   <li>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--antique-brass)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                    <span>Double Occupancy (Twin Sharing) · ₹17,999 / person</span>
+                    <span>Double Occupancy (Twin Sharing) · ₹14,499 / person</span>
                   </li>
                   <li>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--antique-brass)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
-                    <span>Single Occupancy (Private Room) · ₹26,999 / person</span>
+                    <span>Single Occupancy (Private Room) · ₹17,699 / person</span>
                   </li>
                   <li>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--antique-brass)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>

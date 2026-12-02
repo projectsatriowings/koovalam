@@ -78,11 +78,11 @@ export function DatesCard() {
             <div className="dates-status-pillar-card">
               <div className="pillar-header">
                 <span className="pillar-eyebrow">INVESTMENT &amp; PRICING</span>
-                <span className="pillar-badge badge-confirmed">From ₹17,999 / person</span>
+                <span className="pillar-badge badge-confirmed">From ₹14,499 / person</span>
               </div>
-              <h3 className="pillar-title">Pricing — Double ₹17,999 · Single ₹26,999</h3>
+              <h3 className="pillar-title">Pricing — Double ₹14,499 · Single ₹17,699</h3>
               <p className="pillar-text">
-                Retreat investment is ₹17,999 per person for Double Occupancy (Twin-Sharing) and ₹26,999 per person for Single Occupancy (Private Room). Clearly stated per person to ensure full transparency.
+                Retreat investment is ₹14,499 per person for Double Occupancy (Twin-Sharing) and ₹17,699 per person for Single Occupancy (Private Room). Clearly stated per person to ensure full transparency.
               </p>
               <div className="pillar-footer">
                 <span className="pillar-status-note">Double &amp; Single Occupancy Available</span>
@@ -113,7 +113,7 @@ export function DatesCard() {
               </div>
               <div className="spec-item">
                 <span className="spec-label">Investment</span>
-                <span className="spec-value">Double ₹17,999 · Single ₹26,999 / person</span>
+                <span className="spec-value">Double ₹14,499 · Single ₹17,699 / person</span>
               </div>
               <div className="spec-item">
                 <span className="spec-label">Check-In</span>

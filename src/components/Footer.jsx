@@ -128,7 +128,7 @@ export default function Footer() {
                 <strong>Dining:</strong> Wholesome vegetarian meals planned
               </li>
               <li>
-                <strong>Investment:</strong> Double ₹17,999 · Single ₹26,999 / person
+                <strong>Investment:</strong> Double ₹14,499 · Single ₹17,699 / person
               </li>
             </ul>
           </div>

@@ -33,7 +33,7 @@ export const faqCategories = [
     questions: [
       {
         q: 'What accommodation is provided?',
-        a: 'Three nights of quiet nature cottage accommodation at Oxyfarm Resorts, Wayanad are included. Both Double Occupancy (Twin Sharing at ₹17,999/person) and Single Occupancy (Private Room at ₹26,999/person) are available.',
+        a: 'Three nights of quiet nature cottage accommodation at Oxyfarm Resorts, Wayanad are included. Both Double Occupancy (Twin Sharing at ₹14,499/person) and Single Occupancy (Private Room at ₹17,699/person) are available.',
       },
       {
         q: 'Are meals vegetarian?',
@@ -113,7 +113,7 @@ export const faqCategories = [
       },
       {
         q: 'What is the retreat investment and what is included?',
-        a: 'The retreat investment is ₹17,999 per person for Double Occupancy (Twin Sharing) and ₹26,999 per person for Single Occupancy (Private Room). This clearly stated per-person fee covers 3 nights accommodation in Wayanad, all scheduled vegetarian meals, guided yoga, meditation, breathwork, excursions, and take-home materials.',
+        a: 'The retreat investment is ₹14,499 per person for Double Occupancy (Twin Sharing) and ₹17,699 per person for Single Occupancy (Private Room). This clearly stated per-person fee covers 3 nights accommodation in Wayanad, all scheduled vegetarian meals, guided yoga, meditation, breathwork, excursions, and take-home materials.',
       },
       {
         q: 'How does the reservation process work?',

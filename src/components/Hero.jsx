@@ -155,7 +155,7 @@ export default function Hero({ onOpenEnquiry }) {
                 <strong className="trip-strip-price">{site.retreat.price}</strong>
                 <span className="trip-strip-unit">/ person</span>
               </div>
-              <span className="trip-strip-sub">Double ₹17,999 · Single ₹26,999</span>
+              <span className="trip-strip-sub">Double ₹14,499 · Single ₹17,699</span>
             </div>
           </div>
         </div>

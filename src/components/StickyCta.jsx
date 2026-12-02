@@ -68,7 +68,7 @@ export default function StickyCta() {
         <div className="travel-sticky-info">
           <div className="sticky-price-row">
             <span style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.75)', marginRight: '3px' }}>From</span>
-            <strong className="sticky-price">₹17,999</strong>
+            <strong className="sticky-price">₹14,499</strong>
             <span className="sticky-unit">/ person</span>
           </div>
           <span className="sticky-dates-tag">Wayanad · Dec 25–28 · Twin &amp; Single</span>

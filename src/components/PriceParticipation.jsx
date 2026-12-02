@@ -47,7 +47,7 @@ export default function PriceParticipation() {
                   <span className="tier-box-label">Double Occupancy</span>
                   <div className="tier-box-price-wrap">
                     <span className="tier-box-currency">₹</span>
-                    <span className="tier-box-num">17,999</span>
+                    <span className="tier-box-num">14,499</span>
                     <span className="tier-box-unit">/ person</span>
                   </div>
                   <span className="tier-box-note">
@@ -60,7 +60,7 @@ export default function PriceParticipation() {
                   <span className="tier-box-label label-gold">Single Occupancy</span>
                   <div className="tier-box-price-wrap">
                     <span className="tier-box-currency">₹</span>
-                    <span className="tier-box-num">26,999</span>
+                    <span className="tier-box-num">17,699</span>
                     <span className="tier-box-unit">/ person</span>
                   </div>
                   <span className="tier-box-note">

@@ -49,14 +49,14 @@ export const PICKUP_OPTIONS = [
 
 export const ACCOMMODATION_OPTIONS = [
   {
-    value: 'Double Occupancy / Twin Sharing (₹17,999 per person)',
+    value: 'Double Occupancy / Twin Sharing (₹14,499 per person)',
     title: 'Double Occupancy (Twin Sharing)',
-    description: '₹17,999 per person — two guests sharing room',
+    description: '₹14,499 per person — two guests sharing room',
   },
   {
-    value: 'Single Occupancy / Private Room (₹26,999 per person)',
+    value: 'Single Occupancy / Private Room (₹17,699 per person)',
     title: 'Single Occupancy (Private Room)',
-    description: '₹26,999 per person — dedicated private room for one guest',
+    description: '₹17,699 per person — dedicated private room for one guest',
   },
   {
     value: 'Need Guidance / Flexible',

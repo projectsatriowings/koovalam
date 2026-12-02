@@ -548,25 +548,25 @@ export const stayFoodTravel = {
 
 // 4. Investment & Participation
 export const investment = {
-  price: '₹17,999',
-  doublePrice: '₹17,999',
-  singlePrice: '₹26,999',
+  price: '₹14,499',
+  doublePrice: '₹14,499',
+  singlePrice: '₹17,699',
   unit: 'per person',
   statusTag: 'Confirmed Investment Tiers',
   clarityNote:
-    'Double Occupancy: ₹17,999 per person · Single Occupancy: ₹26,999 per person. Experience four days of mindful living, connection, relaxation and self-discovery in the serene landscapes of Wayanad.',
+    'Double Occupancy: ₹14,499 per person · Single Occupancy: ₹17,699 per person. Experience four days of mindful living, connection, relaxation and self-discovery in the serene landscapes of Wayanad.',
   tiers: [
     {
       name: 'Double Occupancy',
       tag: 'Twin-Sharing',
-      price: '₹17,999',
+      price: '₹14,499',
       unit: 'per person',
       desc: 'Two guests sharing a spacious room with twin beds',
     },
     {
       name: 'Single Occupancy',
       tag: 'Private Room',
-      price: '₹26,999',
+      price: '₹17,699',
       unit: 'per person',
       desc: 'Dedicated private room for one guest',
     },
@@ -604,7 +604,7 @@ export const compactFaqs = [
   },
   {
     q: 'What are the stay and meal arrangements?',
-    a: 'Accommodation is provided at Oxyfarm Resorts, Wayanad in both Double Occupancy (Twin-Sharing at ₹17,999 per person) and Single Occupancy (Private Room at ₹26,999 per person) for 3 nights. Freshly prepared vegetarian meals and herbal drinking water are included throughout.',
+    a: 'Accommodation is provided at Oxyfarm Resorts, Wayanad in both Double Occupancy (Twin-Sharing at ₹14,499 per person) and Single Occupancy (Private Room at ₹17,699 per person) for 3 nights. Freshly prepared vegetarian meals and herbal drinking water are included throughout.',
   },
   {
     q: 'Are the temple visits and cultural performances included?',
