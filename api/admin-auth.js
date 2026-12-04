@@ -6,6 +6,7 @@ import {
   clearSessionCookie,
   requireAdmin,
   checkLoginRateLimit,
+  recordFailedLoginAttempt,
   resetLoginRateLimit,
 } from './auth.js'
 import { sendJson, parseJsonBody, getClientIp } from './http-utils.js'
@@ -17,16 +18,6 @@ export async function handleAdminAuth(req, res, pathname) {
       return sendJson(res, 405, { success: false, error: 'Method Not Allowed' })
     }
 
-    const ip = getClientIp(req)
-    const rate = checkLoginRateLimit(ip)
-    if (!rate.allowed) {
-      res.setHeader('Retry-After', String(rate.retryAfterSec))
-      return sendJson(res, 429, {
-        success: false,
-        error: `Too many login attempts. Please try again in ${Math.ceil(rate.retryAfterSec / 60)} minutes.`,
-      })
-    }
-
     try {
       const body = await parseJsonBody(req)
       const email = String(body.email || '').trim().toLowerCase()
@@ -36,6 +27,17 @@ export async function handleAdminAuth(req, res, pathname) {
         return sendJson(res, 400, { success: false, error: 'Email and password are required' })
       }
 
+      const ip = getClientIp(req)
+      const rateKey = `${ip}:${email}`
+      const rate = checkLoginRateLimit(rateKey)
+      if (!rate.allowed) {
+        res.setHeader('Retry-After', String(rate.retryAfterSec))
+        return sendJson(res, 429, {
+          success: false,
+          error: `Too many login attempts. Please try again in ${Math.ceil(rate.retryAfterSec / 60)} minutes.`,
+        })
+      }
+
       const result = await query(
         'SELECT id, name, email, password_hash, role, is_active FROM admin_users WHERE email = $1 LIMIT 1',
         [email]
@@ -43,10 +45,11 @@ export async function handleAdminAuth(req, res, pathname) {
       const user = result.rows[0]
 
       if (!user || !user.is_active || !verifyPassword(password, user.password_hash)) {
+        recordFailedLoginAttempt(rateKey)
         return sendJson(res, 401, { success: false, error: 'Invalid email or password' })
       }
 
-      resetLoginRateLimit(ip)
+      resetLoginRateLimit(rateKey)
       await query('UPDATE admin_users SET last_login_at = NOW() WHERE id = $1', [user.id])
 
       const token = signSessionToken({

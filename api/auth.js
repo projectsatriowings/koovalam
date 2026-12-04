@@ -4,9 +4,9 @@ import { query } from './db.js'
 const SESSION_COOKIE_NAME = 'koovalam_admin_session'
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7 // 7 days
 
-// In-memory login rate limiter: max 5 attempts per 15 minutes per IP
+// In-memory login rate limiter: max 10 failed attempts per 15 minutes per IP+email
 const loginAttempts = new Map()
-const MAX_ATTEMPTS = 5
+const MAX_ATTEMPTS = 10
 const WINDOW_MS = 15 * 60 * 1000
 
 function getSessionSecret() {
@@ -149,21 +149,29 @@ export async function requireAdmin(req, res) {
   }
 }
 
-export function checkLoginRateLimit(ip) {
+export function checkLoginRateLimit(key) {
   const now = Date.now()
-  const entry = loginAttempts.get(ip)
+  const entry = loginAttempts.get(key)
   if (!entry || now - entry.windowStart > WINDOW_MS) {
-    loginAttempts.set(ip, { count: 1, windowStart: now })
     return { allowed: true }
   }
   if (entry.count >= MAX_ATTEMPTS) {
     const retryAfterSec = Math.ceil((WINDOW_MS - (now - entry.windowStart)) / 1000)
     return { allowed: false, retryAfterSec }
   }
-  entry.count += 1
   return { allowed: true }
 }
 
-export function resetLoginRateLimit(ip) {
-  loginAttempts.delete(ip)
+export function recordFailedLoginAttempt(key) {
+  const now = Date.now()
+  const entry = loginAttempts.get(key)
+  if (!entry || now - entry.windowStart > WINDOW_MS) {
+    loginAttempts.set(key, { count: 1, windowStart: now })
+    return
+  }
+  entry.count += 1
+}
+
+export function resetLoginRateLimit(key) {
+  loginAttempts.delete(key)
 }
