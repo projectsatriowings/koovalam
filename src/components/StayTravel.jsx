@@ -17,6 +17,9 @@ function GalleryTile({ photo, className, featured = false }) {
       <img
         src={photo.src}
         alt={photo.alt}
+        title={photo.title}
+        width="800"
+        height="600"
         loading="lazy"
         decoding="async"
         className="gallery-img"
@@ -93,6 +96,9 @@ export default function StayTravel() {
               <img
                 src="images/resort/resort-entrance.jpg"
                 alt="Retreat accommodation grounds at Oxyfarm Resorts, Wayanad"
+                title="Oxyfarm Resorts Wayanad Accommodation"
+                width="800"
+                height="533"
                 className="stay-media-slot"
                 loading="lazy"
               />
@@ -133,6 +139,9 @@ export default function StayTravel() {
               <img
                 src="images/resort/dining-area.jpg"
                 alt="Retreat dining area overlooking forest canopy at Oxyfarm Resorts, Wayanad"
+                title="Sattvic Forest-View Dining Pavilion"
+                width="800"
+                height="533"
                 className="stay-media-slot"
                 loading="lazy"
               />
@@ -173,6 +182,9 @@ export default function StayTravel() {
               <img
                 src="images/pickup-transport.jpg"
                 alt="Arrival pickup transport in Kerala"
+                title="Koovalam Retreat Arrival Pickup & Transport"
+                width="800"
+                height="533"
                 className="stay-media-slot"
                 loading="lazy"
               />

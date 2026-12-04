@@ -38,6 +38,7 @@ export default function RetreatMedia({ imageName, altFallback, hasWebp = false }
       <img
         src={`images/${imageName}.jpg`}
         alt={meta.alt}
+        title={meta.alt}
         width={meta.w}
         height={meta.h}
         loading="lazy"

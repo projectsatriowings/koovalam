@@ -138,6 +138,9 @@ export default function PublicBlogsPage() {
                       <img
                         src={blog.cover_image_url || '/images/bilva-leaves.webp'}
                         alt={blog.cover_image_alt || blog.title}
+                        title={blog.title}
+                        width="500"
+                        height="320"
                         loading="lazy"
                       />
                       <span className="home-blog-badge">{blog.category}</span>

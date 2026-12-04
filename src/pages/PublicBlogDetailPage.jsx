@@ -176,6 +176,9 @@ export default function PublicBlogDetailPage({ slug }) {
                 <img
                   src={post.cover_image_url}
                   alt={post.cover_image_alt || post.title}
+                  title={post.title}
+                  width="900"
+                  height="460"
                   style={{
                     width: '100%',
                     maxHeight: '460px',
@@ -214,6 +217,9 @@ export default function PublicBlogDetailPage({ slug }) {
                         <img
                           src={r.cover_image_url || '/images/bilva-leaves.webp'}
                           alt={r.cover_image_alt || r.title}
+                          title={r.title}
+                          width="500"
+                          height="320"
                           loading="lazy"
                         />
                         <span className="home-blog-badge">{r.category}</span>

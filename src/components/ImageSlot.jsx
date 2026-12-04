@@ -22,6 +22,7 @@ export default function ImageSlot({ name, eager = false, className = '' }) {
         <img
           src={`images/${name}.jpg`}
           alt={meta.alt}
+          title={meta.alt}
           width={meta.w}
           height={meta.h}
           decoding="async"

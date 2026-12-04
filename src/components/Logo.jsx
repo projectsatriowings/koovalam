@@ -58,6 +58,7 @@ export function LeafMark({ color = 'currentColor', stemColor, size = 34, classNa
 
 export default function Logo({ light = false, size, className = '', style = {} }) {
   const h = size ?? (light ? 56 : 50)
+  const w = Math.round(h * (600 / 422))
   const src = light ? '/images/koovalam-logo-light.png' : '/images/koovalam-logo.png'
   return (
     <span
@@ -67,6 +68,8 @@ export default function Logo({ light = false, size, className = '', style = {} }
       <img
         src={src}
         alt="Koovalam"
+        title="Koovalam Spiritual Wellness Retreat"
+        width={w}
         height={h}
         style={{
           height: `${h}px`,

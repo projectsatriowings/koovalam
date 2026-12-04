@@ -138,6 +138,9 @@ export default function Itinerary() {
               <img
                 src={currentVisual.src}
                 alt={currentVisual.alt}
+                title={currentVisual.alt}
+                width="900"
+                height="600"
                 className="spread-img"
                 loading="lazy"
                 decoding="async"

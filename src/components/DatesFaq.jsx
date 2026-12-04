@@ -223,6 +223,7 @@ export function DatesCard() {
                 <img
                   src="images/final-cta-bg.jpg"
                   alt="Sunrise light filtering through tall Kerala canopy trees"
+                  title="Koovalam Spiritual Wellness Retreat in Wayanad"
                   width="1600"
                   height="1066"
                   loading="lazy"

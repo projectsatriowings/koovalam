@@ -87,7 +87,7 @@ export default function BlogsSection() {
                 aria-label={`Read ${blog.title}`}
               >
                 <div className="home-blog-media">
-                  <img src={blog.image} alt={blog.title} loading="lazy" />
+                  <img src={blog.image} alt={blog.title} title={blog.title} width="500" height="320" loading="lazy" />
                   <span className="home-blog-badge">{blog.category}</span>
                   <span className="home-blog-read-tag">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>

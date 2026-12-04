@@ -39,6 +39,7 @@ export default function Hero({ onOpenEnquiry }) {
           <img
             src="images/hero-bg.jpg"
             alt="Misty morning light through lush Kerala palm canopy and peaceful nature retreat"
+            title="Koovalam Spiritual Wellness & Nature Retreat in Kerala"
             width="1600"
             height="1066"
             fetchpriority="high"

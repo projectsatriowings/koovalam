@@ -4,9 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self'; frame-src 'self' https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self';" />
-  <title>The Koovalam Journal — Spiritual Wellness, Nature &amp; Mindful Living</title>
+  <title>Koovalam Journal — Wellness, Nature &amp; Mindful Living</title>
   <meta name="description" content="Read articles and stories on Ayurvedic wisdom, gentle yoga, Kerala nature sanctuaries, and spiritual retreat living from Koovalam in Wayanad." />
   <link rel="canonical" href="https://koovalam.com/blogs.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Koovalam Journal — Wellness, Nature &amp; Mindful Living" />
+  <meta property="og:description" content="Read articles and stories on Ayurvedic wisdom, gentle yoga, Kerala nature sanctuaries, and spiritual retreat living from Koovalam in Wayanad." />
+  <meta property="og:url" content="https://koovalam.com/blogs.html" />
+  <meta property="og:image" content="https://koovalam.com/images/og-share.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Koovalam Journal — Wellness, Nature &amp; Mindful Living" />
+  <meta name="twitter:description" content="Read articles and stories on Ayurvedic wisdom, gentle yoga, Kerala nature sanctuaries, and spiritual retreat living from Koovalam in Wayanad." />
+  <meta name="twitter:image" content="https://koovalam.com/images/og-share.jpg" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=3" />
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=3" />
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png?v=3" />
@@ -317,12 +326,21 @@
       font-weight: 400;
     }
 
+    .journal-subtitle {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+      font-weight: 500;
+      color: var(--botanical-green);
+      margin-bottom: 0.45rem;
+      line-height: 1.3;
+    }
+
     .journal-masthead p {
       font-size: 0.95rem;
       color: var(--text-muted);
-      max-width: 620px;
-      margin: 0 auto;
-      line-height: 1.55;
+      max-width: 720px;
+      margin: 0 auto 0.5rem;
+      line-height: 1.6;
     }
 
     /* Toolbar: Filters + Compact Search */
@@ -1376,7 +1394,7 @@
   <header class="header header-solid" role="banner">
     <div class="wrap">
       <a href="/#top" aria-label="Koovalam — Return to home" class="header-logo-link">
-        <img src="/images/koovalam-logo.png" alt="Koovalam" class="header-logo-img" />
+        <img src="/images/koovalam-logo.png" alt="Koovalam" title="Koovalam Spiritual Wellness Retreat" width="600" height="422" class="header-logo-img" />
       </a>
 
       <!-- Primary Navigation -->
@@ -1428,7 +1446,8 @@
   <!-- Compact Masthead (Articles visible immediately) -->
   <div class="journal-masthead">
     <h1>The Koovalam <em>Journal</em></h1>
-    <p>Articles and field notes on Ayurvedic wisdom, gentle yoga, and nature sanctuary living in Wayanad, Kerala.</p>
+    <h2 class="journal-subtitle">Stories of Ayurveda, Gentle Yoga &amp; Nature Sanctuary Living in Wayanad</h2>
+    <p>Articles and field notes on Ayurvedic wisdom, gentle classical yoga, pranayama breathwork, and mindful sanctuary living in the Western Ghats of Wayanad, Kerala. Inspired by the sacred Bilva tree, our essays explore how body (Sharira), mind (Manas), and soul (Atman) find quiet balance through sattvic Kerala nourishment, Yoga Nidra deep rest, forest bathing, and unhurried visits to ancient heritage sites like Tirunelli Temple.</p>
   </div>
 
   <!-- Streamlined Toolbar: Filters + Compact Search -->
@@ -1480,7 +1499,7 @@
       <!-- Article 1: Sacred Bilva Tree -->
       <article class="article-card" data-category="ayurveda">
         <div class="card-media">
-          <img src="images/bilva-leaves.webp" alt="Sacred Bilva leaves bathed in gentle morning mist" width="500" height="320" loading="eager" />
+          <img src="images/bilva-leaves.webp" alt="Sacred Bilva leaves bathed in gentle morning mist" title="Sacred Bilva Leaves — Koovalam Philosophy" width="500" height="320" loading="eager" />
           <span class="card-floating-badge">Ayurveda &amp; Symbolism</span>
           <span class="card-read-tag">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
@@ -1493,7 +1512,7 @@
             <span class="meta-dot">&bull;</span>
             <span class="meta-edition">Issue No. 01</span>
           </div>
-          <h2 class="card-title">The Wisdom of the Sacred Bilva Tree: Balancing Sharira, Manas &amp; Atman</h2>
+          <h3 class="card-title">The Wisdom of the Sacred Bilva Tree: Balancing Sharira, Manas &amp; Atman</h3>
           <p class="article-snippet">
             The Bilva leaf's three joined leaflets symbolize body, mind, and spirit. Caring for all three in equal measure brings steady peace and radiant vitality.
           </p>
@@ -1511,7 +1530,7 @@
       <!-- Article 2: Wayanad Nature Immersion -->
       <article class="article-card" data-category="nature">
         <div class="card-media">
-          <img src="images/tea-plantation-walk.jpg" alt="Misty green tea gardens in Wayanad hills" width="500" height="320" loading="lazy" />
+          <img src="images/tea-plantation-walk.jpg" alt="Misty green tea gardens in Wayanad hills" title="Wayanad Tea Gardens and Misty Hills" width="500" height="320" loading="lazy" />
           <span class="card-floating-badge">Wayanad &amp; Nature</span>
           <span class="card-read-tag">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
@@ -1524,7 +1543,7 @@
             <span class="meta-dot">&bull;</span>
             <span class="meta-edition">Field Notes</span>
           </div>
-          <h2 class="card-title">Finding Silence in the Mist: Healing Digital Fatigue in Wayanad</h2>
+          <h3 class="card-title">Finding Silence in the Mist: Healing Digital Fatigue in Wayanad</h3>
           <p class="article-snippet">
             Constant alerts and screens tire our nervous system. A gentle sanctuary stay in Wayanad invites you to step onto misty trails and rediscover mental calm.
           </p>
@@ -1542,7 +1561,7 @@
       <!-- Article 3: Pranayama & Gentle Yoga -->
       <article class="article-card" data-category="mindfulness">
         <div class="card-media">
-          <img src="images/practice-pranayama.webp" alt="Quiet morning breathwork overlooking lush Kerala hills" width="500" height="320" loading="lazy" />
+          <img src="images/practice-pranayama.webp" alt="Quiet morning breathwork overlooking lush Kerala hills" title="Morning Pranayama Breathwork in Kerala" width="500" height="320" loading="lazy" />
           <span class="card-floating-badge">Mindfulness &amp; Breath</span>
           <span class="card-read-tag">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
@@ -1555,7 +1574,7 @@
             <span class="meta-dot">&bull;</span>
             <span class="meta-edition">Pranayama</span>
           </div>
-          <h2 class="card-title">The Power of Gentle Breathing: Why Slow Pranayama Calms the Modern Heart</h2>
+          <h3 class="card-title">The Power of Gentle Breathing: Why Slow Pranayama Calms the Modern Heart</h3>
           <p class="article-snippet">
             Authentic yoga starts in the cadence of the breath. Three classical pranayama flows that settle the vagus nerve and anchor the racing mind.
           </p>
@@ -1573,7 +1592,7 @@
       <!-- Article 4: Ancient Heritage & Temple Walk -->
       <article class="article-card" data-category="heritage">
         <div class="card-media">
-          <img src="images/tirunelli-valley.jpg" alt="Ancient stone pillars and green valley surrounding Tirunelli Temple" width="500" height="320" loading="lazy" />
+          <img src="images/tirunelli-valley.jpg" alt="Ancient stone pillars and green valley surrounding Tirunelli Temple" title="Tirunelli Temple Valley in Wayanad" width="500" height="320" loading="lazy" />
           <span class="card-floating-badge">Spiritual Heritage</span>
           <span class="card-read-tag">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
@@ -1586,7 +1605,7 @@
             <span class="meta-dot">&bull;</span>
             <span class="meta-edition">Ancient Lore</span>
           </div>
-          <h2 class="card-title">Morning at Tirunelli: Ancient Stone Pillars and Sacred Mountain Streams</h2>
+          <h3 class="card-title">Morning at Tirunelli: Ancient Stone Pillars and Sacred Mountain Streams</h3>
           <p class="article-snippet">
             Resting beneath the green Brahmagiri hills, Tirunelli's weathered granite columns and sacred Papanasini stream offer a sanctuary of timeless spiritual calm.
           </p>
@@ -1604,7 +1623,7 @@
       <!-- Article 5: Sattvic Food & Cooking -->
       <article class="article-card" data-category="ayurveda">
         <div class="card-media">
-          <img src="images/included-meals.jpg" alt="Wholesome Kerala vegetarian meals served on natural banana leaf" width="500" height="320" loading="lazy" />
+          <img src="images/included-meals.jpg" alt="Wholesome Kerala vegetarian meals served on natural banana leaf" title="Sattvic Kerala Vegetarian Cuisine" width="500" height="320" loading="lazy" />
           <span class="card-floating-badge">Ayurveda &amp; Food</span>
           <span class="card-read-tag">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
@@ -1617,7 +1636,7 @@
             <span class="meta-dot">&bull;</span>
             <span class="meta-edition">Farm to Table</span>
           </div>
-          <h2 class="card-title">The Sattvic Kitchen: Nourishing the Body with Fresh Local Kerala Produce</h2>
+          <h3 class="card-title">The Sattvic Kitchen: Nourishing the Body with Fresh Local Kerala Produce</h3>
           <p class="article-snippet">
             Ayurvedic cuisine emphasizes natural vitality. Fresh farm vegetables, hand-pressed coconut milk, and gentle spices bring light, effortless digestion.
           </p>
@@ -1635,7 +1654,7 @@
       <!-- Article 6: Guided Rest & Yoga Nidra -->
       <article class="article-card" data-category="mindfulness">
         <div class="card-media">
-          <img src="images/practice-yoga-nidra.webp" alt="Quiet relaxation deck under the Kerala forest canopy" width="500" height="320" loading="lazy" />
+          <img src="images/practice-yoga-nidra.webp" alt="Quiet relaxation deck under the Kerala forest canopy" title="Yoga Nidra Relaxation Deck in Wayanad" width="500" height="320" loading="lazy" />
           <span class="card-floating-badge">Mindfulness &amp; Breath</span>
           <span class="card-read-tag">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
@@ -1648,7 +1667,7 @@
             <span class="meta-dot">&bull;</span>
             <span class="meta-edition">Deep Renewal</span>
           </div>
-          <h2 class="card-title">Yoga Nidra: The Art of Conscious Deep Sleep for Physical Regeneration</h2>
+          <h3 class="card-title">Yoga Nidra: The Art of Conscious Deep Sleep for Physical Regeneration</h3>
           <p class="article-snippet">
             Lying in complete comfort on soft mats while guided through bodily awareness, Yoga Nidra renews mental and physical energy in thirty minutes of deep rest.
           </p>
@@ -1666,7 +1685,7 @@
       <!-- Article 7: Forest Bathing & Botanical Peace -->
       <article class="article-card" data-category="nature">
         <div class="card-media">
-          <img src="images/gurukula-botanical-sanctuary.jpg" alt="Sunlight streaming through tall trees and lush ferns" width="500" height="320" loading="lazy" />
+          <img src="images/gurukula-botanical-sanctuary.jpg" alt="Sunlight streaming through tall trees and lush ferns" title="Gurukula Botanical Sanctuary Canopy in Western Ghats" width="500" height="320" loading="lazy" />
           <span class="card-floating-badge">Wayanad &amp; Nature</span>
           <span class="card-read-tag">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
@@ -1679,7 +1698,7 @@
             <span class="meta-dot">&bull;</span>
             <span class="meta-edition">Canopy Walk</span>
           </div>
-          <h2 class="card-title">Forest Bathing in the Western Ghats: Why Tree Canopies Heal Our Senses</h2>
+          <h3 class="card-title">Forest Bathing in the Western Ghats: Why Tree Canopies Heal Our Senses</h3>
           <p class="article-snippet">
             Walking beneath ancient tree canopies releases airborne plant oils that lower stress and restore calm. An unhurried nature walk for all senses.
           </p>
@@ -1699,7 +1718,7 @@
     <section class="retreat-cta-card" aria-labelledby="retreat-banner-title">
       <div class="cta-inner">
         <div class="cta-eyebrow">✦ EXPERIENCE THIS IN PERSON ✦</div>
-        <h2 id="retreat-banner-title" class="cta-title">Join Our Spiritual Wellness Retreat in Wayanad</h2>
+        <h3 id="retreat-banner-title" class="cta-title">Join Our Spiritual Wellness Retreat in Wayanad</h3>
         <p class="cta-lead">
           A 4-day, 3-night intimate retreat at Oxyfarm Resorts. Guided morning breathwork, ancient forest walks, wholesome sattvic food, and sacred temple visits.
         </p>
@@ -1740,7 +1759,7 @@
   <footer class="site-footer" role="contentinfo">
     <div class="footer-wrap">
       <div class="footer-brand-col">
-        <img src="/images/koovalam-logo-light.png" alt="Koovalam" class="footer-brand-logo" />
+        <img src="/images/koovalam-logo-light.png" alt="Koovalam" title="Koovalam Spiritual Wellness Retreat" width="654" height="460" class="footer-brand-logo" />
         <p class="footer-brand-motto">Rooted in Nature. Connected to Soul.</p>
         <p class="footer-brand-desc">
           Inspired by the sacred Bilva tree and rooted in the traditional wisdom of Kerala, Koovalam connects natural living, spiritual wellness retreats, and holistic experiences.
@@ -2078,7 +2097,7 @@
                 ${art.readTime}
               </span>
             </div>
-            <h2 class="modal-article-title">${art.title}</h2>
+            <h3 class="modal-article-title">${art.title}</h3>
             <div class="modal-meta-row">
               <span>By ${art.author || 'Koovalam Sanctuary'}</span>
               <span class="meta-dot">&bull;</span>
@@ -2089,7 +2108,7 @@
           </div>
           ${art.image ? `
             <div class="modal-hero-media">
-              <img src="${art.image}" alt="${art.imageAlt || art.title}" loading="lazy" />
+              <img src="${art.image}" alt="${art.imageAlt || art.title}" title="${art.title}" width="900" height="520" loading="lazy" />
             </div>
           ` : ''}
           <div class="modal-article-body">
