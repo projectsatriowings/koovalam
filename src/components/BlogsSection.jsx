@@ -119,8 +119,8 @@ export default function BlogsSection() {
 
         {/* View All Button */}
         <div className="home-blogs-footer text-center">
-          <a href="/blogs.html" className="btn btn-secondary btn-view-all-blogs">
-            <span>Explore All 7 Journal Stories</span>
+          <a href="/blogs" className="btn btn-secondary btn-view-all-blogs">
+            <span>Explore All Journal Stories</span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />

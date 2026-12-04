@@ -158,6 +158,14 @@ const server = http.createServer(async (req, res) => {
     return
   }
 
+  // Redirect legacy static /blogs.html and /blog.html to dynamic DB-backed /blogs page
+  if (pathname === '/blogs.html' || pathname === '/blog.html') {
+    res.statusCode = 301
+    res.setHeader('Location', '/blogs')
+    res.end()
+    return
+  }
+
   // Safe file path resolution within DIST_DIR (and public/uploads for runtime uploads)
   let safePath = path.normalize(pathname).replace(/^(\.\.[/\\])+/, '')
   let filePath = pathname.startsWith('/uploads/')

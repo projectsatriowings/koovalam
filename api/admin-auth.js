@@ -4,7 +4,7 @@ import {
   signSessionToken,
   setSessionCookie,
   clearSessionCookie,
-  requireAdmin,
+  getAdminFromRequest,
   checkLoginRateLimit,
   recordFailedLoginAttempt,
   resetLoginRateLimit,
@@ -88,17 +88,34 @@ export async function handleAdminAuth(req, res, pathname) {
     if (req.method !== 'GET') {
       return sendJson(res, 405, { success: false, error: 'Method Not Allowed' })
     }
-    const admin = await requireAdmin(req, res)
-    if (!admin) return
-    return sendJson(res, 200, {
-      success: true,
-      user: {
-        id: admin.id,
-        name: admin.name,
-        email: admin.email,
-        role: admin.role,
-      },
-    })
+    const session = getAdminFromRequest(req)
+    if (!session || !session.id) {
+      return sendJson(res, 200, { success: false, authenticated: false, user: null })
+    }
+    try {
+      const result = await query(
+        'SELECT id, name, email, role, is_active FROM admin_users WHERE id = $1 LIMIT 1',
+        [session.id]
+      )
+      const admin = result.rows[0]
+      if (!admin || !admin.is_active) {
+        clearSessionCookie(res)
+        return sendJson(res, 200, { success: false, authenticated: false, user: null })
+      }
+      return sendJson(res, 200, {
+        success: true,
+        authenticated: true,
+        user: {
+          id: admin.id,
+          name: admin.name,
+          email: admin.email,
+          role: admin.role,
+        },
+      })
+    } catch (err) {
+      console.error('[Auth Me Error]', err.message)
+      return sendJson(res, 500, { success: false, error: 'Authentication check failed' })
+    }
   }
 
   return sendJson(res, 404, { success: false, error: 'Not Found' })
