@@ -73,7 +73,7 @@ export async function handlePublicBlogs(req, res, pathname, searchParams) {
          FROM blog_posts p
          ${viewsJoin}
          ${whereClause}
-         ORDER BY p.featured DESC, p.published_at DESC NULLS LAST
+         ORDER BY p.published_at DESC NULLS LAST, p.id DESC
          LIMIT $${listParams.length - 1} OFFSET $${listParams.length}`,
         listParams
       )
