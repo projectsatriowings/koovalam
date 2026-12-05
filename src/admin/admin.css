@@ -41,10 +41,13 @@
 }
 
 .kvl-admin-brand-sub {
+  font-family: var(--font-body, 'DM Sans', sans-serif);
   font-size: 0.72rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--antique-gold-soft, #C8AF7B);
+  border-left: 1px solid rgba(200, 175, 123, 0.35);
+  padding-left: 12px;
 }
 
 .kvl-admin-nav {
@@ -54,6 +57,7 @@
 }
 
 .kvl-nav-btn {
+  font-family: inherit;
   background: transparent;
   border: 1px solid transparent;
   color: rgba(247, 244, 236, 0.78);
@@ -111,6 +115,7 @@
 
 /* Buttons */
 .kvl-btn {
+  font-family: inherit;
   display: inline-flex;
   align-items: center;
   justify-content: center;

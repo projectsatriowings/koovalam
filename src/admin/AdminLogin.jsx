@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
-import { LeafMark } from '../components/Logo.jsx'
+import Logo from '../components/Logo.jsx'
 import './admin.css'
 
 export default function AdminLogin({ onSuccess }) {
@@ -60,19 +60,8 @@ export default function AdminLogin({ onSuccess }) {
         }}
       >
         <div style={{ textAlign: 'center', marginBottom: '28px' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
-            <LeafMark color="#A1844D" size={18} />
-            <span
-              style={{
-                fontFamily: 'var(--font-brand, Cinzel, serif)',
-                fontSize: '1.1rem',
-                letterSpacing: '0.16em',
-                fontWeight: 700,
-                color: '#102C24',
-              }}
-            >
-              KOOVALAM
-            </span>
+          <div style={{ display: 'inline-flex', justifyContent: 'center', marginBottom: '12px' }}>
+            <Logo size={56} />
           </div>
           <h1
             style={{

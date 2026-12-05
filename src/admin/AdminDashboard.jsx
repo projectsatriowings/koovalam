@@ -9,7 +9,7 @@ import {
   Trash2,
   ExternalLink,
 } from 'lucide-react'
-import { LeafMark } from '../components/Logo.jsx'
+import Logo from '../components/Logo.jsx'
 import AnalyticsView from './AnalyticsView.jsx'
 import BlogEditor from './BlogEditor.jsx'
 import AdminLogin from './AdminLogin.jsx'
@@ -141,11 +141,8 @@ export default function AdminDashboard() {
     <div className="kvl-admin-shell">
       <header className="kvl-admin-header">
         <a href="/admin" className="kvl-admin-brand" onClick={(e) => { e.preventDefault(); setTab('overview') }}>
-          <LeafMark color="#C8AF7B" size={18} />
-          <div>
-            <div className="kvl-admin-brand-title">KOOVALAM</div>
-            <div className="kvl-admin-brand-sub">Journal Admin</div>
-          </div>
+          <Logo light size={44} />
+          <span className="kvl-admin-brand-sub">Journal Admin</span>
         </a>
 
         <nav className="kvl-admin-nav" aria-label="Admin navigation">
