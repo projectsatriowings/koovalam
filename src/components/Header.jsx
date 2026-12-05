@@ -33,31 +33,56 @@ export default function Header({ onOpenEnquiry }) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Active section scroll spy using IntersectionObserver
+  // Active section scroll spy + URL hash sync on scroll
   useEffect(() => {
-    const sectionIds = ['philosophy', 'experience', 'itinerary', 'stay-travel', 'blogs', 'price', 'enquiry']
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean)
+    const sectionIds = ['philosophy', 'experience', 'itinerary', 'stay-travel', 'blogs', 'price', 'faq', 'enquiry']
+    let ticking = false
 
-    if (elements.length === 0) return
+    const updateActiveSection = (syncUrl) => {
+      const elements = sectionIds
+        .map((id) => document.getElementById(id))
+        .filter(Boolean)
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id)
-          }
-        })
-      },
-      {
-        rootMargin: '-20% 0px -55% 0px',
-        threshold: 0,
+      if (elements.length === 0) return
+
+      if (window.scrollY < 180) {
+        setActiveSection('')
+        if (syncUrl && window.location.hash) {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search)
+        }
+        return
       }
-    )
 
-    elements.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
+      const offset = 180
+      let currentId = ''
+      for (const el of elements) {
+        if (el.getBoundingClientRect().top <= offset) {
+          currentId = el.id
+        }
+      }
+
+      setActiveSection(currentId)
+      if (syncUrl) {
+        const nextHash = currentId ? `#${currentId}` : ''
+        if (window.location.hash !== nextHash) {
+          window.history.replaceState(null, '', nextHash || (window.location.pathname + window.location.search))
+        }
+      }
+    }
+
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          updateActiveSection(true)
+          ticking = false
+        })
+        ticking = true
+      }
+    }
+
+    updateActiveSection(false)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   // Lock body scroll and prevent background interaction when mobile menu is open
