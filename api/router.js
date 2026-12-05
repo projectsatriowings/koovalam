@@ -41,7 +41,6 @@ export async function generateDynamicSitemap(siteUrl = 'https://koovalam.com') {
   const staticUrls = [
     { loc: `${base}/`, priority: '1.0', changefreq: 'weekly' },
     { loc: `${base}/blogs`, priority: '0.9', changefreq: 'daily' },
-    { loc: `${base}/faq.html`, priority: '0.6', changefreq: 'monthly' },
     { loc: `${base}/privacy-policy.html`, priority: '0.3', changefreq: 'yearly' },
     { loc: `${base}/terms.html`, priority: '0.3', changefreq: 'yearly' },
   ]

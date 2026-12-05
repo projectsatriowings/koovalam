@@ -90,7 +90,7 @@ export default function Footer() {
               <li><a href="#stay-travel">Stay &amp; Transport</a></li>
               <li><a href="#price">Retreat Investment</a></li>
               <li><a href="/blogs">The Koovalam Journal (Blogs)</a></li>
-              <li><a href="/faq.html">Frequently Asked Questions</a></li>
+              <li><a href="/#faq">Frequently Asked Questions</a></li>
               <li><a href="/privacy-policy.html">Privacy Policy</a></li>
               <li><a href="/terms.html">Terms &amp; Conditions</a></li>
               <li>
@@ -177,7 +177,7 @@ export default function Footer() {
             Retreat practices support personal mindfulness, gentle movement, and holistic well-being. They are non-clinical and do not replace individual medical advice or care.
           </p>
           <div className="footer-legal-links" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', fontSize: '0.85rem' }}>
-            <a href="/faq.html" style={{ color: 'var(--text-muted, #a3b899)', textDecoration: 'none' }}>FAQs</a>
+            <a href="/#faq" style={{ color: 'var(--text-muted, #a3b899)', textDecoration: 'none' }}>FAQs</a>
             <span aria-hidden="true">·</span>
             <a href="/privacy-policy.html" style={{ color: 'var(--text-muted, #a3b899)', textDecoration: 'none' }}>Privacy Policy</a>
             <span aria-hidden="true">·</span>

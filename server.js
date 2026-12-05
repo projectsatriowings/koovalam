@@ -166,6 +166,14 @@ const server = http.createServer(async (req, res) => {
     return
   }
 
+  // Redirect legacy /faq.html to the homepage FAQ section
+  if (pathname === '/faq.html') {
+    res.statusCode = 301
+    res.setHeader('Location', '/#faq')
+    res.end()
+    return
+  }
+
   // Safe file path resolution within DIST_DIR (and public/uploads for runtime uploads)
   let safePath = path.normalize(pathname).replace(/^(\.\.[/\\])+/, '')
   let filePath = pathname.startsWith('/uploads/')
