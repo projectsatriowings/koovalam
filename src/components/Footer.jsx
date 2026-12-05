@@ -94,16 +94,6 @@ export default function Footer() {
               <li><a href="/privacy-policy.html">Privacy Policy</a></li>
               <li><a href="/terms.html">Terms &amp; Conditions</a></li>
               <li>
-                <a href="https://www.instagram.com/_koovalam_/" target="_blank" rel="noopener noreferrer">
-                  Instagram
-                </a>
-              </li>
-              <li>
-                <a href="https://www.facebook.com/profile.php?id=61596928650585" target="_blank" rel="noopener noreferrer">
-                  Facebook
-                </a>
-              </li>
-              <li>
                 <a href="#enquiry" onClick={scrollToEnquiry}>
                   Enquire &amp; Register
                 </a>
