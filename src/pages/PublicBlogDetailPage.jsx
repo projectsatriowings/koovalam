@@ -1,8 +1,174 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import DOMPurify from 'dompurify'
-import { ArrowLeft, Share2 } from 'lucide-react'
+import { ArrowLeft, BookOpen, Clock, Share2 } from 'lucide-react'
 import Header from '../components/Header.jsx'
 import Footer from '../components/Footer.jsx'
+
+function slugifyHeading(text) {
+  return String(text || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}
+
+/**
+ * Converts Markdown, browser-wrapped Markdown (e.g. `<span style="white-space: pre-wrap;">## Heading</span><br>`),
+ * or plain `<div>` paragraphs into clean semantic HTML with heading IDs for the Table of Contents.
+ */
+function normalizeArticleHtml(raw) {
+  if (!raw) return { html: '', toc: [] }
+  let text = String(raw).trim()
+
+  const hasHtmlHeadings = /<h[1-6]\b/i.test(text)
+  const hasMarkdownSyntax = /#{1,3}\s+\S|\*\*[^*]+\*\*|(?:^|\n|<br\s*\/?>|<span[^>]*>)\s*[-*]\s+\S/i.test(text)
+
+  let html = text
+
+  if (!hasHtmlHeadings && hasMarkdownSyntax) {
+    // Strip contentEditable span/div/p/br wrappers so Markdown lines are cleanly parsed
+    text = text
+      .replace(/<br\s*\/?>/gi, '\n')
+      .replace(/<\/(div|p|li|tr)>/gi, '\n')
+      .replace(/<(div|p|span|font)[^>]*>/gi, '')
+      .replace(/<\/(span|font)>/gi, '')
+      .replace(/&nbsp;/gi, ' ')
+      .replace(/&amp;/gi, '&')
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>')
+
+    // Ensure inline `## ` or `### ` headings that got collapsed onto a line start on a new line
+    text = text.replace(/\s+(#{2,3}\s+)/g, '\n\n$1')
+
+    const lines = text.split(/\r?\n/)
+    const out = []
+    let listType = null // 'ul' | 'ol' | null
+
+    const closeList = () => {
+      if (listType) {
+        out.push(`</${listType}>`)
+        listType = null
+      }
+    }
+
+    const formatInline = (s) =>
+      s
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trim()
+      if (!line) {
+        closeList()
+        continue
+      }
+
+      if (/^---+$/.test(line)) {
+        closeList()
+        out.push('<hr />')
+        continue
+      }
+
+      // Markdown table block
+      if (line.startsWith('|') && line.endsWith('|') && i + 1 < lines.length && /^\|[\s:|-]+\|$/.test(lines[i + 1].trim())) {
+        closeList()
+        const headers = line.slice(1, -1).split('|').map((c) => c.trim())
+        i += 1 // skip separator row
+        const rows = []
+        while (i + 1 < lines.length && lines[i + 1].trim().startsWith('|')) {
+          i += 1
+          rows.push(lines[i].trim().slice(1, -1).split('|').map((c) => c.trim()))
+        }
+        out.push(
+          `<div class="kvl-table-wrap"><table><thead><tr>${headers
+            .map((h) => `<th>${formatInline(h)}</th>`)
+            .join('')}</tr></thead><tbody>${rows
+            .map((r) => `<tr>${r.map((c) => `<td>${formatInline(c)}</td>`).join('')}</tr>`)
+            .join('')}</tbody></table></div>`
+        )
+        continue
+      }
+
+      const h3 = line.match(/^###\s+(.+)$/)
+      if (h3) {
+        closeList()
+        out.push(`<h3>${formatInline(h3[1])}</h3>`)
+        continue
+      }
+
+      const h2 = line.match(/^##\s+(.+)$/)
+      if (h2) {
+        closeList()
+        out.push(`<h2>${formatInline(h2[1])}</h2>`)
+        continue
+      }
+
+      const h1 = line.match(/^#\s+(.+)$/)
+      if (h1) {
+        closeList()
+        out.push(`<h2>${formatInline(h1[1])}</h2>`)
+        continue
+      }
+
+      const bq = line.match(/^>\s+(.+)$/)
+      if (bq) {
+        closeList()
+        out.push(`<blockquote>${formatInline(bq[1])}</blockquote>`)
+        continue
+      }
+
+      const ul = line.match(/^[-*]\s+(.+)$/)
+      if (ul) {
+        if (listType !== 'ul') {
+          closeList()
+          out.push('<ul>')
+          listType = 'ul'
+        }
+        out.push(`<li>${formatInline(ul[1])}</li>`)
+        continue
+      }
+
+      const ol = line.match(/^\d+\.\s+(.+)$/)
+      if (ol) {
+        if (listType !== 'ol') {
+          closeList()
+          out.push('<ol>')
+          listType = 'ol'
+        }
+        out.push(`<li>${formatInline(ol[1])}</li>`)
+        continue
+      }
+
+      closeList()
+      out.push(`<p>${formatInline(line)}</p>`)
+    }
+
+    closeList()
+    html = out.join('\n')
+  }
+
+  // Extract H2 headings and inject stable IDs for Table of Contents
+  const toc = []
+  const usedIds = new Set()
+  html = html.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (match, attrs, inner) => {
+    const plain = inner.replace(/<[^>]+>/g, '').trim()
+    let id = slugifyHeading(plain) || `section-${toc.length + 1}`
+    while (usedIds.has(id)) {
+      id = `${id}-${toc.length + 1}`
+    }
+    usedIds.add(id)
+    toc.push({ id, title: plain })
+    if (/\bid\s*=/.test(attrs)) return match
+    return `<h2${attrs} id="${id}">${inner}</h2>`
+  })
+
+  return { html, toc }
+}
+
+function estimateReadTime(html) {
+  const plain = String(html || '').replace(/<[^>]+>/g, ' ').trim()
+  const words = plain ? plain.split(/\s+/).length : 0
+  return Math.max(1, Math.round(words / 200))
+}
 
 export default function PublicBlogDetailPage({ slug }) {
   const [post, setPost] = useState(null)
@@ -11,6 +177,8 @@ export default function PublicBlogDetailPage({ slug }) {
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [progress, setProgress] = useState(0)
+  const [activeHeading, setActiveHeading] = useState('')
 
   useEffect(() => {
     let active = true
@@ -45,6 +213,40 @@ export default function PublicBlogDetailPage({ slug }) {
     }
   }, [slug])
 
+  const { sanitizedHtml, toc } = useMemo(() => {
+    if (!post?.content) return { sanitizedHtml: '', toc: [] }
+    const { html, toc: headings } = normalizeArticleHtml(post.content)
+    return {
+      sanitizedHtml: DOMPurify.sanitize(html),
+      toc: headings,
+    }
+  }, [post?.content])
+
+  useEffect(() => {
+    const onScroll = () => {
+      const doc = document.documentElement
+      const total = doc.scrollHeight - doc.clientHeight
+      setProgress(total > 0 ? Math.min(100, Math.max(0, (window.scrollY / total) * 100)) : 0)
+
+      if (toc.length > 0) {
+        let current = toc[0].id
+        for (const item of toc) {
+          const el = document.getElementById(item.id)
+          if (el && el.getBoundingClientRect().top <= 160) {
+            current = item.id
+          }
+        }
+        setActiveHeading(current)
+      }
+    }
+
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [toc])
+
+  const readMinutes = useMemo(() => estimateReadTime(sanitizedHtml), [sanitizedHtml])
+
   function handleShare() {
     const url = window.location.href
     if (navigator.share) {
@@ -59,150 +261,194 @@ export default function PublicBlogDetailPage({ slug }) {
 
   return (
     <>
-      <Header onOpenEnquiry={() => { window.location.href = '/#enquiry' }} />
-      <main style={{ paddingTop: '110px', paddingBottom: '80px', minHeight: '75vh', background: 'var(--warm-ivory)' }}>
-        <div className="wrap" style={{ maxWidth: '820px' }}>
-          <a
-            href="/blogs"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              color: '#183D32',
-              textDecoration: 'none',
-              fontSize: '0.88rem',
-              fontWeight: 500,
-              marginBottom: '24px',
-            }}
-          >
-            <ArrowLeft size={15} /> Back to The Koovalam Journal
-          </a>
-
+      <div className="kvl-read-progress" style={{ width: `${progress}%` }} aria-hidden="true" />
+      <Header forceSolid onOpenEnquiry={() => { window.location.href = '/#enquiry' }} />
+      <main className="kvl-article-page">
+        <div className="wrap">
           {loading ? (
-            <p style={{ padding: '48px 0', color: '#595E57' }}>Loading article…</p>
+            <div className="kvl-article-hero-wrap">
+              <div className="kvl-article-card-body" style={{ textAlign: 'center', color: '#595E57' }}>
+                Loading article…
+              </div>
+            </div>
           ) : notFound || !post ? (
-            <div style={{ background: '#FFFFFF', padding: '48px 32px', borderRadius: '12px', textAlign: 'center' }}>
-              <h1 style={{ fontFamily: 'var(--font-head)', color: '#102C24', marginTop: 0 }}>Story Not Found</h1>
-              <p style={{ color: '#595E57' }}>This article may have been moved or unpublished.</p>
-              <a href="/blogs" className="btn-primary-editorial" style={{ display: 'inline-block', marginTop: '12px' }}>
-                Browse All Stories
-              </a>
+            <div className="kvl-article-hero-wrap">
+              <div className="kvl-article-card-body" style={{ textAlign: 'center' }}>
+                <h1 className="kvl-article-title" style={{ fontSize: '2.2rem' }}>Story Not Found</h1>
+                <p style={{ color: '#595E57', marginBottom: '20px' }}>
+                  This article may have been moved or unpublished.
+                </p>
+                <a href="/blogs" className="btn-primary-editorial" style={{ display: 'inline-block' }}>
+                  Browse All Stories
+                </a>
+              </div>
             </div>
           ) : (
             <article>
-              <div
-                style={{
-                  fontSize: '0.78rem',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.12em',
-                  color: '#A1844D',
-                  fontWeight: 600,
-                  marginBottom: '10px',
-                }}
-              >
-                {post.category}
-              </div>
+              {/* Centered Editorial Header */}
+              <header className="kvl-article-hero-wrap">
+                <a href="/blogs" className="kvl-back-link">
+                  <ArrowLeft size={15} /> Back to The Koovalam Journal
+                </a>
 
-              <h1
-                style={{
-                  fontFamily: 'var(--font-head, Cormorant Garamond, serif)',
-                  fontSize: 'clamp(2rem, 4.5vw, 3.1rem)',
-                  lineHeight: 1.15,
-                  color: '#102C24',
-                  margin: '0 0 16px',
-                }}
-              >
-                {post.title}
-              </h1>
-
-              {post.excerpt && (
-                <p style={{ fontSize: '1.12rem', lineHeight: 1.6, color: '#595E57', margin: '0 0 20px' }}>
-                  {post.excerpt}
-                </p>
-              )}
-
-              <div
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '12px',
-                  paddingBottom: '20px',
-                  marginBottom: '28px',
-                  borderBottom: '1px solid rgba(161, 132, 77, 0.25)',
-                  fontSize: '0.86rem',
-                  color: '#595E57',
-                }}
-              >
-                <div>
-                  <span>By <strong style={{ color: '#102C24' }}>{post.author || 'Koovalam Sanctuary'}</strong></span>
-                  {post.published_at && (
-                    <span>
-                      {' '}&bull;{' '}
-                      {new Date(post.published_at).toLocaleDateString('en-IN', {
-                        day: 'numeric',
-                        month: 'long',
-                        year: 'numeric',
-                      })}
-                    </span>
-                  )}
-                  {showViewCount && typeof post.views_count === 'number' && (
-                    <span> &bull; {post.views_count.toLocaleString()} views</span>
-                  )}
+                <div className="kvl-article-kicker-row">
+                  {post.category && <span className="kvl-article-cat-pill">{post.category}</span>}
+                  <span className="kvl-article-readtime">
+                    <Clock size={13} /> {readMinutes} min read
+                  </span>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={handleShare}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    background: '#FFFFFF',
-                    border: '1px solid rgba(24, 61, 50, 0.2)',
-                    borderRadius: '9999px',
-                    padding: '6px 14px',
-                    fontSize: '0.82rem',
-                    color: '#183D32',
-                    cursor: 'pointer',
-                  }}
-                >
-                  <Share2 size={13} /> {copied ? 'Link Copied' : 'Share'}
-                </button>
-              </div>
+                <h1 className="kvl-article-title">{post.title}</h1>
 
+                {post.excerpt && <p className="kvl-article-excerpt">{post.excerpt}</p>}
+
+                <div className="kvl-article-meta-bar">
+                  <div>
+                    <span>
+                      By <strong style={{ color: '#102C24' }}>{post.author || 'Koovalam Sanctuary'}</strong>
+                    </span>
+                    {post.published_at && (
+                      <span>
+                        {' '}
+                        ·{' '}
+                        {new Date(post.published_at).toLocaleDateString('en-IN', {
+                          day: 'numeric',
+                          month: 'long',
+                          year: 'numeric',
+                        })}
+                      </span>
+                    )}
+                    {showViewCount && typeof post.views_count === 'number' && (
+                      <span> · {post.views_count.toLocaleString('en-IN')} views</span>
+                    )}
+                  </div>
+
+                  <button type="button" onClick={handleShare} className="kvl-article-share-btn">
+                    <Share2 size={13} /> {copied ? 'Link Copied' : 'Share Story'}
+                  </button>
+                </div>
+              </header>
+
+              {/* Wide Framed Cover Image */}
               {post.cover_image_url && (
-                <img
-                  src={post.cover_image_url}
-                  alt={post.cover_image_alt || post.title}
-                  title={post.title}
-                  width="900"
-                  height="460"
-                  style={{
-                    width: '100%',
-                    maxHeight: '460px',
-                    objectFit: 'cover',
-                    borderRadius: '10px',
-                    marginBottom: '32px',
-                  }}
-                />
+                <div className="kvl-article-cover-stage">
+                  <div className="kvl-article-cover-wrap">
+                    <img
+                      src={post.cover_image_url}
+                      alt={post.cover_image_alt || post.title}
+                      title={post.title}
+                      width="960"
+                      height="500"
+                      className="kvl-article-cover-img"
+                      onError={(e) => {
+                        if (!e.currentTarget.dataset.fallback) {
+                          e.currentTarget.dataset.fallback = '1'
+                          e.currentTarget.src = '/images/tea-plantation-walk.jpg'
+                        }
+                      }}
+                    />
+                  </div>
+                </div>
               )}
 
-              <div
-                className="kvl-rte-body"
-                style={{ padding: 0, fontSize: '1.06rem', lineHeight: 1.8 }}
-                dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.content || '') }}
-              />
+              {/* 2-Column Reading Layout: Sticky Table of Contents + Editorial Body */}
+              <div className={`kvl-article-layout ${toc.length > 1 ? 'has-toc' : 'no-toc'}`}>
+                {toc.length > 1 && (
+                  <aside className="kvl-article-toc" aria-label="In this article">
+                    <div className="kvl-toc-card">
+                      <div className="kvl-toc-title">
+                        <BookOpen size={14} /> In This Guide
+                      </div>
+                      <nav className="kvl-toc-list">
+                        {toc.map((item) => (
+                          <a
+                            key={item.id}
+                            href={`#${item.id}`}
+                            className={`kvl-toc-link ${activeHeading === item.id ? 'active' : ''}`}
+                          >
+                            {item.title}
+                          </a>
+                        ))}
+                      </nav>
+                    </div>
+                  </aside>
+                )}
+
+                <div className="kvl-article-main-col">
+                  <div className="kvl-article-card-body">
+                    <div
+                      className="kvl-article-prose"
+                      dangerouslySetInnerHTML={{ __html: sanitizedHtml }}
+                    />
+                  </div>
+
+                  {/* Sanctuary Retreat Invitation */}
+                  <section className="kvl-article-retreat-cta" aria-label="Retreat Invitation">
+                    <div
+                      style={{
+                        fontSize: '0.72rem',
+                        letterSpacing: '0.16em',
+                        textTransform: 'uppercase',
+                        color: '#C8AF7B',
+                        fontWeight: 600,
+                      }}
+                    >
+                      ✦ Experience This in Wayanad ✦
+                    </div>
+                    <h2>Join Our 4-Day Spiritual Wellness Retreat</h2>
+                    <p>
+                      Intimate sanctuary stays at Oxyfarm Resorts, Wayanad — guided gentle yoga, pranayama, sattvic Kerala meals, and sacred heritage walks.
+                    </p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'center' }}>
+                      <a
+                        href="/#enquiry"
+                        style={{
+                          background: '#C8AF7B',
+                          color: '#102C24',
+                          padding: '11px 24px',
+                          borderRadius: '9999px',
+                          fontWeight: 600,
+                          fontSize: '0.9rem',
+                          textDecoration: 'none',
+                        }}
+                      >
+                        Enquire for Retreat →
+                      </a>
+                      <a
+                        href="/blogs"
+                        style={{
+                          background: 'transparent',
+                          color: '#F7F4EC',
+                          border: '1px solid rgba(247, 244, 236, 0.35)',
+                          padding: '11px 22px',
+                          borderRadius: '9999px',
+                          fontWeight: 500,
+                          fontSize: '0.9rem',
+                          textDecoration: 'none',
+                        }}
+                      >
+                        More Journal Stories
+                      </a>
+                    </div>
+                  </section>
+                </div>
+              </div>
             </article>
           )}
 
           {related.length > 0 && (
-            <section style={{ marginTop: '64px', paddingTop: '40px', borderTop: '1px solid rgba(161, 132, 77, 0.25)' }}>
+            <section
+              style={{
+                maxWidth: '1080px',
+                margin: '64px auto 0',
+                paddingTop: '36px',
+                borderTop: '1px solid rgba(161, 132, 77, 0.25)',
+              }}
+            >
               <h2
                 style={{
                   fontFamily: 'var(--font-head, Cormorant Garamond, serif)',
-                  fontSize: '1.8rem',
+                  fontSize: '1.9rem',
                   color: '#102C24',
                   marginBottom: '24px',
                 }}

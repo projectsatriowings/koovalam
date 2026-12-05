@@ -45,7 +45,7 @@ export default function PublicBlogsPage() {
 
   return (
     <>
-      <Header onOpenEnquiry={() => { window.location.href = '/#enquiry' }} />
+      <Header forceSolid onOpenEnquiry={() => { window.location.href = '/#enquiry' }} />
       <main style={{ paddingTop: '110px', paddingBottom: '80px', minHeight: '75vh', background: 'var(--warm-ivory)' }}>
         <div className="wrap">
           <div className="section-head-travel text-center" style={{ marginBottom: '40px' }}>

@@ -3,8 +3,9 @@ import Logo from './Logo.jsx'
 import { InstagramIcon, FacebookIcon } from './SocialIcons.jsx'
 import { track } from '../lib/analytics.js'
 
-export default function Header({ onOpenEnquiry }) {
-  const [solid, setSolid] = useState(false)
+export default function Header({ onOpenEnquiry, forceSolid = false }) {
+  const isHome = typeof window === 'undefined' || window.location.pathname === '/'
+  const [solid, setSolid] = useState(forceSolid || !isHome)
   const [open, setOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
 
@@ -14,27 +15,36 @@ export default function Header({ onOpenEnquiry }) {
   const prevOpenRef = useRef(open)
 
   // Clean section navigation aligned with Brand Profile & Retreat flow
+  const prefix = isHome ? '' : '/'
   const links = [
-    { href: '#philosophy', id: 'philosophy', label: 'Philosophy' },
-    { href: '#experience', id: 'experience', label: 'Experience' },
-    { href: '#itinerary', id: 'itinerary', label: 'Itinerary' },
-    { href: '#stay-travel', id: 'stay-travel', label: 'Stay & Travel' },
-    { href: '#blogs', id: 'blogs', label: 'Blogs' },
-    { href: '#price', id: 'price', label: 'Investment' },
+    { href: `${prefix}#philosophy`, id: 'philosophy', label: 'Philosophy' },
+    { href: `${prefix}#experience`, id: 'experience', label: 'Experience' },
+    { href: `${prefix}#itinerary`, id: 'itinerary', label: 'Itinerary' },
+    { href: `${prefix}#stay-travel`, id: 'stay-travel', label: 'Stay & Travel' },
+    { href: isHome ? '#blogs' : '/blogs', id: 'blogs', label: 'Blogs' },
+    { href: `${prefix}#price`, id: 'price', label: 'Investment' },
   ]
 
   // Track header solid state on scroll
   useEffect(() => {
+    if (forceSolid || !isHome) {
+      setSolid(true)
+      return
+    }
     const onScroll = () => {
       setSolid(window.scrollY > 40)
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  }, [forceSolid, isHome])
 
-  // Active section scroll spy + URL hash sync on scroll
+  // Active section scroll spy + URL hash sync on scroll (homepage only)
   useEffect(() => {
+    if (!isHome) {
+      setActiveSection('blogs')
+      return
+    }
     const sectionIds = ['philosophy', 'experience', 'itinerary', 'stay-travel', 'blogs', 'price', 'faq', 'enquiry']
     let ticking = false
 
@@ -83,7 +93,7 @@ export default function Header({ onOpenEnquiry }) {
     updateActiveSection(false)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  }, [isHome])
 
   // Lock body scroll and prevent background interaction when mobile menu is open
   useEffect(() => {
@@ -185,7 +195,7 @@ export default function Header({ onOpenEnquiry }) {
 
       <div className="wrap">
         <a
-          href="#top"
+          href={isHome ? '#top' : '/'}
           aria-label="Koovalam — Return to top"
           className="header-logo-link"
           onClick={() => {
