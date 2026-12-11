@@ -45,7 +45,7 @@ export default function Itinerary() {
         <div className="section-head-travel text-center">
           <div className="travel-eyebrow">
             <LeafMark color="var(--antique-brass)" size={13} />
-            <span>DECEMBER 25–28 · 4 DAYS / 3 NIGHTS</span>
+            <span>JANUARY 23–26, 2027 · 4 DAYS / 3 NIGHTS</span>
           </div>
           <h3 className="travel-heading">
             Suggested Daily <span className="serif-italic">Flow</span>

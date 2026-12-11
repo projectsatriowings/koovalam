@@ -49,14 +49,14 @@ export const PICKUP_OPTIONS = [
 
 export const ACCOMMODATION_OPTIONS = [
   {
-    value: 'Double Occupancy / Twin Sharing (₹14,499 per person)',
-    title: 'Double Occupancy (Twin Sharing)',
-    description: '₹14,499 per person — two guests sharing room',
+    value: 'Double Sharing (Early Bird ₹12,999 / Reg. ₹14,499 per person)',
+    title: 'Double Sharing (Twin Sharing)',
+    description: 'Early Bird ₹12,999 (Reg. ₹14,499) per person — two guests sharing room',
   },
   {
-    value: 'Single Occupancy / Private Room (₹17,699 per person)',
+    value: 'Single Occupancy (Early Bird ₹15,499 / Reg. ₹17,399 per person)',
     title: 'Single Occupancy (Private Room)',
-    description: '₹17,699 per person — dedicated private room for one guest',
+    description: 'Early Bird ₹15,499 (Reg. ₹17,399) per person — dedicated private room for one guest',
   },
   {
     value: 'Need Guidance / Flexible',
@@ -91,7 +91,7 @@ export const REASSURANCE_PANEL_CONTENT = {
   timelineHeading: 'What happens next',
   timelineSteps: [
     { number: '1', text: 'You send your enquiry.' },
-    { number: '2', text: 'We reply with venue details and room availability for Dec 25–28.' },
+    { number: '2', text: 'We reply with venue details and room availability for 23–26 January 2027.' },
     { number: '3', text: 'You decide, with no pressure.' },
   ],
 }

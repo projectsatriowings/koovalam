@@ -47,15 +47,15 @@ export function DatesCard() {
             {/* Pillar 01: Dates */}
             <div className="dates-status-pillar-card">
               <div className="pillar-header">
-                <span className="pillar-eyebrow">RETREAT DATES</span>
-                <span className="pillar-badge badge-pending">Announcing Soon</span>
+                <span className="pillar-eyebrow">CONFIRMED DATES</span>
+                <span className="pillar-badge badge-confirmed">Jan 23–26, 2027</span>
               </div>
-              <h3 className="pillar-title">Dates — Announcing Soon</h3>
+              <h3 className="pillar-title">Dates — 23–26 January 2027</h3>
               <p className="pillar-text">
-                Retreat dates are currently being finalised. Confirmed dates will be announced before reservations open.
+                The January Wellness Retreat is confirmed for 23–26 January 2027 (4 Days &amp; 3 Nights) at Oxyfarm Resorts, Wayanad. Limited places available.
               </p>
               <div className="pillar-footer">
-                <span className="pillar-status-note">Announced prior to reservations</span>
+                <span className="pillar-status-note">4 Days / 3 Nights · Limited Places</span>
               </div>
             </div>
 
@@ -77,15 +77,15 @@ export function DatesCard() {
             {/* Pillar 03: Pricing */}
             <div className="dates-status-pillar-card">
               <div className="pillar-header">
-                <span className="pillar-eyebrow">INVESTMENT &amp; PRICING</span>
-                <span className="pillar-badge badge-confirmed">From ₹14,499 / person</span>
+                <span className="pillar-eyebrow">EARLY BIRD OFFER</span>
+                <span className="pillar-badge badge-confirmed">Until 31 Dec 2026</span>
               </div>
-              <h3 className="pillar-title">Pricing — Double ₹14,499 · Single ₹17,699</h3>
+              <h3 className="pillar-title">Early Bird — Double ₹12,999 · Single ₹15,499</h3>
               <p className="pillar-text">
-                Retreat investment is ₹14,499 per person for Double Occupancy (Twin-Sharing) and ₹17,699 per person for Single Occupancy (Private Room). Clearly stated per person to ensure full transparency.
+                Special early bird pricing for the first 5 confirmed bookings until 31 December 2026 (Regular: Double ₹14,499 · Single ₹17,399 from 1 Jan 2027).
               </p>
               <div className="pillar-footer">
-                <span className="pillar-status-note">Double &amp; Single Occupancy Available</span>
+                <span className="pillar-status-note">Book before 31 Dec 2026 &amp; Save</span>
               </div>
             </div>
           </div>
@@ -113,7 +113,7 @@ export function DatesCard() {
               </div>
               <div className="spec-item">
                 <span className="spec-label">Investment</span>
-                <span className="spec-value">Double ₹14,499 · Single ₹17,699 / person</span>
+                <span className="spec-value">Early Bird (until 31 Dec): Double ₹12,999 · Single ₹15,499 (Reg. ₹14,499 / ₹17,399)</span>
               </div>
               <div className="spec-item">
                 <span className="spec-label">Check-In</span>

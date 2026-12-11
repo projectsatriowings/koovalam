@@ -109,7 +109,7 @@ export default function Footer() {
                 <strong>Venue:</strong> Oxyfarm Resorts, Wayanad (Confirmed)
               </li>
               <li>
-                <strong>Dates &amp; Duration:</strong> Dec 25–28 (4 Days / 3 Nights)
+                <strong>Dates &amp; Duration:</strong> Jan 23–26, 2027 (4 Days / 3 Nights)
               </li>
               <li>
                 <strong>Accommodation:</strong> Single &amp; Twin-Sharing (Private or 2 guests/room)
@@ -118,7 +118,7 @@ export default function Footer() {
                 <strong>Dining:</strong> Wholesome vegetarian meals planned
               </li>
               <li>
-                <strong>Investment:</strong> Double ₹14,499 · Single ₹17,699 / person
+                <strong>Early Bird (Until 31 Dec):</strong> Double ₹12,999 (Reg. ₹14,499) · Single ₹15,499 (Reg. ₹17,399)
               </li>
             </ul>
           </div>

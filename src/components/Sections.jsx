@@ -1055,7 +1055,7 @@ export function Included() {
               </div>
               <h3 className="folio-title">Restful Retreat Accommodation</h3>
               <p className="folio-desc">
-                Three nights of quiet retreat accommodation at Oxyfarm Resorts in the calm natural landscape of Wayanad, Kerala. Guests may choose between Double Occupancy (Twin-Sharing at ₹14,499/person) and Single Occupancy (Private Room at ₹17,699/person). Spaces are arranged for quiet rest, restorative sleep, and contemplative pause. Check-in commences from 2:30 PM on Day 01, and check-out is at 12:30 PM on Day 04.
+                Three nights of quiet retreat accommodation at Oxyfarm Resorts in the calm natural landscape of Wayanad, Kerala. Guests may choose between Double Sharing (Early Bird ₹12,999 / Regular ₹14,499 per person) and Single Occupancy (Early Bird ₹15,499 / Regular ₹17,399 per person). Spaces are arranged for quiet rest, restorative sleep, and contemplative pause. Check-in commences from 2:30 PM on Day 01, and check-out is at 12:30 PM on Day 04.
               </p>
               <div className="folio-disclosure-box">
                 <span className="disclosure-label">Setting &amp; Room Options:</span>

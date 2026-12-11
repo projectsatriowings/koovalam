@@ -257,7 +257,7 @@ export const experienceCategories = [
 // Flat list for easy reference / mapping
 export const allActivities = experienceCategories.flatMap((cat) => cat.items)
 
-// 2. The Retreat Journey / Itinerary (December 25–28 · 4 Days / 3 Nights)
+// 2. The Retreat Journey / Itinerary (23–26 January 2027 · 4 Days / 3 Nights)
 export const itineraryData = {
   days: [
     {
@@ -305,7 +305,7 @@ export const itineraryData = {
           activity: 'Lights Off',
         },
       ],
-      timingNote: 'Dec 25 · Arrival Day · 2:30 PM to 10:30 PM (Retreat Programme)',
+      timingNote: 'Jan 23 · Arrival Day · 2:30 PM to 10:30 PM (Retreat Programme)',
     },
     {
       day: 2,
@@ -383,7 +383,7 @@ export const itineraryData = {
           activity: 'Lights Off',
         },
       ],
-      timingNote: 'Dec 26 · Full Retreat Day · 5:00 AM to 10:30 PM (Retreat Programme)',
+      timingNote: 'Jan 24 · Full Retreat Day · 5:00 AM to 10:30 PM (Retreat Programme)',
     },
     {
       day: 3,
@@ -446,7 +446,7 @@ export const itineraryData = {
           activity: 'Lights Off',
         },
       ],
-      timingNote: 'Dec 27 · Full Retreat Day · 5:00 AM to 10:30 PM (Retreat Programme)',
+      timingNote: 'Jan 25 · Full Retreat Day · 5:00 AM to 10:30 PM (Retreat Programme)',
     },
     {
       day: 4,
@@ -498,7 +498,7 @@ export const itineraryData = {
           activity: 'Pack-up & Departure',
         },
       ],
-      timingNote: 'Dec 28 · Farewell Day · 5:30 AM to 2:00 PM onwards (Retreat Programme)',
+      timingNote: 'Jan 26 · Farewell Day · 5:30 AM to 2:00 PM onwards (Retreat Programme)',
     },
   ],
 }
@@ -548,25 +548,30 @@ export const stayFoodTravel = {
 
 // 4. Investment & Participation
 export const investment = {
-  price: '₹14,499',
-  doublePrice: '₹14,499',
-  singlePrice: '₹17,699',
+  price: '₹12,999',
+  doublePrice: '₹12,999',
+  doubleRegularPrice: '₹14,499',
+  singlePrice: '₹15,499',
+  singleRegularPrice: '₹17,399',
   unit: 'per person',
-  statusTag: 'Confirmed Investment Tiers',
+  statusTag: 'Early Bird Offer · Valid Until 31 Dec 2026',
+  earlyBirdNote: 'Special early bird pricing for the first 5 confirmed bookings. Regular rates (Double ₹14,499 · Single ₹17,399) apply from 1 Jan 2027.',
   clarityNote:
-    'Double Occupancy: ₹14,499 per person · Single Occupancy: ₹17,699 per person. Experience four days of mindful living, connection, relaxation and self-discovery in the serene landscapes of Wayanad.',
+    'Early Bird Offer (valid until 31 December 2026 for the first 5 confirmed bookings): Double Sharing ₹12,999 (Regular ₹14,499) · Single Occupancy ₹15,499 (Regular ₹17,399) per person.',
   tiers: [
     {
       name: 'Double Occupancy',
       tag: 'Twin-Sharing',
-      price: '₹14,499',
+      price: '₹12,999',
+      regularPrice: '₹14,499',
       unit: 'per person',
       desc: 'Two guests sharing a spacious room with twin beds',
     },
     {
       name: 'Single Occupancy',
       tag: 'Private Room',
-      price: '₹17,699',
+      price: '₹15,499',
+      regularPrice: '₹17,399',
       unit: 'per person',
       desc: 'Dedicated private room for one guest',
     },
@@ -600,11 +605,11 @@ export const compactFaqs = [
   },
   {
     q: 'What are the retreat dates and venue, and how do I reach it?',
-    a: 'The retreat is confirmed for December 25–28 at Oxyfarm Resorts in Mylattumala, Wayanad, Kerala. The nearest hubs are Kannur International Airport (CNN), Thalassery Railway Station, and Mananthavady Bus Stop. Pick-up is not included in the retreat package, but transfers from these locations can be arranged upon request.',
+    a: 'The retreat is confirmed for 23–26 January 2027 at Oxyfarm Resorts in Mylattumala, Wayanad, Kerala. The nearest hubs are Kannur International Airport (CNN), Thalassery Railway Station, and Mananthavady Bus Stop. Pick-up is not included in the retreat package, but transfers from these locations can be arranged upon request.',
   },
   {
     q: 'What are the stay and meal arrangements?',
-    a: 'Accommodation is provided at Oxyfarm Resorts, Wayanad in both Double Occupancy (Twin-Sharing at ₹14,499 per person) and Single Occupancy (Private Room at ₹17,699 per person) for 3 nights. Freshly prepared vegetarian meals and herbal drinking water are included throughout.',
+    a: 'Accommodation is provided at Oxyfarm Resorts, Wayanad in both Double Sharing (Early Bird ₹12,999 / Regular ₹14,499 per person) and Single Occupancy (Early Bird ₹15,499 / Regular ₹17,399 per person) for 3 nights. Early Bird pricing is valid until 31 December 2026 for the first 5 confirmed bookings.',
   },
   {
     q: 'Are the temple visits and cultural performances included?',

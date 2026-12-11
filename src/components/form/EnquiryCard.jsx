@@ -282,7 +282,7 @@ export default function EnquiryCard({
             Send a Retreat Enquiry
           </h3>
           <p className={styles.stepSubtitle}>
-            Share your details below — our organiser replies personally with room availability for Dec 25–28.
+            Share your details below — our organiser replies personally with room availability for 23–26 January 2027 &amp; Early Bird Offer details.
           </p>
         </>
       )}
@@ -594,7 +594,7 @@ export default function EnquiryCard({
 
             <div className={styles.modalEyebrow}>
               <LeafMark color="#DFC289" stemColor="#DFC289" size={13} />
-              <span>KOOVALAM RETREAT · DEC 25–28 · KERALA</span>
+              <span>KOOVALAM RETREAT · JAN 23–26, 2027 · KERALA</span>
             </div>
 
             <h3

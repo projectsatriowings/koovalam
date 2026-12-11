@@ -12,16 +12,16 @@ export const site = {
   whatsappNumber: '917358400296',
   whatsappDisplay: '+91 73584 00296',
   whatsappMessage:
-    'Namaste Koovalam Team, I would like to enquire about the Koovalam Spiritual Wellness Retreat (Dec 25–28 at Oxyfarm Resorts, Wayanad, Kerala). Could you please share room availability for Single / Double Occupancy and next steps?',
+    'Namaste Koovalam Team, I would like to enquire about the Koovalam January Wellness Retreat (23–26 January 2027 at Oxyfarm Resorts, Wayanad, Kerala) and the Early Bird Offer. Could you please share room availability for Single / Double Occupancy and next steps?',
   // Functional backend email enquiry endpoint (served by api/enquire.js and dev middleware)
   formEndpoint: '/api/enquire',
   retreat: {
-    name: 'Koovalam Spiritual Wellness Retreat',
+    name: 'Koovalam January Wellness Retreat',
     headline: 'Reconnect with Nature. Rediscover Yourself.',
     subheadline: 'Nature, Wellness and Spirituality · Rooted in the traditional wisdom of Kerala',
     activitiesSummary: 'Yoga · Pranayama · Meditation · Temples · Culture · Nature',
     duration: '4 days / 3 nights',
-    dates: 'December 25–28 (Confirmed)',
+    dates: '23–26 January 2027 (Confirmed)',
     location: 'Oxyfarm Resorts, Wayanad, Kerala',
     venue: 'Oxyfarm Resorts, Wayanad, Kerala (Confirmed)',
     resortName: 'Oxyfarm Resorts',
@@ -30,10 +30,15 @@ export const site = {
     googleMapsUrl: 'https://maps.app.goo.gl/pqxBp6FtidViJ6RSA?g_st=ac',
     googleMapsEmbedUrl:
       'https://maps.google.com/maps?q=Oxyfarm+Resorts,+Mylattumala,+Wayanad&t=&z=14&ie=UTF8&iwloc=&output=embed',
-    price: '₹14,499',
-    priceDouble: '₹14,499',
-    priceSingle: '₹17,699',
-    priceNote: 'Double Occupancy: ₹14,499 per person · Single Occupancy: ₹17,699 per person',
+    price: '₹12,999',
+    regularPrice: '₹14,499',
+    priceDouble: '₹12,999',
+    priceDoubleRegular: '₹14,499',
+    priceSingle: '₹15,499',
+    priceSingleRegular: '₹17,399',
+    earlyBirdDeadline: '31 December 2026',
+    earlyBirdLimit: 'First 5 confirmed bookings',
+    priceNote: 'Early Bird (until 31 Dec 2026): Double ₹12,999 (Reg. ₹14,499) · Single ₹15,499 (Reg. ₹17,399) per person',
     accommodation: 'Single & Twin-Sharing Accommodation at Oxyfarm Resorts (Private or 2 guests/room)',
     food: 'Vegetarian meals are part of the planned retreat experience. Final meal arrangements will be confirmed by the organiser.',
     pickup: 'Requested pickup point: Kuttipuram Railway Station (Transport inclusion pending confirmation)',
@@ -77,7 +82,7 @@ export function buildWhatsAppLink(message = site.whatsappMessage) {
   if (!isWhatsAppConfigured) return null
   const text =
     message ||
-    'Namaste Koovalam Team, I would like to enquire about the Koovalam Spiritual Wellness Retreat (Dec 25–28, Kerala).'
+    'Namaste Koovalam Team, I would like to enquire about the Koovalam January Wellness Retreat (23–26 January 2027, Kerala).'
   return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(text)}`
 }
 

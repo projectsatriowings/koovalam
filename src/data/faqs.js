@@ -21,7 +21,7 @@ export const faqCategories = [
       },
       {
         q: 'What is the venue and how do I reach it?',
-        a: 'The retreat takes place at Oxyfarm Resorts in Mylattumala, Wayanad, Kerala from December 25–28. The nearest transit hubs are: (1) Nearest Airport: Kannur International Airport (CNN); (2) Nearest Train Station: Thalassery Railway Station; (3) Nearest Bus Stop: Mananthavady Bus Stop. Please note that pick-up is not included in the package, but if any requested pickup from these locations is needed, it can be arranged upon request.',
+        a: 'The retreat takes place at Oxyfarm Resorts in Mylattumala, Wayanad, Kerala from 23–26 January 2027. The nearest transit hubs are: (1) Nearest Airport: Kannur International Airport (CNN); (2) Nearest Train Station: Thalassery Railway Station; (3) Nearest Bus Stop: Mananthavady Bus Stop. Please note that pick-up is not included in the package, but if any requested pickup from these locations is needed, it can be arranged upon request.',
       },
     ],
   },
@@ -33,7 +33,7 @@ export const faqCategories = [
     questions: [
       {
         q: 'What accommodation is provided?',
-        a: 'Three nights of quiet nature cottage accommodation at Oxyfarm Resorts, Wayanad are included. Both Double Occupancy (Twin Sharing at ₹14,499/person) and Single Occupancy (Private Room at ₹17,699/person) are available.',
+        a: 'Three nights of quiet nature cottage accommodation at Oxyfarm Resorts, Wayanad are included. Both Double Sharing (Early Bird ₹12,999 / Regular ₹14,499 per person) and Single Occupancy (Early Bird ₹15,499 / Regular ₹17,399 per person) are available.',
       },
       {
         q: 'Are meals vegetarian?',
@@ -109,11 +109,11 @@ export const faqCategories = [
     questions: [
       {
         q: 'What are the confirmed retreat dates?',
-        a: 'The retreat is confirmed for December 25–28 (4 days / 3 nights). By joining our enquiry list, you will receive venue details and room availability.',
+        a: 'The retreat is confirmed for 23–26 January 2027 (4 days / 3 nights). Early Bird pricing is valid until 31 December 2026 for the first 5 confirmed bookings.',
       },
       {
         q: 'What is the retreat investment and what is included?',
-        a: 'The retreat investment is ₹14,499 per person for Double Occupancy (Twin Sharing) and ₹17,699 per person for Single Occupancy (Private Room). This clearly stated per-person fee covers 3 nights accommodation in Wayanad, all scheduled vegetarian meals, guided yoga, meditation, breathwork, excursions, and take-home materials.',
+        a: 'With the Early Bird Offer (valid until 31 December 2026 for the first 5 confirmed bookings), Double Sharing is ₹12,999 per person (Regular ₹14,499) and Single Occupancy is ₹15,499 per person (Regular ₹17,399). Regular pricing applies from 1 January 2027 onwards. This covers 3 nights accommodation in Wayanad, all scheduled vegetarian meals, guided yoga, meditation, breathwork, excursions, and take-home materials.',
       },
       {
         q: 'How does the reservation process work?',

@@ -37,21 +37,22 @@ export default function PriceParticipation() {
             <div className="pricing-card-top-block">
               <div className="pricing-status-header">
                 <span className="pricing-status-pill">{investment.statusTag}</span>
-                <span className="pricing-season-tag">Dec 25–28 · Wayanad, Kerala</span>
+                <span className="pricing-season-tag">Jan 23–26, 2027 · Wayanad, Kerala</span>
               </div>
 
               {/* Dual Occupancy Tiers */}
               <div className="pricing-tiers-row">
                 {/* Double Occupancy */}
                 <div className="pricing-tier-box double-box">
-                  <span className="tier-box-label">Double Occupancy</span>
+                  <span className="tier-box-label">Double Sharing</span>
                   <div className="tier-box-price-wrap">
                     <span className="tier-box-currency">₹</span>
-                    <span className="tier-box-num">14,499</span>
+                    <span className="tier-box-num">12,999</span>
                     <span className="tier-box-unit">/ person</span>
                   </div>
                   <span className="tier-box-note">
-                    Twin-sharing · 2 guests per room
+                    <span style={{ textDecoration: 'line-through', opacity: 0.7, marginRight: '6px' }}>Reg. ₹14,499</span>
+                    Twin-sharing · 2 guests
                   </span>
                 </div>
 
@@ -60,17 +61,18 @@ export default function PriceParticipation() {
                   <span className="tier-box-label label-gold">Single Occupancy</span>
                   <div className="tier-box-price-wrap">
                     <span className="tier-box-currency">₹</span>
-                    <span className="tier-box-num">17,699</span>
+                    <span className="tier-box-num">15,499</span>
                     <span className="tier-box-unit">/ person</span>
                   </div>
                   <span className="tier-box-note">
-                    Private room for one guest
+                    <span style={{ textDecoration: 'line-through', opacity: 0.7, marginRight: '6px' }}>Reg. ₹17,399</span>
+                    Private room · 1 guest
                   </span>
                 </div>
               </div>
 
               <p className="pricing-intro-note">
-                Experience four days of mindful living, connection, and relaxation in the serene landscapes of Wayanad. Clearly stated per person with zero hidden charges.
+                <strong>Early Bird Offer (First 5 Confirmed Bookings):</strong> Book before 31 December 2026 and save. From 1 January 2027 onwards, regular package prices apply (Double ₹14,499 · Single ₹17,399).
               </p>
 
               {/* 10 Inclusions in a Compact 2-Column Grid */}
