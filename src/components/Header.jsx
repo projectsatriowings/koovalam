@@ -3,31 +3,37 @@ import Logo from './Logo.jsx'
 import { InstagramIcon, FacebookIcon } from './SocialIcons.jsx'
 import { track } from '../lib/analytics.js'
 
-export default function Header({ onOpenEnquiry, forceSolid = false }) {
+export default function Header({
+  onOpenEnquiry,
+  forceSolid = false,
+  transparentHero = false,
+  navItems = null,
+  activeNavId = null,
+}) {
   const isHome = typeof window === 'undefined' || window.location.pathname === '/'
-  const [solid, setSolid] = useState(forceSolid || !isHome)
+  const usesTransparentHero = !forceSolid && (isHome || transparentHero)
+  const [solid, setSolid] = useState(!usesTransparentHero)
   const [open, setOpen] = useState(false)
-  const [activeSection, setActiveSection] = useState('')
+  const [activeSection, setActiveSection] = useState(activeNavId || '')
 
   const menuBtnRef = useRef(null)
   const drawerRef = useRef(null)
   const closeBtnRef = useRef(null)
   const prevOpenRef = useRef(open)
 
-  // Clean section navigation aligned with Brand Profile & Retreat flow
+  // Primary multipage & section navigation: Home, About, Wellness, Retreat, Contact
   const prefix = isHome ? '' : '/'
-  const links = [
-    { href: `${prefix}#philosophy`, id: 'philosophy', label: 'Philosophy' },
-    { href: `${prefix}#experience`, id: 'experience', label: 'Experience' },
-    { href: `${prefix}#itinerary`, id: 'itinerary', label: 'Itinerary' },
-    { href: `${prefix}#stay-travel`, id: 'stay-travel', label: 'Stay & Travel' },
-    { href: isHome ? '#blogs' : '/blogs', id: 'blogs', label: 'Blogs' },
-    { href: `${prefix}#price`, id: 'price', label: 'Investment' },
+  const links = navItems || [
+    { href: '/', id: 'home', label: 'Home' },
+    { href: '/about', id: 'about', label: 'About' },
+    { href: `${prefix}#experience`, id: 'experience', label: 'Wellness' },
+    { href: `${prefix}#itinerary`, id: 'itinerary', label: 'Retreat' },
+    { href: `${prefix}#enquiry`, id: 'enquiry', label: 'Contact' },
   ]
 
   // Track header solid state on scroll
   useEffect(() => {
-    if (forceSolid || !isHome) {
+    if (!usesTransparentHero) {
       setSolid(true)
       return
     }
@@ -37,15 +43,19 @@ export default function Header({ onOpenEnquiry, forceSolid = false }) {
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [forceSolid, isHome])
+  }, [usesTransparentHero])
 
   // Active section scroll spy + URL hash sync on scroll (homepage only)
   useEffect(() => {
+    if (activeNavId !== null) {
+      setActiveSection(activeNavId)
+      return
+    }
     if (!isHome) {
       setActiveSection('blogs')
       return
     }
-    const sectionIds = ['philosophy', 'experience', 'itinerary', 'stay-travel', 'blogs', 'price', 'faq', 'enquiry']
+    const sectionIds = ['experience', 'itinerary', 'enquiry']
     let ticking = false
 
     const updateActiveSection = (syncUrl) => {
@@ -56,7 +66,7 @@ export default function Header({ onOpenEnquiry, forceSolid = false }) {
       if (elements.length === 0) return
 
       if (window.scrollY < 180) {
-        setActiveSection('')
+        setActiveSection('home')
         if (syncUrl && window.location.hash) {
           window.history.replaceState(null, '', window.location.pathname + window.location.search)
         }
@@ -64,7 +74,7 @@ export default function Header({ onOpenEnquiry, forceSolid = false }) {
       }
 
       const offset = 180
-      let currentId = ''
+      let currentId = 'home'
       for (const el of elements) {
         if (el.getBoundingClientRect().top <= offset) {
           currentId = el.id
@@ -93,7 +103,7 @@ export default function Header({ onOpenEnquiry, forceSolid = false }) {
     updateActiveSection(false)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [isHome])
+  }, [isHome, activeNavId])
 
   // Lock body scroll and prevent background interaction when mobile menu is open
   useEffect(() => {

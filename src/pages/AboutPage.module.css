@@ -1,0 +1,589 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   KOOVALAM — ABOUT PAGE EDITORIAL REDESIGN
+   Spacious, calm, international luxury wellness architecture
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.aboutPage {
+  background: var(--warm-ivory);
+  color: var(--deep-charcoal);
+  overflow-x: hidden;
+}
+
+/* ── Section 1: Restrained Centered Inner-Page Hero ── */
+.hero {
+  position: relative;
+  min-height: clamp(440px, 60vh, 560px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: calc(var(--header-h, 84px) + 56px) 0 clamp(64px, 8vw, 96px);
+  background: var(--dark-evergreen);
+  color: var(--warm-ivory);
+  overflow: hidden;
+}
+
+.heroMedia {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  filter: saturate(0.82) brightness(0.68);
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 44, 36, 0.78) 0%,
+    rgba(16, 44, 36, 0.48) 50%,
+    rgba(16, 44, 36, 0.86) 100%
+  );
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.heroEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--antique-gold-soft);
+  margin-bottom: 20px;
+}
+
+.heroTitle {
+  font-family: var(--font-brand);
+  font-size: clamp(2.6rem, 5.4vw, 4.4rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.06;
+  color: var(--warm-ivory);
+  margin: 0 0 16px;
+}
+
+.heroSubtitle {
+  font-family: var(--font-head);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.38rem, 2.4vw, 2rem);
+  line-height: 1.32;
+  color: rgba(247, 244, 236, 0.92);
+  margin: 0;
+}
+
+.heroRule {
+  width: 56px;
+  height: 1px;
+  background: var(--antique-brass);
+  margin-top: 28px;
+  opacity: 0.9;
+}
+
+/* ── Shared Editorial Typography ── */
+.sectionEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--antique-brass);
+  margin-bottom: 16px;
+}
+
+.sectionHeading {
+  font-family: var(--font-head);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--deep-forest);
+  margin: 0 0 24px;
+}
+
+.bodyParagraph {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.1vw, 1.08rem);
+  line-height: 1.85;
+  color: var(--secondary-text);
+  margin: 0 0 22px;
+}
+
+.bodyParagraph:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Section 2: Our Vision (Spacious Editorial Statement + Panoramic Image) ── */
+.visionSection {
+  padding: clamp(80px, 9.5vw, 128px) 0;
+  background: var(--warm-ivory);
+}
+
+.visionHeader {
+  max-width: 820px;
+  margin: 0 auto clamp(40px, 5vw, 60px);
+  text-align: center;
+}
+
+.visionLead {
+  font-family: var(--font-head);
+  font-size: clamp(1.35rem, 2vw, 1.72rem);
+  font-weight: 500;
+  line-height: 1.58;
+  color: var(--deep-forest);
+  margin: 0 0 22px;
+}
+
+.visionSubcopy {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.12vw, 1.08rem);
+  line-height: 1.84;
+  color: var(--secondary-text);
+  max-width: 62ch;
+  margin: 0 auto;
+}
+
+.visionPanorama {
+  max-width: 1080px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  aspect-ratio: 16 / 8.5;
+  background: var(--soft-sand);
+}
+
+.visionImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ── Section 3: Our Approach (Clean Spacious Editorial Split) ── */
+.approachSection {
+  padding: clamp(80px, 9.5vw, 128px) 0;
+  background: var(--soft-sand);
+  border-top: 1px solid rgba(161, 132, 77, 0.2);
+  border-bottom: 1px solid rgba(161, 132, 77, 0.2);
+}
+
+.approachGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(44px, 7vw, 96px);
+  align-items: center;
+}
+
+.approachMediaCol {
+  position: relative;
+}
+
+.approachImageFrame {
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  aspect-ratio: 4 / 4.8;
+  background: var(--deep-forest);
+}
+
+.approachImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.approachCopyCol {
+  max-width: 56ch;
+}
+
+.approachParagraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.approachParagraphs .bodyParagraph {
+  margin: 0;
+  color: var(--deep-charcoal);
+}
+
+.approachPillars {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(161, 132, 77, 0.32);
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--earth-brown);
+}
+
+/* ── Section 4: Our Wellness Experiences (Spacious 8-Pillar Gallery) ── */
+.experiencesSection {
+  padding: clamp(84px, 10vw, 132px) 0;
+  background: var(--pure-white);
+}
+
+.experiencesHeader {
+  max-width: 680px;
+  margin: 0 auto clamp(48px, 6vw, 72px);
+  text-align: center;
+}
+
+.experiencesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(36px, 4vw, 52px) clamp(22px, 2.5vw, 34px);
+}
+
+.experienceItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.experienceMedia {
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  aspect-ratio: 4 / 5;
+  background: var(--soft-sand);
+  margin-bottom: 20px;
+}
+
+.experienceImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s var(--ease);
+}
+
+.experienceItem:hover .experienceImage {
+  transform: scale(1.04);
+}
+
+.experienceMeta {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(161, 132, 77, 0.28);
+}
+
+.experienceNum {
+  font-family: var(--font-head);
+  font-style: italic;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--antique-brass);
+  flex-shrink: 0;
+}
+
+.experienceTitle {
+  font-family: var(--font-head);
+  font-size: clamp(1.24rem, 1.5vw, 1.42rem);
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--deep-forest);
+  margin: 0;
+}
+
+.experienceDesc {
+  font-family: var(--font-body);
+  font-size: 0.93rem;
+  line-height: 1.74;
+  color: var(--secondary-text);
+  margin: 0;
+}
+
+/* ── Section 5: Our Programmes (Spacious Architectural Panels) ── */
+.programmesSection {
+  padding: clamp(84px, 10vw, 132px) 0;
+  background: var(--warm-ivory);
+  border-top: 1px solid rgba(24, 61, 50, 0.08);
+}
+
+.programmesHeader {
+  max-width: 680px;
+  margin: 0 auto clamp(48px, 6vw, 72px);
+  text-align: center;
+}
+
+.programmesList {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 5.5vw, 64px);
+}
+
+.programmePanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  background: var(--pure-white);
+  border: 1px solid rgba(161, 132, 77, 0.22);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+.programmePanelReverse {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+}
+
+.programmePanelReverse .programmeMedia {
+  order: 2;
+}
+
+.programmePanelReverse .programmeContent {
+  order: 1;
+}
+
+.programmeMedia {
+  position: relative;
+  min-height: 400px;
+  background: var(--dark-evergreen);
+  overflow: hidden;
+}
+
+.programmeImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.programmeContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(36px, 5.5vw, 68px);
+}
+
+.programmeIndex {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--antique-brass);
+  margin-bottom: 14px;
+}
+
+.programmeTitle {
+  font-family: var(--font-head);
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--deep-forest);
+  margin: 0 0 18px;
+}
+
+.programmeDesc {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.82;
+  color: var(--secondary-text);
+  margin: 0 0 32px;
+  max-width: 46ch;
+}
+
+.programmeAction {
+  display: flex;
+  align-items: center;
+}
+
+/* ── Section 6: Our Belief (Spacious Forest Evergreen Statement) ── */
+.beliefSection {
+  position: relative;
+  padding: clamp(92px, 11vw, 148px) 0;
+  background: var(--dark-evergreen);
+  color: var(--warm-ivory);
+  text-align: center;
+  overflow: hidden;
+}
+
+.beliefBackdrop {
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/hero-bg.webp');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.beliefVignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(16, 44, 36, 0.55) 0%,
+    rgba(16, 44, 36, 0.96) 80%
+  );
+  pointer-events: none;
+}
+
+.beliefInner {
+  position: relative;
+  z-index: 2;
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+.beliefEmblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.beliefEyebrow {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--antique-gold-soft);
+  margin: 0 0 24px;
+}
+
+.beliefStatement {
+  font-family: var(--font-head);
+  font-size: clamp(1.65rem, 3vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.46;
+  letter-spacing: -0.01em;
+  color: var(--warm-ivory);
+  margin: 0;
+}
+
+.beliefDivider {
+  width: 68px;
+  height: 1px;
+  background: var(--antique-brass);
+  margin: 38px auto 0;
+  opacity: 0.85;
+}
+
+/* ── Section 7: Closing Call to Action ── */
+.closingCtaSection {
+  padding: clamp(76px, 9vw, 116px) 0;
+  background: var(--warm-ivory);
+  text-align: center;
+}
+
+.closingCtaInner {
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+.closingCtaHeading {
+  font-family: var(--font-head);
+  font-size: clamp(2.05rem, 4vw, 3.05rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--deep-forest);
+  margin: 0 0 16px;
+}
+
+.closingCtaText {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  line-height: 1.76;
+  color: var(--secondary-text);
+  margin: 0 0 36px;
+}
+
+.closingCtaActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ── Responsive Breakpoints ── */
+@media (max-width: 1100px) {
+  .experiencesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 26px;
+  }
+}
+
+@media (max-width: 900px) {
+  .approachGrid,
+  .programmePanel,
+  .programmePanelReverse {
+    grid-template-columns: 1fr;
+  }
+
+  .programmePanelReverse .programmeMedia,
+  .programmePanelReverse .programmeContent {
+    order: initial;
+  }
+
+  .programmeMedia {
+    min-height: 260px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .visionPanorama {
+    aspect-ratio: 16 / 10;
+  }
+
+  .approachImageFrame {
+    aspect-ratio: 4 / 3.4;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    min-height: 380px;
+    padding: calc(var(--header-h, 84px) + 40px) 0 56px;
+  }
+
+  .experiencesGrid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .experienceMedia {
+    aspect-ratio: 4 / 3.2;
+  }
+
+  .closingCtaActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .closingCtaActions a {
+    width: 100%;
+    justify-content: center;
+  }
+}

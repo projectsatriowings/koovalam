@@ -9,10 +9,14 @@ const AdminLogin = lazy(() => import('./admin/AdminLogin.jsx'))
 const AdminDashboard = lazy(() => import('./admin/AdminDashboard.jsx'))
 const PublicBlogsPage = lazy(() => import('./pages/PublicBlogsPage.jsx'))
 const PublicBlogDetailPage = lazy(() => import('./pages/PublicBlogDetailPage.jsx'))
+const AboutPage = lazy(() => import('./pages/AboutPage.jsx'))
 
 function RootRouter() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
 
+  if (path === '/about' || path === '/about-us') {
+    return <AboutPage />
+  }
   if (path === '/admin/login') {
     return <AdminLogin />
   }
