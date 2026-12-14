@@ -57,7 +57,7 @@ export default function AboutFooter({ onOpenEnquiry }) {
               <li><a href="/">Home</a></li>
               <li><a href="/about" aria-current="page">About</a></li>
               <li><a href="/#experience">Wellness</a></li>
-              <li><a href="/#itinerary">Retreat</a></li>
+              <li><a href="/#itinerary">Retreats</a></li>
               <li><a href="/#enquiry">Contact</a></li>
             </ul>
           </div>

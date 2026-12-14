@@ -2,14 +2,15 @@ export const aboutNavItems = [
   { href: '/', id: 'home', label: 'Home' },
   { href: '/about', id: 'about', label: 'About' },
   { href: '/#experience', id: 'wellness', label: 'Wellness' },
-  { href: '/#itinerary', id: 'retreat', label: 'Retreat' },
+  { href: '/#itinerary', id: 'retreats', label: 'Retreats' },
   { href: '/#enquiry', id: 'contact', label: 'Contact' },
 ]
 
 export const aboutHeroData = {
-  eyebrow: 'Rooted in Nature. Connected to Soul.',
+  eyebrow: 'DISCOVER KOOVALAM',
   heading: 'KOOVALAM',
   subheading: 'A Journey Towards Holistic Wellbeing',
+  tagline: 'Rooted in Nature. Connected to Soul.',
   image: '/images/tea-plantation-walk.jpg',
   imageAlt: 'Misty green hills and lush tea slopes in Kerala, representing a peaceful natural environment for holistic wellbeing',
 }
@@ -128,9 +129,8 @@ export const ourProgrammesData = {
         'Accessible guided online and in-person experiences focusing on yoga, meditation, sleep, stress management, mindfulness and holistic lifestyle development.',
       ctaLabel: 'Explore Wellness',
       ctaHref: '/wellness',
-      image: '/images/practice-pranayama.webp',
-      fallbackImage: '/images/practice-pranayama.jpg',
-      imageAlt: 'Guided breathwork and mindfulness session in a serene open-air pavilion',
+      image: '/images/about-wellness-programmes.jpg',
+      imageAlt: 'Silhouette of a person in Tree Pose yoga by the ocean at golden sunrise',
     },
     {
       num: '02',
