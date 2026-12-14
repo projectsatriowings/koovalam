@@ -99,71 +99,6 @@ export default function SightseeingExperiences({ category }) {
                 <h4 className={styles.sunriseTitle}>{sunriseItem.title}</h4>
                 <p className={styles.sunriseSummary}>{sunriseItem.summary}</p>
 
-                <div className={styles.sunrisePillsRow}>
-                  <span className={styles.sunriseChip}>
-                    <svg
-                      className={styles.chipIcon}
-                      width="13"
-                      height="13"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <circle cx="12" cy="12" r="5" />
-                      <line x1="12" y1="1" x2="12" y2="3" />
-                      <line x1="12" y1="21" x2="12" y2="23" />
-                      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                      <line x1="1" y1="12" x2="3" y2="12" />
-                      <line x1="21" y1="12" x2="23" y2="12" />
-                    </svg>
-                    <span>Sea of Clouds Sunrise</span>
-                  </span>
-                  <span className={styles.sunriseChip}>
-                    <svg
-                      className={styles.chipIcon}
-                      width="13"
-                      height="13"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
-                      <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
-                      <line x1="6" y1="1" x2="6" y2="4" />
-                      <line x1="10" y1="1" x2="10" y2="4" />
-                      <line x1="14" y1="1" x2="14" y2="4" />
-                    </svg>
-                    <span>Guided Morning Meditation</span>
-                  </span>
-                  <span className={styles.sunriseChip}>
-                    <svg
-                      className={styles.chipIcon}
-                      width="13"
-                      height="13"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                      <circle cx="12" cy="10" r="3" />
-                    </svg>
-                    <span>On-Site Trail Above Resort</span>
-                  </span>
-                </div>
-
                 {Array.isArray(sunriseItem.meta) && sunriseItem.meta.length > 0 && (
                   <dl className={styles.sunriseMetaList}>
                     {sunriseItem.meta.map((entry) => (
@@ -253,29 +188,6 @@ export default function SightseeingExperiences({ category }) {
                   </figcaption>
                 </figure>
               ))}
-            </div>
-
-            {/* Bottom Excursion Coordination Footnote */}
-            <div className={styles.stageFootnote}>
-              <svg
-                className={styles.stageFootnoteIcon}
-                width="17"
-                height="17"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="10" />
-                <line x1="12" y1="16" x2="12" y2="12" />
-                <line x1="12" y1="8" x2="12.01" y2="8" />
-              </svg>
-              <p className={styles.stageFootnoteText}>
-                <strong>Curated Wayanad Expeditions:</strong> All sightseeing excursions originate from Oxyfarm Resorts with comfortable group transport and guided coordination. Excursions are unhurried, respectful of nature, and completely voluntary.
-              </p>
             </div>
           </article>
 

@@ -79,7 +79,7 @@ export default function PriceParticipation() {
               <div className="pricing-inclusions-block">
                 <div className="inclusions-header-row">
                   <h3 className="inclusions-title">Planned Activities &amp; Arrangements (All Included):</h3>
-                  <span className="inclusions-badge">10 Inclusions</span>
+                  <span className="inclusions-badge">{investment.inclusions.length} Inclusions</span>
                 </div>
 
                 <ul className="inclusions-grid-2col-compact">
@@ -187,25 +187,6 @@ export default function PriceParticipation() {
                   <p className="spec-sub">{investment.participation.familyNote}</p>
                 </div>
               </div>
-            </div>
-
-            {/* 3. Nearest Transit Hubs & Pick-up Arrangement */}
-            <div className="participation-transit-block">
-              <span className="transit-hub-tag">NEAREST TRANSIT HUBS</span>
-              <h4 className="transit-hub-title">Getting to Oxyfarm Resorts</h4>
-              <p className="transit-hub-text">
-                <strong>Airport:</strong> Kannur (CNN) · <strong>Train:</strong> Thalassery · <strong>Bus:</strong> Mananthavady
-              </p>
-              <span className="transit-hub-badge">
-                Pick-up not included in package · Arranged upon request
-              </span>
-            </div>
-
-            {/* 4. Voluntary Participation Quote */}
-            <div className="reassurance-quote-box">
-              <p className="reassurance-quote">
-                “All sessions and practices are voluntary. Participants are welcome to engage at their own comfort level or take personal quiet time.”
-              </p>
             </div>
           </div>
         </div>

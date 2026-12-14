@@ -220,9 +220,9 @@ export default function StayTravel() {
           </article>
         </div>
 
-        {/* ── Redesigned Editorial Sanctuary Destination & Map Showcase ── */}
+        {/* ── Editorial Sanctuary Destination & Map Card ── */}
         <div className="sanctuary-stage-card" id="resort-location">
-          {/* Header Row: Title */}
+          {/* Header Row: Title + Primary Directions CTA */}
           <div className="sanctuary-stage-header">
             <div className="sanctuary-title-col">
               <div className="sanctuary-eyebrow">
@@ -234,77 +234,62 @@ export default function StayTravel() {
                 Mylattumala · Alattil P.O. · Thalapuzha via Mananthavady
               </p>
             </div>
+
+            <div className="sanctuary-actions-col">
+              <a
+                href="https://maps.app.goo.gl/pqxBp6FtidViJ6RSA?g_st=ac"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-sanctuary-primary"
+              >
+                <span>Open in Google Maps</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </a>
+            </div>
           </div>
 
           {/* Main 2-Column Balanced Stage Grid */}
           <div className="sanctuary-stage-body">
-            {/* Left Column: Sanctuary Narrative & 4 Landmark Tiles */}
+            {/* Left Column: Sanctuary Narrative, Address & Nearby Landmarks */}
             <div className="sanctuary-details-col">
               <p className="sanctuary-narrative">
-                Nestled on the mist-kissed hillside slopes of Mylattumala in Wayanad, Oxyfarm Resorts offers an unhurried sanctuary where organic coffee and spice plantations meet the protected canopy of the Periya Reserved Forest. Crisp mountain air, natural springs, and open forest pavilions create the ideal setting for mindful pause, gentle yoga, and deep restorative sleep.
+                Nestled on the mist-kissed slopes of Mylattumala in Wayanad, Oxyfarm Resorts borders the protected Periya Reserved Forest—offering crisp mountain air, coffee and spice groves, and quiet forest pavilions.
               </p>
 
-              {/* Verified Address Strip */}
-              <div className="sanctuary-address-card">
-                <div className="sanctuary-address-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg>
-                </div>
-                <div className="sanctuary-address-text">
-                  <span className="address-kicker">VERIFIED RESORT ADDRESS</span>
-                  <address>
-                    Oxyfarm Resorts, Mylattumala, Alattil P.O., Thalapuzha via, Mananthavady, Wayanad, Kerala — 670644
-                  </address>
-                </div>
-              </div>
-
-              {/* 4 Feature Badges in a 2x2 Grid */}
-              <div className="sanctuary-features-grid">
-                <div className="sanctuary-feature-item">
-                  <div className="feature-icon-badge">✈️</div>
-                  <div>
-                    <h4 className="feature-title">Nearest Airport</h4>
-                    <p className="feature-desc">Kannur International Airport (CNN) · ~35 km</p>
+              <div className="sanctuary-info-stack">
+                {/* Verified Address Strip */}
+                <div className="sanctuary-address-card">
+                  <div className="sanctuary-address-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </div>
+                  <div className="sanctuary-address-text">
+                    <span className="address-kicker">VERIFIED RESORT ADDRESS</span>
+                    <address>
+                      Oxyfarm Resorts, Mylattumala, Alattil P.O., Thalapuzha via, Mananthavady, Wayanad, Kerala — 670644
+                    </address>
                   </div>
                 </div>
 
-                <div className="sanctuary-feature-item">
-                  <div className="feature-icon-badge">🚆</div>
-                  <div>
-                    <h4 className="feature-title">Nearest Train Station</h4>
-                    <p className="feature-desc">Thalassery Railway Station · Railhead</p>
+                {/* Nearby Landmarks Pills */}
+                <div className="sanctuary-nearby-strip">
+                  <span className="nearby-strip-label">NEARBY LANDMARKS</span>
+                  <div className="nearby-pills-row">
+                    <span className="nearby-pill">Gurukula Sanctuary · 2 km</span>
+                    <span className="nearby-pill">Periya · 3 km</span>
+                    <span className="nearby-pill">Komachi Park · 8 km</span>
+                    <span className="nearby-pill">Muneeswaran Kunnu · 15 km</span>
                   </div>
                 </div>
-
-                <div className="sanctuary-feature-item">
-                  <div className="feature-icon-badge">🚌</div>
-                  <div>
-                    <h4 className="feature-title">Nearest Bus Stop</h4>
-                    <p className="feature-desc">Mananthavady Bus Stop · Local access</p>
-                  </div>
-                </div>
-
-                <div className="sanctuary-feature-item">
-                  <div className="feature-icon-badge">🚗</div>
-                  <div>
-                    <h4 className="feature-title">Pick-up on Request</h4>
-                    <p className="feature-desc">Not in package · Arranged upon request</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Nearby Landmarks Strip */}
-              <div className="sanctuary-nearby-strip">
-                <span className="nearby-strip-label">NEARBY LANDMARKS</span>
-                <p className="nearby-strip-text">
-                  Gurukula Botanical Sanctuary 2 km · Periya 3 km · Komachi Park 8 km · Muneeswaran Kunnu 15 km
-                </p>
               </div>
             </div>
 
-            {/* Right Column: Clean Interactive Map Stage */}
+            {/* Right Column: Compact Interactive Map Stage */}
             <div className="sanctuary-media-col">
               <div className="media-stage-header">
                 <div className="media-header-pill">
@@ -318,7 +303,7 @@ export default function StayTravel() {
 
                 <span className="media-stage-badge">
                   <span className="pulse-dot-green" aria-hidden="true" />
-                  <span>Wayanad · Elev. ~750m</span>
+                  <span>Wayanad · ~750m</span>
                 </span>
               </div>
 

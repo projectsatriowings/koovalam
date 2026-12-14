@@ -55,7 +55,7 @@ export const experienceCategories = [
     categoryName: 'Wayanad Sightseeing & Nature Expeditions',
     categoryTag: 'Sunrise · Waterfalls · Tribal Heritage · Botanical Sanctuary · Plantations',
     categoryDesc:
-      'Immerse in Wayanad’s untouched highland beauty—from dawn breaking across an ethereal sea of clouds atop Mylattumala to cascading rainforest waterfalls, indigenous tribal heritage, and ancient botanical gardens.',
+      'Explore Wayanad’s highland beauty—from Mylattumala’s cloud-bed sunrise to rainforest waterfalls, tribal heritage, and botanical gardens.',
     items: [
       {
         id: 'mylattumala-sunrise',
@@ -169,13 +169,13 @@ export const experienceCategories = [
         ],
         representativeImage: false,
         summary:
-          'Also known as Thirunelli Maha Vishnu Temple, this ancient stone sanctuary rests in a Wayanad valley beside the Brahmagiri hills—long revered for its ancestral-rite heritage and historical stillness. During this visit, traditional Bali Tharpanam and Pinda Daan rituals for ancestors can be performed.',
+          'Also known as Thirunelli Maha Vishnu Temple, this ancient stone sanctuary rests in a peaceful Wayanad valley beside the Brahmagiri hills.',
         ritualPoint:
-          'Bali Tharpanam and Pinda Daan for ancestors can be performed during this sacred temple visit (Optional for interested participants).',
-        highlight: 'Brahmagiri valley heritage · Bali Tharpanam and Pinda Daan for ancestors can be performed',
+          'Traditional Bali Tharpanam and Pinda Daan rituals for ancestors can be performed (optional for interested participants).',
+        highlight: 'Ancient stone sanctuary · Optional ancestral rites',
         meta: [
-          { label: 'Ancestral Rites', value: 'Bali Tharpanam & Pinda Daan for ancestors can be performed' },
           { label: 'Heritage & Setting', value: 'Ancient stone shrine in Brahmagiri valley' },
+          { label: 'Visiting Scope', value: 'Optional morning visit · Subject to temple timings' },
         ],
       },
     ],
@@ -577,23 +577,21 @@ export const investment = {
     },
   ],
   inclusions: [
-    '3 nights accommodation at Oxyfarm Resorts, Wayanad — choice of Double (Twin-Sharing) or Single (Private Room)',
-    'Wholesome, locally prepared vegetarian meals & drinking water throughout',
-    'All scheduled yoga, pranayama, meditation and Yoga Nidra sessions',
-    'Mylattumala sunrise experience and hilltop morning meditation above the clouds',
-    'Curated afternoon sightseeing: Makkiyad Meenmutty Waterfall, Kunkichira Tribal Museum & Gurukula Botanical Sanctuary',
-    'Guided early morning plantation walk through coffee, tea, and pepper estates',
-    'Sacred Tirunelli Temple excursion with optional Bali Tharpanam / Pinda Daan for ancestors',
-    'Facilitated mindfulness, reflection & guided journaling activities',
-    'Simple take-home wellness routine and participant reflection sheet',
-    'Evening campfire gatherings and instrumental music experience',
+    '3 nights stay at Oxyfarm Resorts (Double Sharing or Single Room)',
+    'Freshly prepared vegetarian meals & herbal drinking water',
+    'Daily yoga, pranayama, meditation & Yoga Nidra sessions',
+    'Mylattumala sunrise experience & hilltop meditation',
+    'Guided sightseeing: Waterfall, Tribal Museum & Botanical Sanctuary',
+    'Early-morning coffee, tea & spice plantation walk',
+    'Tirunelli Temple excursion & evening campfire gatherings',
+    'Guided journaling & take-home wellness routine',
   ],
   participation: {
     ageRange: '18–60 years (Stated intended participant range, subject to final eligibility confirmation)',
     couplesNote: 'Couples, solo travelers, and friends may join with flexible room options.',
     familyNote: 'No family package is offered. Retreat activities are structured for adult participants.',
     surgeryNotice:
-      'Important Health Notice: Participants who have recently undergone surgery should contact the organiser before considering registration. Please discuss any mobility or health-related concerns privately with the organiser.',
+      'Participants who have recently undergone surgery should contact the organiser before registering. Please discuss any mobility or health concerns privately.',
   },
 }
 

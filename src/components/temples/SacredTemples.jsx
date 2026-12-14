@@ -137,31 +137,6 @@ export default function SacredTemples({ category }) {
             )
           })}
         </div>
-
-        <div className={styles.etiquetteBar}>
-          <svg
-            className={styles.etiquetteIcon}
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="10" />
-            <line x1="12" y1="16" x2="12" y2="12" />
-            <line x1="12" y1="8" x2="12.01" y2="8" />
-          </svg>
-          <p className={styles.etiquetteText}>
-            <strong>Visitor notes &amp; imagery:</strong> Photographs feature
-            Tirunelli Temple. Temple visits are proposed in
-            keeping with dress codes, seasonal calendars, and organiser
-            confirmation.
-          </p>
-        </div>
       </Reveal>
     </div>
   )
