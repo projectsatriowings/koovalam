@@ -48,11 +48,11 @@ export function DatesCard() {
             <div className="dates-status-pillar-card">
               <div className="pillar-header">
                 <span className="pillar-eyebrow">CONFIRMED DATES</span>
-                <span className="pillar-badge badge-confirmed">Jan 23–26, 2027</span>
+                <span className="pillar-badge badge-confirmed">Jan 22–25, 2027</span>
               </div>
-              <h3 className="pillar-title">Dates — 23–26 January 2027</h3>
+              <h3 className="pillar-title">Dates — 22–25 January 2027</h3>
               <p className="pillar-text">
-                The January Wellness Retreat is confirmed for 23–26 January 2027 (4 Days &amp; 3 Nights) at Oxyfarm Resorts, Wayanad. Limited places available.
+                The January Wellness Retreat is confirmed for 22–25 January 2027 (4 Days &amp; 3 Nights) at Oxyfarm Resorts, Wayanad. Limited places available.
               </p>
               <div className="pillar-footer">
                 <span className="pillar-status-note">4 Days / 3 Nights · Limited Places</span>

@@ -37,7 +37,7 @@ export default function PriceParticipation() {
             <div className="pricing-card-top-block">
               <div className="pricing-status-header">
                 <span className="pricing-status-pill">{investment.statusTag}</span>
-                <span className="pricing-season-tag">Jan 23–26, 2027 · Wayanad, Kerala</span>
+                <span className="pricing-season-tag">Jan 22–25, 2027 · Wayanad, Kerala</span>
               </div>
 
               {/* Dual Occupancy Tiers */}

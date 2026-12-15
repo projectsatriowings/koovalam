@@ -71,7 +71,7 @@ export default function StickyCta() {
             <strong className="sticky-price">₹12,999</strong>
             <span className="sticky-unit">/ person</span>
           </div>
-          <span className="sticky-dates-tag">Wayanad · Jan 23–26, 2027 · Until 31 Dec</span>
+          <span className="sticky-dates-tag">Wayanad · Jan 22–25, 2027 · Until 31 Dec</span>
         </div>
 
         <a

@@ -12,7 +12,7 @@ export const site = {
   whatsappNumber: '917358400296',
   whatsappDisplay: '+91 73584 00296',
   whatsappMessage:
-    'Namaste Koovalam Team, I would like to enquire about the Koovalam January Wellness Retreat (23–26 January 2027 at Oxyfarm Resorts, Wayanad, Kerala) and the Early Bird Offer. Could you please share room availability for Single / Double Occupancy and next steps?',
+    'Namaste Koovalam Team, I would like to enquire about the Koovalam January Wellness Retreat (22–25 January 2027 at Oxyfarm Resorts, Wayanad, Kerala) and the Early Bird Offer. Could you please share room availability for Single / Double Occupancy and next steps?',
   // Functional backend email enquiry endpoint (served by api/enquire.js and dev middleware)
   formEndpoint: '/api/enquire',
   retreat: {
@@ -21,7 +21,7 @@ export const site = {
     subheadline: 'Nature, Wellness and Spirituality · Rooted in the traditional wisdom of Kerala',
     activitiesSummary: 'Yoga · Pranayama · Meditation · Temples · Culture · Nature',
     duration: '4 days / 3 nights',
-    dates: '23–26 January 2027 (Confirmed)',
+    dates: '22–25 January 2027 (Confirmed)',
     location: 'Oxyfarm Resorts, Wayanad, Kerala',
     venue: 'Oxyfarm Resorts, Wayanad, Kerala (Confirmed)',
     resortName: 'Oxyfarm Resorts',
@@ -82,7 +82,7 @@ export function buildWhatsAppLink(message = site.whatsappMessage) {
   if (!isWhatsAppConfigured) return null
   const text =
     message ||
-    'Namaste Koovalam Team, I would like to enquire about the Koovalam January Wellness Retreat (23–26 January 2027, Kerala).'
+    'Namaste Koovalam Team, I would like to enquire about the Koovalam January Wellness Retreat (22–25 January 2027, Kerala).'
   return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(text)}`
 }
 

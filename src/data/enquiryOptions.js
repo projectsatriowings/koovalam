@@ -91,7 +91,7 @@ export const REASSURANCE_PANEL_CONTENT = {
   timelineHeading: 'What happens next',
   timelineSteps: [
     { number: '1', text: 'You send your enquiry.' },
-    { number: '2', text: 'We reply with venue details and room availability for 23–26 January 2027.' },
+    { number: '2', text: 'We reply with venue details and room availability for 22–25 January 2027.' },
     { number: '3', text: 'You decide, with no pressure.' },
   ],
 }

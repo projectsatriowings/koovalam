@@ -109,7 +109,7 @@ export default function Footer() {
                 <strong>Venue:</strong> Oxyfarm Resorts, Wayanad (Confirmed)
               </li>
               <li>
-                <strong>Dates &amp; Duration:</strong> Jan 23–26, 2027 (4 Days / 3 Nights)
+                <strong>Dates &amp; Duration:</strong> Jan 22–25, 2027 (4 Days / 3 Nights)
               </li>
               <li>
                 <strong>Accommodation:</strong> Single &amp; Twin-Sharing (Private or 2 guests/room)

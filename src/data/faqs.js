@@ -21,7 +21,7 @@ export const faqCategories = [
       },
       {
         q: 'What is the venue and how do I reach it?',
-        a: 'The retreat takes place at Oxyfarm Resorts in Mylattumala, Wayanad, Kerala from 23–26 January 2027. The nearest transit hubs are: (1) Nearest Airport: Kannur International Airport (CNN); (2) Nearest Train Station: Thalassery Railway Station; (3) Nearest Bus Stop: Mananthavady Bus Stop. Please note that pick-up is not included in the package, but if any requested pickup from these locations is needed, it can be arranged upon request.',
+        a: 'The retreat takes place at Oxyfarm Resorts in Mylattumala, Wayanad, Kerala from 22–25 January 2027. The nearest transit hubs are: (1) Nearest Airport: Kannur International Airport (CNN); (2) Nearest Train Station: Thalassery Railway Station; (3) Nearest Bus Stop: Mananthavady Bus Stop. Please note that pick-up is not included in the package, but if any requested pickup from these locations is needed, it can be arranged upon request.',
       },
     ],
   },
@@ -109,7 +109,7 @@ export const faqCategories = [
     questions: [
       {
         q: 'What are the confirmed retreat dates?',
-        a: 'The retreat is confirmed for 23–26 January 2027 (4 days / 3 nights). Early Bird pricing is valid until 31 December 2026 for the first 5 confirmed bookings.',
+        a: 'The retreat is confirmed for 22–25 January 2027 (4 days / 3 nights). Early Bird pricing is valid until 31 December 2026 for the first 5 confirmed bookings.',
       },
       {
         q: 'What is the retreat investment and what is included?',

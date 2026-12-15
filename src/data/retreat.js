@@ -257,7 +257,7 @@ export const experienceCategories = [
 // Flat list for easy reference / mapping
 export const allActivities = experienceCategories.flatMap((cat) => cat.items)
 
-// 2. The Retreat Journey / Itinerary (23–26 January 2027 · 4 Days / 3 Nights)
+// 2. The Retreat Journey / Itinerary (22–25 January 2027 · 4 Days / 3 Nights)
 export const itineraryData = {
   days: [
     {
@@ -305,7 +305,7 @@ export const itineraryData = {
           activity: 'Lights Off',
         },
       ],
-      timingNote: 'Jan 23 · Arrival Day · 2:30 PM to 10:30 PM (Retreat Programme)',
+      timingNote: 'Jan 22 · Arrival Day · 2:30 PM to 10:30 PM (Retreat Programme)',
     },
     {
       day: 2,
@@ -383,7 +383,7 @@ export const itineraryData = {
           activity: 'Lights Off',
         },
       ],
-      timingNote: 'Jan 24 · Full Retreat Day · 5:00 AM to 10:30 PM (Retreat Programme)',
+      timingNote: 'Jan 23 · Full Retreat Day · 5:00 AM to 10:30 PM (Retreat Programme)',
     },
     {
       day: 3,
@@ -446,7 +446,7 @@ export const itineraryData = {
           activity: 'Lights Off',
         },
       ],
-      timingNote: 'Jan 25 · Full Retreat Day · 5:00 AM to 10:30 PM (Retreat Programme)',
+      timingNote: 'Jan 24 · Full Retreat Day · 5:00 AM to 10:30 PM (Retreat Programme)',
     },
     {
       day: 4,
@@ -498,7 +498,7 @@ export const itineraryData = {
           activity: 'Pack-up & Departure',
         },
       ],
-      timingNote: 'Jan 26 · Farewell Day · 5:30 AM to 2:00 PM onwards (Retreat Programme)',
+      timingNote: 'Jan 25 · Farewell Day · 5:30 AM to 2:00 PM onwards (Retreat Programme)',
     },
   ],
 }
@@ -603,7 +603,7 @@ export const compactFaqs = [
   },
   {
     q: 'What are the retreat dates and venue, and how do I reach it?',
-    a: 'The retreat is confirmed for 23–26 January 2027 at Oxyfarm Resorts in Mylattumala, Wayanad, Kerala. The nearest hubs are Kannur International Airport (CNN), Thalassery Railway Station, and Mananthavady Bus Stop. Pick-up is not included in the retreat package, but transfers from these locations can be arranged upon request.',
+    a: 'The retreat is confirmed for 22–25 January 2027 at Oxyfarm Resorts in Mylattumala, Wayanad, Kerala. The nearest hubs are Kannur International Airport (CNN), Thalassery Railway Station, and Mananthavady Bus Stop. Pick-up is not included in the retreat package, but transfers from these locations can be arranged upon request.',
   },
   {
     q: 'What are the stay and meal arrangements?',

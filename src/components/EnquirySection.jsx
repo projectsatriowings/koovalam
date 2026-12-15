@@ -21,7 +21,7 @@ export default function EnquirySection() {
             Retreat Enquiry <span className="serif-italic">&amp; Registration</span>
           </h3>
           <p className={styles.tightLede}>
-            Ask us about the 23–26 January 2027 retreat, Early Bird Offer (until 31 Dec 2026), or suitability. We reply personally with room availability and no pressure.
+            Ask us about the 22–25 January 2027 retreat, Early Bird Offer (until 31 Dec 2026), or suitability. We reply personally with room availability and no pressure.
           </p>
         </div>
 
