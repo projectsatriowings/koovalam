@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
-import BrandPhilosophy from './components/brand/BrandPhilosophy.jsx'
 import Experience from './components/Experience.jsx'
 import Itinerary from './components/Itinerary.jsx'
 import StayTravel from './components/StayTravel.jsx'
+import LocationSection from './components/LocationSection.jsx'
 import BlogsSection from './components/BlogsSection.jsx'
 import PriceParticipation from './components/PriceParticipation.jsx'
 import EnquirySection from './components/EnquirySection.jsx'
@@ -53,9 +53,6 @@ export default function App() {
         {/* Section 01: Hero / Brand & Retreat Introduction */}
         <Hero onOpenEnquiry={openEnquiryModal} />
 
-        {/* Section 02: Three Dimensions of Well-Being (Body, Mind & Soul) */}
-        <BrandPhilosophy />
-
         {/* Section 03: Koovalam Spiritual Wellness — Retreat Experience */}
         <Experience />
 
@@ -64,6 +61,9 @@ export default function App() {
 
         {/* Section 05: Stay, Food & Travel */}
         <StayTravel />
+
+        {/* Section 05b: Location & How to Reach */}
+        <LocationSection />
 
         {/* Section 06: The Koovalam Journal (Blogs) */}
         <BlogsSection />

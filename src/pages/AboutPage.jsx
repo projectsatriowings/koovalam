@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Header from '../components/Header.jsx'
+import BrandPhilosophy from '../components/brand/BrandPhilosophy.jsx'
 import AboutFooter from '../components/AboutFooter.jsx'
 import EnquiryModal from '../components/form/EnquiryModal.jsx'
 import { LeafMark } from '../components/Logo.jsx'
@@ -123,47 +124,19 @@ export default function AboutPage() {
         Skip to main content
       </a>
 
-      <Header
-        transparentHero
-        navItems={aboutNavItems}
-        activeNavId="about"
-        onOpenEnquiry={openEnquiryModal}
-      />
+      <div className="about-nav-wrap">
+        <Header
+          transparentHero
+          navItems={aboutNavItems}
+          activeNavId="about"
+          onOpenEnquiry={openEnquiryModal}
+        />
+      </div>
 
       <main id="main">
-        {/* SECTION 1 — EDITORIAL HERO */}
-        <section className={styles.hero} aria-label="About Koovalam">
-          <div ref={heroBgRef} className={styles.heroMedia} aria-hidden="true">
-            <img
-              src={aboutHeroData.image}
-              alt={aboutHeroData.imageAlt}
-              className={styles.heroImage}
-              fetchPriority="high"
-              decoding="async"
-            />
-            <div className={styles.heroOverlay} />
-          </div>
+        {/* SECTION 1 — MEDITATION-LED EDITORIAL HERO */}
+        <BrandPhilosophy />
 
-          <div className={styles.aboutWrap}>
-            <div className={styles.heroInner}>
-              <div className={styles.heroContent}>
-                <div className={styles.heroEyebrow}>
-                  <LeafMark color="var(--antique-gold-soft)" size={14} />
-                  <span>{aboutHeroData.eyebrow}</span>
-                </div>
-                <h1 className={styles.heroTitle}>{aboutHeroData.heading}</h1>
-                <p className={styles.heroSubtitle}>{aboutHeroData.subheading}</p>
-              </div>
-
-              <div className={styles.heroAside}>
-                <span className={styles.heroRule} aria-hidden="true" />
-                <p className={styles.heroTagline}>{aboutHeroData.tagline}</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 2 — OUR VISION (Asymmetric Editorial Feature) */}
         <section className={styles.visionSection} id="vision" aria-labelledby="vision-heading">
           <div className={styles.aboutWrap}>
             <div className={styles.visionGrid}>
@@ -244,86 +217,84 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* SECTION 4 — OUR WELLNESS EXPERIENCES (2 Feature Panels + 6 Supporting Cards) */}
+        {/* SECTION 4 — OUR WELLNESS EXPERIENCES */}
         <section
-          className={styles.experiencesSection}
+          className="we-section"
           id="wellness-experiences"
           aria-labelledby="experiences-heading"
         >
-          <div className={styles.aboutWrap}>
-            <div className={`${styles.experiencesHeader} ${styles.animUp}`} data-anim="up">
-              <div className={styles.sectionEyebrow}>
-                <LeafMark color="var(--antique-brass)" size={13} />
-                <span>{wellnessExperiencesData.eyebrow}</span>
+          <div className="we-wrap">
+            <div className="we-grid">
+              {/* Left Column: Header + Items 01–03 */}
+              <div className="we-col-left">
+                <div className="we-eyebrow">
+                  <LeafMark color="var(--antique-brass)" size={14} />
+                  <span>HOLISTIC PILLARS</span>
+                </div>
+                <h2 id="experiences-heading" className="we-heading">
+                  {wellnessExperiencesData.heading}
+                </h2>
+                <p className="we-sub">
+                  A transformative journey through eight foundational pathways of wellbeing.
+                </p>
+
+                <ul className="we-list we-list-left">
+                  {[...featuredExperiences, ...supportingExperiences]
+                    .slice(0, 3)
+                    .map((item) => (
+                      <li key={item.num} className="we-item">
+                        <span className="we-num" aria-hidden="true">
+                          {item.num} —
+                        </span>
+                        <div>
+                          <h3 className="we-title">{item.title}</h3>
+                          <p className="we-desc">{item.description}</p>
+                        </div>
+                      </li>
+                    ))}
+                </ul>
               </div>
-              <h2 id="experiences-heading" className={styles.sectionHeading}>
-                {wellnessExperiencesData.heading}
-              </h2>
+
+              {/* Middle-Right Column: Items 04–08 */}
+              <div className="we-col-mid">
+                <ul className="we-list we-list-top">
+                  {[...featuredExperiences, ...supportingExperiences]
+                    .slice(3, 6)
+                    .map((item) => (
+                      <li key={item.num} className="we-item">
+                        <span className="we-num" aria-hidden="true">
+                          {item.num} —
+                        </span>
+                        <div>
+                          <h3 className="we-title">{item.title}</h3>
+                          <p className="we-desc">{item.description}</p>
+                        </div>
+                      </li>
+                    ))}
+                </ul>
+
+                <ul className="we-list we-list-bottom">
+                  {[...featuredExperiences, ...supportingExperiences]
+                    .slice(6, 8)
+                    .map((item) => (
+                      <li key={item.num} className="we-item">
+                        <span className="we-num" aria-hidden="true">
+                          {item.num} —
+                        </span>
+                        <div>
+                          <h3 className="we-title">{item.title}</h3>
+                          <p className="we-desc">{item.description}</p>
+                        </div>
+                      </li>
+                    ))}
+                </ul>
+              </div>
             </div>
 
-            {/* Row 1: Two Large Feature Panels */}
-            <div className={styles.featuredExperiencesGrid}>
-              {featuredExperiences.map((item, idx) => (
-                <article
-                  key={item.num}
-                  className={`${styles.featuredExperienceCard} ${styles.animCard}`}
-                  data-anim="card"
-                  style={{ '--stagger': idx }}
-                >
-                  <img
-                    src={item.image}
-                    alt={item.imageAlt}
-                    className={styles.featuredExperienceImage}
-                    loading="lazy"
-                    decoding="async"
-                    onError={(e) => {
-                      if (item.fallbackImage && e.currentTarget.src !== item.fallbackImage) {
-                        e.currentTarget.src = item.fallbackImage
-                      }
-                    }}
-                  />
-                  <div className={styles.featuredExperienceScrim} aria-hidden="true" />
-                  <div className={styles.featuredExperienceOverlay}>
-                    <span className={styles.featuredNum}>{item.num}</span>
-                    <h3 className={styles.featuredTitle}>{item.title}</h3>
-                    <p className={styles.featuredDesc}>{item.description}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            {/* Rows 2 & 3: Six Supporting Experience Cards (3-column editorial grid) */}
-            <div className={styles.supportingExperiencesGrid}>
-              {supportingExperiences.map((item, idx) => (
-                <article
-                  key={item.num}
-                  className={`${styles.experienceCard} ${styles.animCard}`}
-                  data-anim="card"
-                  style={{ '--stagger': idx }}
-                >
-                  <div className={styles.experienceMedia}>
-                    <img
-                      src={item.image}
-                      alt={item.imageAlt}
-                      className={styles.experienceImage}
-                      loading="lazy"
-                      decoding="async"
-                      onError={(e) => {
-                        if (item.fallbackImage && e.currentTarget.src !== item.fallbackImage) {
-                          e.currentTarget.src = item.fallbackImage
-                        }
-                      }}
-                    />
-                  </div>
-                  <div className={styles.experienceMeta}>
-                    <span className={styles.experienceNum} aria-hidden="true">
-                      {item.num}
-                    </span>
-                    <h3 className={styles.experienceTitle}>{item.title}</h3>
-                  </div>
-                  <p className={styles.experienceDesc}>{item.description}</p>
-                </article>
-              ))}
+            <div className="we-cta-wrap">
+              <a className="we-cta" href="#programmes">
+                Explore the full journey of wellness <span aria-hidden="true">→</span>
+              </a>
             </div>
           </div>
         </section>
