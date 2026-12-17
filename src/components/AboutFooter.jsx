@@ -55,8 +55,8 @@ export default function AboutFooter({ onOpenEnquiry }) {
             <h4 className="footer-col-title">Navigation</h4>
             <ul className="footer-links-list">
               <li><a href="/">Home</a></li>
-              <li><a href="/about" aria-current="page">About</a></li>
-              <li><a href="/#experience">Wellness</a></li>
+              <li><a href="/about" aria-current={typeof window !== 'undefined' && window.location.pathname === '/about' ? 'page' : undefined}>About</a></li>
+              <li><a href="/wellness" aria-current={typeof window !== 'undefined' && window.location.pathname === '/wellness' ? 'page' : undefined}>Wellness</a></li>
               <li><a href="/#itinerary">Retreats</a></li>
               <li><a href="/#enquiry">Contact</a></li>
             </ul>

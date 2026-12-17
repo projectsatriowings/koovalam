@@ -10,12 +10,16 @@ const AdminDashboard = lazy(() => import('./admin/AdminDashboard.jsx'))
 const PublicBlogsPage = lazy(() => import('./pages/PublicBlogsPage.jsx'))
 const PublicBlogDetailPage = lazy(() => import('./pages/PublicBlogDetailPage.jsx'))
 const AboutPage = lazy(() => import('./pages/AboutPage.jsx'))
+const WellnessPage = lazy(() => import('./pages/WellnessPage.jsx'))
 
 function RootRouter() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
 
   if (path === '/about' || path === '/about-us') {
     return <AboutPage />
+  }
+  if (path === '/wellness' || path === '/wellness-programme') {
+    return <WellnessPage />
   }
   if (path === '/admin/login') {
     return <AdminLogin />
