@@ -7,6 +7,7 @@ export default function Header({
   onOpenEnquiry,
   forceSolid = false,
   transparentHero = false,
+  darkLogo = false,
   navItems = null,
   activeNavId = null,
 }) {
@@ -26,7 +27,7 @@ export default function Header({
   const links = navItems || [
     { href: '/', id: 'home', label: 'Home' },
     { href: '/about', id: 'about', label: 'About' },
-    { href: `${prefix}#experience`, id: 'experience', label: 'Wellness' },
+    { href: '/wellness', id: 'wellness', label: 'Wellness' },
     { href: `${prefix}#itinerary`, id: 'itinerary', label: 'Retreat' },
     { href: `${prefix}#enquiry`, id: 'enquiry', label: 'Contact' },
   ]
@@ -212,7 +213,7 @@ export default function Header({
             if (open) closeDrawer()
           }}
         >
-          <Logo light={isLight} size={60} className="header-logo" />
+          <Logo light={isLight && !darkLogo} size={60} className="header-logo" />
         </a>
 
         {/* Primary Navigation / Mobile Drawer */}

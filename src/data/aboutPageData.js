@@ -1,7 +1,7 @@
 export const aboutNavItems = [
   { href: '/', id: 'home', label: 'Home' },
   { href: '/about', id: 'about', label: 'About' },
-  { href: '/#experience', id: 'wellness', label: 'Wellness' },
+  { href: '/wellness', id: 'wellness', label: 'Wellness' },
   { href: '/#itinerary', id: 'retreats', label: 'Retreats' },
   { href: '/#enquiry', id: 'contact', label: 'Contact' },
 ]

@@ -1,0 +1,311 @@
+.exploreSection {
+  position: relative;
+  width: 100%;
+  background-color: #faf6ec;
+  background-image: url('/images/wellness-explore-bg.png');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  color: var(--deep-forest);
+}
+
+/* ── Desktop 2:1 Composition matching supplied background artwork ── */
+.desktopStage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+}
+
+.desktopHeader {
+  position: absolute;
+  top: 4.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, 86%);
+  text-align: center;
+  z-index: 2;
+}
+
+.eyebrowRow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: clamp(4px, 0.5vw, 8px);
+}
+
+.eyebrowRule {
+  width: clamp(32px, 5vw, 72px);
+  height: 1px;
+  background: rgba(24, 61, 50, 0.28);
+}
+
+.eyebrowText {
+  font-family: var(--font-body);
+  font-size: clamp(0.68rem, 0.8vw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--deep-forest);
+}
+
+.heading {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3.2vw, 3rem);
+  line-height: 1.12;
+  color: var(--deep-forest);
+  margin: 0;
+}
+
+.dayBadge {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: clamp(46px, 4.3vw, 62px);
+  height: clamp(46px, 4.3vw, 62px);
+  border-radius: 50%;
+  background: var(--deep-forest);
+  color: var(--warm-ivory);
+  border: 2px solid rgba(247, 244, 236, 0.9);
+  box-shadow: 0 6px 16px rgba(16, 44, 36, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-head);
+  font-weight: 600;
+  line-height: 1.05;
+  z-index: 3;
+}
+
+.badgeWord {
+  font-size: clamp(0.7rem, 0.82vw, 0.84rem);
+  letter-spacing: 0.02em;
+}
+
+.badgeNum {
+  font-size: clamp(0.95rem, 1.15vw, 1.2rem);
+  font-weight: 700;
+}
+
+.desktopCol {
+  position: absolute;
+  top: 56%;
+  transform: translateX(-50%);
+  width: 21.5%;
+  text-align: center;
+  z-index: 2;
+}
+
+.dayTitle {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(1.05rem, 1.35vw, 1.34rem);
+  line-height: 1.22;
+  color: var(--deep-forest);
+  margin: 0 0 clamp(6px, 0.7vw, 10px);
+}
+
+.dayDesc {
+  font-family: var(--font-body);
+  font-size: clamp(0.76rem, 0.88vw, 0.9rem);
+  line-height: 1.54;
+  color: #3d4a40;
+  margin: 0;
+}
+
+/* ── Tablet & Mobile Responsive Layout ── */
+.responsiveStage {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .exploreSection {
+    background-image: none;
+    background: linear-gradient(180deg, #faf6ec 0%, #f5efe1 100%);
+    padding: 52px 0 0;
+  }
+
+  .desktopStage {
+    display: none;
+  }
+
+  .responsiveStage {
+    display: block;
+    position: relative;
+  }
+
+  .responsiveWrap {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 36px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .responsiveHeader {
+    text-align: center;
+    margin-bottom: 38px;
+  }
+
+  .lotusDivider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 12px;
+  }
+
+  .lotusRule {
+    width: 56px;
+    height: 1px;
+    background: rgba(24, 61, 50, 0.22);
+  }
+
+  .responsiveGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 32px;
+    position: relative;
+  }
+
+  .responsiveCard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .mediaShell {
+    position: relative;
+    width: 184px;
+    height: 184px;
+    margin-bottom: 18px;
+  }
+
+  .sageHalo {
+    position: absolute;
+    inset: -8px;
+    border-radius: 52% 48% 54% 46% / 48% 52% 46% 54%;
+    background: rgba(188, 202, 168, 0.45);
+    z-index: 0;
+  }
+
+  .circleCrop {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    z-index: 1;
+    box-shadow: 0 8px 22px rgba(24, 61, 50, 0.12);
+  }
+
+  .circleImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.14);
+    display: block;
+  }
+
+  .responsiveBadge {
+    position: absolute;
+    right: -4px;
+    bottom: 6px;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--deep-forest);
+    color: var(--warm-ivory);
+    border: 2px solid rgba(247, 244, 236, 0.92);
+    box-shadow: 0 6px 14px rgba(16, 44, 36, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-head);
+    font-weight: 600;
+    line-height: 1.05;
+    z-index: 2;
+  }
+
+  .responsiveBadge .badgeWord {
+    font-size: 0.72rem;
+  }
+
+  .responsiveBadge .badgeNum {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .responsiveTitle {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.28rem;
+    line-height: 1.22;
+    color: var(--deep-forest);
+    margin: 0 0 8px;
+  }
+
+  .responsiveDesc {
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    line-height: 1.62;
+    color: #3d4a40;
+    margin: 0;
+    max-width: 34ch;
+  }
+
+  .mobileConnector {
+    display: none;
+  }
+
+  .bottomWaves {
+    display: block;
+    width: 100%;
+    height: 64px;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .exploreSection {
+    padding: 44px 0 0;
+  }
+
+  .responsiveWrap {
+    padding: 0 20px 28px;
+  }
+
+  .responsiveGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .mediaShell {
+    width: 168px;
+    height: 168px;
+  }
+
+  .mobileConnector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 16px 0 4px;
+    color: #6b8856;
+  }
+
+  .connectorLine {
+    width: 1.5px;
+    height: 28px;
+    background: linear-gradient(180deg, rgba(107, 136, 86, 0.3), rgba(107, 136, 86, 0.75), rgba(107, 136, 86, 0.3));
+  }
+
+  .bottomWaves {
+    height: 48px;
+  }
+}

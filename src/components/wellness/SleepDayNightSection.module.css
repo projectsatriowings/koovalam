@@ -1,0 +1,227 @@
+.sbl {
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  background: #F7F4EC;
+  color: #24332A;
+  padding: 48px 5% 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow: hidden;
+  box-sizing: border-box;
+  transition: background-color 0.6s, color 0.6s;
+}
+
+.sbl * {
+  box-sizing: border-box;
+}
+
+.title,
+.subHeading {
+  font-family: var(--font-head, 'Cormorant Garamond', serif);
+  color: inherit;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.title {
+  font-size: clamp(2.15rem, 5.5vw, 48px);
+  font-weight: 600;
+  text-align: center;
+}
+
+.subHeading {
+  font-size: 32px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.bodyText {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.75;
+  color: inherit;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+}
+
+.col {
+  flex: 1 1 260px;
+  max-width: 360px;
+  display: grid;
+}
+
+.col > * {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+
+.textLayer {
+  transition: opacity 0.45s, visibility 0.45s;
+}
+
+.circle {
+  position: relative;
+  width: 460px;
+  max-width: 100%;
+  aspect-ratio: 1;
+}
+
+.circleImg {
+  position: absolute;
+  left: 6.5%;
+  top: 6.5%;
+  width: 87%;
+  height: 87%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 35% center;
+  display: block;
+}
+
+.ring {
+  position: absolute;
+  inset: 1%;
+  border-radius: 50%;
+  border: 1px dashed #B89B5E;
+}
+
+.orb {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  background: #E0A33A;
+  box-shadow: 0 0 0 10px rgba(224, 163, 58, 0.25);
+  transition: background-color 0.6s, box-shadow 0.6s;
+}
+
+.night .orb {
+  background: #F3EBC8;
+  box-shadow: inset -12px -6px 0 #8E9A82;
+}
+
+.badgeList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  pointer-events: none;
+}
+
+.badgeItem {
+  margin: 0;
+  align-self: flex-start;
+  animation: sblFloat 6s ease-in-out infinite;
+}
+
+.badgeItem:nth-child(2) {
+  align-self: flex-end;
+  animation-delay: -1.5s;
+}
+
+.badgeItem:nth-child(3) {
+  animation-delay: -3s;
+}
+
+.badgeItem:nth-child(4) {
+  align-self: center;
+  animation-delay: -4.5s;
+}
+
+.badgeItem:nth-child(5) {
+  align-self: flex-end;
+  animation-delay: -6s;
+}
+
+.badgeBtn {
+  position: relative;
+  font: inherit;
+  font-size: 19px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid #8A6D34;
+  border-radius: 40px;
+  padding: 12px 24px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: opacity 0.45s, transform 0.45s, visibility 0.45s;
+}
+
+.badgeBtn:active {
+  cursor: grabbing;
+}
+
+.nightList .badgeBtn {
+  border-color: #B89B5E;
+}
+
+.waveSvg {
+  display: block;
+  width: 100%;
+  height: 70px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.controlsBtn {
+  min-height: 44px;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.slider {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  accent-color: #B89B5E;
+  cursor: pointer;
+}
+
+.playBtn {
+  align-self: center;
+  min-height: 44px;
+  padding: 0 24px;
+  border: 1px solid #B89B5E;
+  border-radius: 24px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+@keyframes sblFloat {
+  33% {
+    transform: translate(10px, -9px);
+  }
+  66% {
+    transform: translate(-8px, 7px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sbl,
+  .sbl * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

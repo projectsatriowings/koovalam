@@ -1,0 +1,363 @@
+.experienceSection {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  background-color: #f8f5eb;
+  overflow: hidden;
+  color: #173f2d;
+}
+
+/* ── Desktop Stage: Exact Alignment with Supplied 2855x1408 Background ── */
+.desktopStage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2855 / 1408;
+  background-image: url('/images/wellness-experience-bg.png');
+  background-size: 100% 100%;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+.diffHeading {
+  position: absolute;
+  left: 12.2%;
+  top: 7.2%;
+  width: 34%;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 2.75vw, 2.65rem);
+  line-height: 1.12;
+  color: #173f2d;
+  margin: 0;
+}
+
+.pebbleLabel {
+  position: absolute;
+  transform: translateX(-50%);
+  width: 8.6%;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: clamp(0.66rem, 0.78vw, 0.82rem);
+  font-weight: 500;
+  line-height: 1.32;
+  color: #282b27;
+  margin: 0;
+}
+
+.peachCard {
+  position: absolute;
+  left: 51.56%;
+  top: 24.43%;
+  width: 19.82%;
+  height: 26.99%;
+  padding: clamp(14px, 1.8vw, 28px) clamp(14px, 1.65vw, 24px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.joinHeading {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(1.2rem, 1.7vw, 1.65rem);
+  line-height: 1.18;
+  color: #173f2d;
+  margin: 0 0 clamp(6px, 0.8vw, 12px);
+}
+
+.joinBody {
+  font-family: var(--font-body);
+  font-size: clamp(0.7rem, 0.86vw, 0.9rem);
+  line-height: 1.5;
+  color: #282b27;
+  margin: 0;
+}
+
+.terracottaPill {
+  position: absolute;
+  left: 53.38%;
+  top: 51.42%;
+  width: 16.25%;
+  height: 7.67%;
+  padding: 0 clamp(10px, 1vw, 16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.terracottaText {
+  font-family: var(--font-body);
+  font-size: clamp(0.66rem, 0.8vw, 0.84rem);
+  font-weight: 500;
+  line-height: 1.32;
+  color: #f8f5eb;
+  margin: 0;
+}
+
+.detailsHeading {
+  position: absolute;
+  left: 15.24%;
+  top: 85.4%;
+  transform: translateX(-50%);
+  width: 12%;
+  text-align: center;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 1.45vw, 1.45rem);
+  line-height: 1.15;
+  color: #173f2d;
+  margin: 0;
+}
+
+.detailStation {
+  position: absolute;
+  transform: translateX(-50%);
+  width: 13.5%;
+  text-align: center;
+}
+
+.detailLabel {
+  display: block;
+  font-family: var(--font-body);
+  font-size: clamp(0.68rem, 0.8vw, 0.82rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: #595e57;
+  margin-bottom: 2px;
+}
+
+.detailValue {
+  display: block;
+  font-family: var(--font-body);
+  font-size: clamp(0.72rem, 0.86vw, 0.9rem);
+  font-weight: 600;
+  line-height: 1.32;
+  color: #173f2d;
+}
+
+/* ── Tablet & Mobile Responsive Layout ── */
+.responsiveStage {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .experienceSection {
+    background-image: none;
+    background: linear-gradient(180deg, #f8f5eb 0%, #f2ede0 100%);
+  }
+
+  .desktopStage {
+    display: none;
+  }
+
+  .responsiveStage {
+    display: block;
+  }
+
+  .responsiveTop {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 52px 24px 40px;
+  }
+
+  .responsiveHeading {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 4vw, 2.4rem);
+    line-height: 1.15;
+    color: #173f2d;
+    text-align: center;
+    margin: 0 0 28px;
+  }
+
+  .pebblesGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 36px;
+  }
+
+  .pebbleCard {
+    background: rgba(248, 245, 235, 0.92);
+    border: 1px solid rgba(198, 166, 106, 0.3);
+    border-radius: 9999px;
+    aspect-ratio: 1;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+    box-shadow: 0 10px 24px rgba(23, 63, 45, 0.06);
+  }
+
+  .pebbleCardIcon {
+    color: #c98769;
+  }
+
+  .pebbleCardText {
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: #282b27;
+    margin: 0;
+    max-width: 17ch;
+  }
+
+  .joinShowcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 24px;
+    align-items: center;
+  }
+
+  .joinBox {
+    background: #f5e6dc;
+    border-radius: 16px;
+    padding: 28px 24px 38px;
+    position: relative;
+    box-shadow: 0 10px 28px rgba(23, 63, 45, 0.07);
+  }
+
+  .joinBoxHeading {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.7rem;
+    color: #173f2d;
+    margin: 0 0 12px;
+  }
+
+  .joinBoxText {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: #282b27;
+    margin: 0;
+  }
+
+  .joinBoxPill {
+    margin-top: 16px;
+    background: #d38761;
+    color: #f8f5eb;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .archFrame {
+    border-radius: 220px 220px 8px 8px;
+    overflow: hidden;
+    border: 1.5px solid #c6a66a;
+    aspect-ratio: 4 / 4.4;
+  }
+
+  .archImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .waveDivider {
+    display: block;
+    width: 100%;
+    height: 36px;
+  }
+
+  .responsiveDetailsBand {
+    background: #f2ede0;
+    padding: 28px 24px 48px;
+  }
+
+  .responsiveDetailsInner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .responsiveDetailsTitle {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.65rem;
+    color: #173f2d;
+    text-align: center;
+    margin: 0 0 24px;
+  }
+
+  .responsiveDetailsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .responsiveDetailCard {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(248, 245, 235, 0.72);
+    border: 1px solid rgba(198, 166, 106, 0.28);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+
+  .responsiveDetailIcon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #c6a66a;
+    color: #f8f5eb;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .responsiveDetailLabel {
+    display: block;
+    font-size: 0.8rem;
+    color: #595e57;
+    margin-bottom: 2px;
+  }
+
+  .responsiveDetailValue {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #173f2d;
+  }
+}
+
+@media (max-width: 640px) {
+  .responsiveTop {
+    padding: 40px 20px 32px;
+  }
+
+  .pebblesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .pebbleCard {
+    border-radius: 24px;
+    aspect-ratio: auto;
+    min-height: 132px;
+    padding: 16px 12px;
+  }
+
+  .joinShowcase,
+  .responsiveDetailsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .archFrame {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+}
