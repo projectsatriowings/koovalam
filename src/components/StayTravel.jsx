@@ -271,7 +271,7 @@ export default function StayTravel() {
 
         <div className="rse-cta">
           <span>Skip any session, sleep, or read. It is your retreat.</span>
-          <a href="#enquiry">Enquire now</a>
+          <a href="/contact">Enquire now</a>
         </div>
       </div>
     </section>

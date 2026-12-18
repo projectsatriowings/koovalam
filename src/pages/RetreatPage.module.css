@@ -1,0 +1,34 @@
+.retreatPage {
+  background: #f8f3e8;
+  color: #183d2b;
+  overflow-x: hidden;
+}
+
+.retreatNavWrap :global(.header-transparent) {
+  background: transparent;
+  border-bottom: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.retreatNavWrap :global(.header-transparent),
+.retreatNavWrap :global(.header-transparent .nav-link) {
+  color: var(--deep-forest);
+  text-shadow: 0 1px 10px rgba(248, 243, 232, 0.94);
+}
+
+.retreatNavWrap :global(.header-transparent .menu-btn) {
+  color: var(--deep-forest);
+  border-color: rgba(24, 61, 50, 0.25);
+}
+
+.retreatNavWrap :global(.header-transparent button.btn-outline) {
+  background: var(--deep-forest);
+  color: var(--pure-white);
+  border: 1px solid var(--antique-brass);
+  text-shadow: none;
+}
+
+.retreatNavWrap :global(.header-transparent button.btn-outline:hover) {
+  background: var(--dark-evergreen);
+}

@@ -94,7 +94,7 @@ export default function Footer() {
               <li><a href="/privacy-policy.html">Privacy Policy</a></li>
               <li><a href="/terms.html">Terms &amp; Conditions</a></li>
               <li>
-                <a href="#enquiry" onClick={scrollToEnquiry}>
+                <a href="/contact" onClick={scrollToEnquiry}>
                   Enquire &amp; Register
                 </a>
               </li>
@@ -131,7 +131,7 @@ export default function Footer() {
             </p>
             <div className="footer-contact-actions">
               <a
-                href="#enquiry"
+                href="/contact"
                 className="btn btn-travel-ghost btn-sm footer-enquiry-btn"
                 onClick={(e) => {
                   track('footer_cta_enquiry_info')

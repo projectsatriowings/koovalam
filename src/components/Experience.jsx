@@ -57,7 +57,7 @@ export default function Experience() {
           </div>
           <a
             className="btn btn-travel-accent"
-            href="#enquiry"
+            href="/contact"
             onClick={(e) => {
               track('cta_enquire_after_experience')
               scrollToEnquiry(e)

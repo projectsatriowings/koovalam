@@ -1,0 +1,542 @@
+.itinerarySection {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: calc(var(--header-h, 84px) + 14px) 0 36px;
+  background-image: url('/images/itinerary-flow-bg.png');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  color: #183d2b;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.innerWrap {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 clamp(24px, 5vw, 96px) 0 clamp(48px, 8.5vw, 132px);
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Top Editorial Band: Left Title + Tabs, Right Floating Quote ── */
+.topBand {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+.headerBlock {
+  max-width: 600px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #183d2b;
+  margin-bottom: 4px;
+}
+
+.heading {
+  font-family: var(--font-head);
+  font-size: clamp(1.9rem, 3.1vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.08;
+  color: #183d2b;
+  margin: 0 0 6px;
+  letter-spacing: -0.015em;
+}
+
+.headingItalic {
+  font-style: italic;
+  font-weight: 600;
+}
+
+.lede {
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: rgba(16, 43, 32, 0.84);
+  margin: 0 0 14px;
+  max-width: 52ch;
+}
+
+/* ── Day Navigation Tabs ── */
+.dayNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dayTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background: rgba(248, 243, 232, 0.78);
+  border: 1px solid rgba(24, 61, 43, 0.14);
+  color: #183d2b;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition:
+    background 0.28s var(--ease),
+    color 0.28s var(--ease),
+    border-color 0.28s var(--ease),
+    transform 0.22s var(--ease),
+    box-shadow 0.28s var(--ease);
+}
+
+.dayTab:hover {
+  background: rgba(248, 243, 232, 0.96);
+  border-color: rgba(24, 61, 43, 0.32);
+  transform: translateY(-1px);
+}
+
+.dayTabActive {
+  background: #183d2b;
+  border-color: #102b20;
+  color: #f8f3e8;
+  box-shadow: 0 6px 16px rgba(16, 43, 32, 0.2);
+}
+
+.dayTabActive:hover {
+  background: #102b20;
+  border-color: #102b20;
+  color: #f8f3e8;
+}
+
+.dayTabCode {
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.dayTabDash {
+  opacity: 0.5;
+}
+
+.dayTabTitle {
+  font-weight: 600;
+}
+
+/* ── Top-Right Floating Quote Card (over open misty sky, clear of 4 photos) ── */
+.quoteCard {
+  flex-shrink: 0;
+  width: 310px;
+  padding: 13px 16px;
+  border-radius: 18px;
+  background: rgba(248, 243, 232, 0.84);
+  border: 1px solid rgba(24, 61, 43, 0.1);
+  box-shadow: 0 10px 26px rgba(16, 43, 32, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.quoteTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.scenicBadge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 9999px;
+  background: #183d2b;
+  color: #f8f3e8;
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.quoteMark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7c6438;
+}
+
+.quoteText {
+  font-family: var(--font-head);
+  font-style: italic;
+  font-size: 0.96rem;
+  line-height: 1.35;
+  color: #183d2b;
+  margin: 0 0 4px;
+}
+
+.quoteCaption {
+  font-family: var(--font-body);
+  font-size: 0.71rem;
+  line-height: 1.38;
+  color: rgba(16, 43, 32, 0.74);
+  margin: 0;
+}
+
+/* ── Main Left Editorial Column (strictly left of background collage) ── */
+@keyframes dayFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.contentArea {
+  max-width: 410px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  animation: dayFadeIn 0.4s var(--ease) both;
+}
+
+/* Borderless Editorial Day Intro */
+.dayIntro {
+  padding: 2px 0 8px;
+  border-bottom: 1px solid rgba(24, 61, 43, 0.14);
+}
+
+.dayIntroMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.timingPill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: rgba(221, 226, 197, 0.86);
+  color: #102b20;
+  font-family: var(--font-body);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.dayNumeral {
+  font-family: var(--font-head);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1;
+  color: rgba(24, 61, 43, 0.28);
+}
+
+.dayTitle {
+  font-family: var(--font-head);
+  font-size: clamp(1.3rem, 1.75vw, 1.62rem);
+  font-weight: 700;
+  line-height: 1.14;
+  color: #183d2b;
+  margin: 0 0 2px;
+}
+
+.daySubtitle {
+  font-family: var(--font-head);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: rgba(16, 43, 32, 0.85);
+  margin: 0 0 5px;
+}
+
+.dayNarrative {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: rgba(16, 43, 32, 0.86);
+  margin: 0;
+}
+
+/* ── Connected Botanical Timeline (airy, borderless, fine stems) ── */
+.timelineHeadingRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.timelineHeadingText {
+  font-family: var(--font-body);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #183d2b;
+}
+
+.timelineHeadingLine {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(24, 61, 43, 0.25), rgba(24, 61, 43, 0));
+}
+
+.botanicalGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 14px;
+  position: relative;
+}
+
+.botanicalNode {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px 7px 7px;
+  border-radius: 16px;
+  background: rgba(16, 43, 32, 0.9);
+  border: 1px solid rgba(228, 207, 162, 0.16);
+  box-shadow: 0 6px 16px rgba(10, 26, 19, 0.18);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background 0.22s var(--ease), transform 0.22s var(--ease);
+}
+
+.botanicalNode:hover {
+  background: #102b20;
+  transform: translateX(2px);
+}
+
+.botanicalNode:nth-child(odd):not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -14px;
+  width: 14px;
+  height: 1px;
+  background: rgba(24, 61, 43, 0.45);
+}
+
+.botanicalNode:nth-child(n + 3)::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 19px;
+  width: 1px;
+  height: 7px;
+  background: rgba(24, 61, 43, 0.42);
+}
+
+.nodeIcon {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(221, 226, 197, 0.16);
+  border: 1px solid rgba(228, 207, 162, 0.35);
+  color: #e4cfa2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nodeIcon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.nodeBody {
+  min-width: 0;
+  flex: 1;
+}
+
+.nodeTime {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.59rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #d8c08b;
+  line-height: 1.15;
+}
+
+.nodeTitle {
+  font-family: var(--font-head);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.18;
+  color: #f8f3e8;
+  margin: 1px 0 0;
+}
+
+/* ── Dark Botanical Key Highlights ── */
+.highlightsStrip {
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgba(16, 43, 32, 0.9);
+  border: 1px solid rgba(228, 207, 162, 0.16);
+  box-shadow: 0 6px 16px rgba(10, 26, 19, 0.16);
+}
+
+.highlightsTitle {
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d8c08b;
+  margin: 0 0 6px;
+}
+
+.highlightsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.highlightItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #f8f3e8;
+}
+
+.highlightLeaf {
+  color: #e4cfa2;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+/* Mobile-only active day photo (on desktop the 4 photos in the BG are shown unobstructed) */
+.mobilePhotoCard {
+  display: none;
+}
+
+/* ── Tablet & Mobile Responsive ── */
+@media (max-width: 1024px) {
+  .itinerarySection {
+    min-height: auto;
+    display: block;
+    padding: calc(var(--header-h, 84px) + 24px) 0 48px;
+  }
+
+  .innerWrap {
+    padding: 0 24px;
+  }
+
+  .topBand {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .headerBlock {
+    max-width: 100%;
+  }
+
+  .quoteCard {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .contentArea {
+    max-width: 100%;
+  }
+
+  .mobilePhotoCard {
+    display: block;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 4px solid rgba(248, 243, 232, 0.9);
+    box-shadow: 0 12px 28px rgba(16, 43, 32, 0.14);
+    aspect-ratio: 16 / 9;
+    max-width: 520px;
+  }
+
+  .mobilePhotoImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .itinerarySection {
+    padding: calc(var(--header-h, 84px) + 18px) 0 40px;
+    background-position: 60% center;
+  }
+
+  .innerWrap {
+    padding: 0 18px;
+  }
+
+  .dayNav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .dayNav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dayTab {
+    flex-shrink: 0;
+  }
+
+  .botanicalGrid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .botanicalNode {
+    border-radius: 14px;
+  }
+
+  .botanicalNode:nth-child(odd):not(:last-child)::after {
+    display: none;
+  }
+
+  .botanicalNode:nth-child(n + 2)::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 19px;
+    width: 1px;
+    height: 8px;
+    background: rgba(24, 61, 43, 0.24);
+  }
+
+  .nodeTitle {
+    white-space: normal;
+  }
+}
