@@ -262,7 +262,7 @@ export default function PublicBlogDetailPage({ slug }) {
   return (
     <>
       <div className="kvl-read-progress" style={{ width: `${progress}%` }} aria-hidden="true" />
-      <Header forceSolid onOpenEnquiry={() => { window.location.href = '/#enquiry' }} />
+      <Header forceSolid onOpenEnquiry={() => { window.location.href = '/contact' }} />
       <main className="kvl-article-page">
         <div className="wrap">
           {loading ? (
@@ -401,7 +401,7 @@ export default function PublicBlogDetailPage({ slug }) {
                     </p>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'center' }}>
                       <a
-                        href="/#enquiry"
+                        href="/contact"
                         style={{
                           background: '#C8AF7B',
                           color: '#102C24',

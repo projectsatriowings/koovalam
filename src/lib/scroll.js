@@ -11,7 +11,12 @@ export function scrollToEnquiry(e) {
 
   if (typeof document === 'undefined') return
   const el = document.getElementById('enquiry')
-  if (!el) return
+  if (!el) {
+    if (typeof window !== 'undefined') {
+      window.location.href = '/contact'
+    }
+    return
+  }
 
   const headerH =
     parseFloat(

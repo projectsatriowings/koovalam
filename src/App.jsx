@@ -7,11 +7,11 @@ import StayTravel from './components/StayTravel.jsx'
 import LocationSection from './components/LocationSection.jsx'
 import BlogsSection from './components/BlogsSection.jsx'
 import PriceParticipation from './components/PriceParticipation.jsx'
-import EnquirySection from './components/EnquirySection.jsx'
 import EnquiryModal from './components/form/EnquiryModal.jsx'
 import Footer from './components/Footer.jsx'
 import StickyCta from './components/StickyCta.jsx'
 import FloatingWhatsApp from './components/FloatingWhatsApp.jsx'
+import SleepProgramPopup from './components/SleepProgramPopup.jsx'
 
 /**
  * KOOVALAM — Master Boutique Kerala Retreat Experience
@@ -70,9 +70,6 @@ export default function App() {
 
         {/* Section 07: Price & Participation (Single ₹26,999 / Double ₹17,999, Health Notice, 4 FAQs) */}
         <PriceParticipation />
-
-        {/* Section 07: Enquiry & Registration (Primary Conversion Engine) */}
-        <EnquirySection />
       </main>
       <Footer />
       <StickyCta />
@@ -82,6 +79,7 @@ export default function App() {
         onClose={closeEnquiryModal}
         returnFocusRef={returnFocusRef}
       />
+      <SleepProgramPopup />
     </>
   )
 }

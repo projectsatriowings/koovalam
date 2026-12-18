@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Header from '../components/Header.jsx'
 import AboutFooter from '../components/AboutFooter.jsx'
 import EnquiryModal from '../components/form/EnquiryModal.jsx'
+import SleepProgramPopup from '../components/SleepProgramPopup.jsx'
 import { LeafMark } from '../components/Logo.jsx'
 import SleepDayNightSection from '../components/wellness/SleepDayNightSection.jsx'
 import ExploreTimelineSection from '../components/wellness/ExploreTimelineSection.jsx'
@@ -186,6 +187,7 @@ export default function WellnessPage() {
         onClose={closeEnquiryModal}
         returnFocusRef={returnFocusRef}
       />
+      <SleepProgramPopup />
     </div>
   )
 }

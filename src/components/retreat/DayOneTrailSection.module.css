@@ -1,0 +1,474 @@
+.section {
+  background: #f7f1e5;
+  color: #1b2b24;
+  padding: clamp(56px, 6.5vw, 92px) clamp(18px, 4vw, 48px) clamp(64px, 7.5vw, 104px);
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  overflow-x: hidden;
+}
+
+.container {
+  position: relative;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+/* ── Section Header ── */
+.header {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(32px, 4vw, 46px);
+}
+
+.headerText {
+  max-width: 620px;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #7a5a14;
+}
+
+.heading {
+  margin: 0 0 10px;
+  font-family: var(--font-head, 'Cormorant Garamond', serif);
+  font-size: clamp(2.5rem, 4.8vw, 3.85rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: #1b2b24;
+}
+
+.dateLine {
+  margin: 0 0 14px;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #4a5c53;
+}
+
+.quote {
+  margin: 0;
+  font-family: var(--font-head, 'Cormorant Garamond', serif);
+  font-style: italic;
+  font-size: clamp(1.22rem, 1.8vw, 1.48rem);
+  line-height: 1.42;
+  color: #4a5c53;
+  max-width: 44ch;
+}
+
+.decorNumeral {
+  font-family: var(--font-head, 'Cormorant Garamond', serif);
+  font-size: clamp(5.5rem, 10vw, 8.8rem);
+  font-weight: 600;
+  line-height: 0.82;
+  color: transparent;
+  -webkit-text-stroke: 1.4px rgba(31, 61, 51, 0.2);
+  user-select: none;
+  flex-shrink: 0;
+  padding-top: 4px;
+}
+
+/* ── Sunset-to-Night Trail Panel ── */
+.panelScroll {
+  width: 100%;
+  border-radius: 36px;
+  background:
+    radial-gradient(circle at 11% 86%, rgba(227, 194, 126, 0.26) 0%, rgba(227, 194, 126, 0.09) 28%, transparent 56%),
+    linear-gradient(90deg, #2e5a44 0%, #1f3d33 48%, #14231d 100%);
+  box-shadow: 0 24px 60px rgba(20, 35, 29, 0.16);
+  overflow: hidden;
+  position: relative;
+}
+
+.panelInner {
+  position: relative;
+  width: 100%;
+  min-width: 1080px;
+  height: 430px;
+  overflow: hidden;
+}
+
+.trailStage {
+  position: relative;
+  width: 1080px;
+  height: 430px;
+  margin: 0 auto;
+  z-index: 3;
+}
+
+/* Rolling Hill Silhouettes & Drifting Mist */
+.hillsLayer {
+  position: absolute;
+  inset: auto -6% 0;
+  height: 118px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.hillBack {
+  position: absolute;
+  bottom: 0;
+  left: -4%;
+  width: 108%;
+  height: 98px;
+  animation: hillSwayBack 20s ease-in-out infinite alternate;
+}
+
+.hillFront {
+  position: absolute;
+  bottom: 0;
+  left: -4%;
+  width: 108%;
+  height: 76px;
+  animation: hillSwayFront 14s ease-in-out infinite alternate;
+}
+
+.mistLayer {
+  position: absolute;
+  inset: auto -10% 14px;
+  height: 90px;
+  background: radial-gradient(ellipse at 35% 60%, rgba(247, 241, 229, 0.12) 0%, transparent 65%),
+    radial-gradient(ellipse at 75% 45%, rgba(127, 176, 142, 0.09) 0%, transparent 60%);
+  filter: blur(12px);
+  pointer-events: none;
+  z-index: 2;
+  animation: mistDrift 16s ease-in-out infinite alternate;
+}
+
+/* Twinkling Fireflies / Stars in Night Half */
+.firefly {
+  position: absolute;
+  border-radius: 50%;
+  background: #e3c27e;
+  box-shadow: 0 0 8px 2px rgba(227, 194, 126, 0.55);
+  pointer-events: none;
+  z-index: 2;
+  animation: fireflyTwinkle 3.8s ease-in-out infinite;
+}
+
+/* Winding Dashed Gold SVG Trail */
+.trailSvg {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 430px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.trailPath {
+  fill: none;
+  stroke: rgba(227, 194, 126, 0.6);
+  stroke-width: 2;
+  stroke-dasharray: 3 9;
+  stroke-linecap: round;
+  animation: trailMarch 2.4s linear infinite;
+}
+
+/* Traveling Sun-to-Moon Orb */
+.orb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 4;
+  offset-path: path('M 18 232 C 52 204, 78 185, 110 185 C 170 185, 230 260, 290 260 C 350 260, 410 178, 470 178 C 530 178, 590 272, 650 272 C 710 272, 770 196, 830 196 C 890 196, 932 274, 985 274 C 1020 274, 1044 252, 1062 236');
+  offset-rotate: 0deg;
+  animation: sunToMoon 18s linear infinite;
+}
+
+/* Six Stops along the Trail */
+.stop {
+  position: absolute;
+  z-index: 5;
+}
+
+.bud {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border-radius: 50%;
+  background: #e3c27e;
+  box-shadow: 0 0 10px rgba(227, 194, 126, 0.65);
+}
+
+.budPulse {
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1.2px solid rgba(227, 194, 126, 0.72);
+  animation: pulseOut 3s ease-out infinite;
+}
+
+.leafSvg {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  width: 18px;
+  height: 18px;
+  color: #7fb08e;
+  transform-origin: 2px 16px;
+  animation: leafSway 4.2s ease-in-out infinite alternate;
+}
+
+.stopText {
+  position: absolute;
+  left: 0;
+  transform: translateX(-50%);
+  width: 196px;
+  text-align: center;
+}
+
+.stopAbove .stopText {
+  bottom: 24px;
+}
+
+.stopBelow .stopText {
+  top: 24px;
+}
+
+.stopTime {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e3c27e;
+}
+
+.stopTitle {
+  margin: 0;
+  font-family: var(--font-head, 'Cormorant Garamond', serif);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.08;
+  color: #f7f1e5;
+}
+
+.scrollHint {
+  display: none;
+  margin: 12px 0 0;
+  text-align: right;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #4a5c53;
+}
+
+/* ── Keyframes ── */
+@keyframes sunToMoon {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+    background: #e3c27e;
+    box-shadow: 0 0 28px 10px rgba(227, 194, 126, 0.52);
+  }
+  8% {
+    opacity: 1;
+    background: #e3c27e;
+    box-shadow: 0 0 28px 10px rgba(227, 194, 126, 0.52);
+  }
+  44% {
+    opacity: 1;
+    background: #e3c27e;
+    box-shadow: 0 0 28px 10px rgba(227, 194, 126, 0.48);
+  }
+  60% {
+    opacity: 1;
+    background: #f5eed9;
+    box-shadow: 0 0 22px 6px rgba(245, 238, 217, 0.36);
+  }
+  92% {
+    opacity: 1;
+    background: #f5eed9;
+    box-shadow: 0 0 20px 5px rgba(245, 238, 217, 0.32);
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+    background: #f5eed9;
+    box-shadow: 0 0 18px 4px rgba(245, 238, 217, 0.25);
+  }
+}
+
+@keyframes trailMarch {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes pulseOut {
+  0% {
+    transform: scale(1);
+    opacity: 0.78;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+@keyframes leafSway {
+  0% {
+    transform: rotate(-5deg);
+  }
+  100% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes hillSwayBack {
+  0% {
+    transform: translateX(-18px);
+  }
+  100% {
+    transform: translateX(18px);
+  }
+}
+
+@keyframes hillSwayFront {
+  0% {
+    transform: translateX(14px);
+  }
+  100% {
+    transform: translateX(-14px);
+  }
+}
+
+@keyframes mistDrift {
+  0% {
+    transform: translateX(-24px);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(24px);
+    opacity: 1;
+  }
+}
+
+@keyframes fireflyTwinkle {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.25);
+  }
+}
+
+/* ── Progressive Scroll-In Effect (CSS animation-timeline: view()) ── */
+@supports (animation-timeline: view()) {
+  @keyframes revealUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideFromAbove {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -18px);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+
+  @keyframes slideFromBelow {
+    from {
+      opacity: 0;
+      transform: translate(-50%, 18px);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+
+  .header,
+  .panelScroll {
+    animation: revealUp linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 24%;
+  }
+
+  .stopAbove .stopText {
+    animation: slideFromAbove linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+
+  .stopBelow .stopText {
+    animation: slideFromBelow linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+}
+
+/* ── Responsive Horizontal Scroll below ~1240px ── */
+@media (max-width: 1240px) {
+  .panelScroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .scrollHint {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .panelScroll {
+    border-radius: 26px;
+  }
+
+  .decorNumeral {
+    font-size: 4.5rem;
+  }
+}
+
+/* ── Reduced Motion Accessibility ── */
+@media (prefers-reduced-motion: reduce) {
+  .section *,
+  .header,
+  .panelScroll,
+  .stopAbove .stopText,
+  .stopBelow .stopText {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .orb {
+    offset-distance: 14%;
+    opacity: 1;
+    background: #e3c27e;
+    box-shadow: 0 0 28px 10px rgba(227, 194, 126, 0.5);
+  }
+}

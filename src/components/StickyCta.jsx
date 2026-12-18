@@ -76,7 +76,7 @@ export default function StickyCta() {
 
         <a
           className="btn btn-travel-primary btn-sticky-action"
-          href="#enquiry"
+          href="/contact"
           tabIndex={show ? 0 : -1}
           onClick={(e) => {
             track('cta_sticky_bottom_bar')

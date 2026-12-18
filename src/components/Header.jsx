@@ -28,8 +28,8 @@ export default function Header({
     { href: '/', id: 'home', label: 'Home' },
     { href: '/about', id: 'about', label: 'About' },
     { href: '/wellness', id: 'wellness', label: 'Wellness' },
-    { href: `${prefix}#itinerary`, id: 'itinerary', label: 'Retreat' },
-    { href: `${prefix}#enquiry`, id: 'enquiry', label: 'Contact' },
+    { href: '/retreat', id: 'retreat', label: 'Retreat' },
+    { href: '/contact', id: 'contact', label: 'Contact' },
   ]
 
   // Track header solid state on scroll
@@ -56,7 +56,7 @@ export default function Header({
       setActiveSection('blogs')
       return
     }
-    const sectionIds = ['experience', 'itinerary', 'enquiry']
+    const sectionIds = []
     let ticking = false
 
     const updateActiveSection = (syncUrl) => {

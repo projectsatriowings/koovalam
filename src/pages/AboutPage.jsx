@@ -3,6 +3,7 @@ import Header from '../components/Header.jsx'
 import BrandPhilosophy from '../components/brand/BrandPhilosophy.jsx'
 import AboutFooter from '../components/AboutFooter.jsx'
 import EnquiryModal from '../components/form/EnquiryModal.jsx'
+import SleepProgramPopup from '../components/SleepProgramPopup.jsx'
 import { LeafMark } from '../components/Logo.jsx'
 import {
   aboutNavItems,
@@ -424,6 +425,7 @@ export default function AboutPage() {
         onClose={closeEnquiryModal}
         returnFocusRef={returnFocusRef}
       />
+      <SleepProgramPopup />
     </div>
   )
 }

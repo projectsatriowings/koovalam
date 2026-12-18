@@ -57,8 +57,8 @@ export default function AboutFooter({ onOpenEnquiry }) {
               <li><a href="/">Home</a></li>
               <li><a href="/about" aria-current={typeof window !== 'undefined' && window.location.pathname === '/about' ? 'page' : undefined}>About</a></li>
               <li><a href="/wellness" aria-current={typeof window !== 'undefined' && window.location.pathname === '/wellness' ? 'page' : undefined}>Wellness</a></li>
-              <li><a href="/#itinerary">Retreats</a></li>
-              <li><a href="/#enquiry">Contact</a></li>
+              <li><a href="/retreat" aria-current={typeof window !== 'undefined' && (window.location.pathname === '/retreat' || window.location.pathname === '/retreats') ? 'page' : undefined}>Retreats</a></li>
+              <li><a href="/contact" aria-current={typeof window !== 'undefined' && (window.location.pathname === '/contact' || window.location.pathname === '/contact-us') ? 'page' : undefined}>Contact</a></li>
             </ul>
           </div>
 

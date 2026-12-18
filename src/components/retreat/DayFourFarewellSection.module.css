@@ -1,0 +1,290 @@
+.section {
+  background: #efe5cf;
+  color: #1b2b24;
+  padding: clamp(56px, 6.5vw, 96px) clamp(18px, 4vw, 48px) clamp(64px, 7.5vw, 104px);
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* ── Top Header Grid (Sun Arc Left + Title Right + Outlined 04) ── */
+.header {
+  position: relative;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  margin-bottom: clamp(44px, 5.5vw, 68px);
+}
+
+.arcWidget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.arcSvg {
+  width: 210px;
+  height: 112px;
+  display: block;
+  overflow: visible;
+}
+
+.arcSemi {
+  fill: none;
+  stroke: #7a5a14;
+  stroke-width: 1.4;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+}
+
+.arcBase {
+  stroke: rgba(122, 90, 20, 0.45);
+  stroke-width: 1;
+}
+
+.arcSunHalo {
+  fill: rgba(176, 138, 62, 0.28);
+  animation: sunPulse 4s ease-in-out infinite alternate;
+}
+
+.arcSunCore {
+  fill: #9b7728;
+}
+
+.arcTimes {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #4a5c53;
+}
+
+.headerText {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #7a5a14;
+}
+
+.heading {
+  margin: 0 0 10px;
+  font-family: var(--font-head, 'Cormorant Garamond', serif);
+  font-size: clamp(2.25rem, 4.4vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  color: #1b2b24;
+}
+
+.dateLine {
+  margin: 0 0 12px;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #4a5c53;
+}
+
+.quote {
+  margin: 0;
+  font-family: var(--font-head, 'Cormorant Garamond', serif);
+  font-style: italic;
+  font-size: clamp(1.12rem, 1.55vw, 1.32rem);
+  line-height: 1.4;
+  color: #4a5c53;
+  max-width: 44ch;
+}
+
+.decorNumeral {
+  position: absolute;
+  top: -12px;
+  right: 0;
+  font-family: var(--font-head, 'Cormorant Garamond', serif);
+  font-size: clamp(5.5rem, 10vw, 8.8rem);
+  font-weight: 500;
+  line-height: 0.82;
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(31, 61, 51, 0.2);
+  user-select: none;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Horizontal Farewell Timeline ── */
+.scrollWrap {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scrollWrap::-webkit-scrollbar {
+  display: none;
+}
+
+.scheduleList {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 6px 0 8px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(145px, 1fr));
+  gap: 16px;
+  min-width: 1040px;
+}
+
+.scheduleList::before {
+  content: "";
+  position: absolute;
+  top: 50px;
+  left: 7%;
+  right: 7%;
+  height: 1px;
+  border-top: 1px dashed rgba(122, 90, 20, 0.36);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.scheduleItem {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.22s ease;
+}
+
+.scheduleItem:hover {
+  transform: translateY(-3px);
+}
+
+.itemTime {
+  display: block;
+  min-height: 20px;
+  margin-bottom: 8px;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7a5a14;
+  white-space: nowrap;
+}
+
+.iconCircle {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: #efe5cf;
+  border: 1.3px solid #7a5a14;
+  color: #7a5a14;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 6px #efe5cf;
+  transition: background 0.22s ease, color 0.22s ease;
+}
+
+.scheduleItem:hover .iconCircle {
+  background: #7a5a14;
+  color: #efe5cf;
+}
+
+.itemTitle {
+  margin: 0;
+  font-family: var(--font-head, 'Cormorant Garamond', serif);
+  font-size: clamp(1.18rem, 1.45vw, 1.36rem);
+  font-weight: 600;
+  line-height: 1.18;
+  color: #1b2b24;
+  max-width: 16ch;
+}
+
+.itemNote {
+  margin: 6px 0 0;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: #4a5c53;
+  max-width: 19ch;
+}
+
+.scrollHint {
+  display: none;
+  margin: 12px 0 0;
+  text-align: right;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #4a5c53;
+}
+
+@keyframes sunPulse {
+  from {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.14);
+    opacity: 1;
+  }
+}
+
+/* ── Responsive ── */
+@media (max-width: 1120px) {
+  .scrollHint {
+    display: block;
+  }
+}
+
+@media (max-width: 820px) {
+  .header {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .arcWidget {
+    align-items: flex-start;
+  }
+
+  .arcTimes {
+    max-width: 210px;
+  }
+
+  .decorNumeral {
+    right: 0;
+    top: 0;
+    font-size: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arcSunHalo,
+  .scheduleItem,
+  .iconCircle {
+    animation: none !important;
+    transition: none !important;
+  }
+}

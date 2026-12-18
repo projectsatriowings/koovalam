@@ -1,0 +1,475 @@
+.section {
+  position: relative;
+  width: 100%;
+  background: #f5efe2;
+  color: #1b2b24;
+  padding: clamp(56px, 6.5vw, 92px) clamp(18px, 4vw, 48px) clamp(64px, 7.5vw, 100px);
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  overflow-x: hidden;
+}
+
+.container {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ── Header (Light Background Theme, Exact Day 02 Content) ── */
+.header {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(28px, 3.6vw, 42px);
+}
+
+.headerText {
+  max-width: 660px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #7a5a14;
+}
+
+.title {
+  margin: 0 0 10px;
+  font-family: var(--font-head, 'Cormorant Garamond', serif);
+  font-size: clamp(2.15rem, 4vw, 46px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: #1b2b24;
+}
+
+.dateLine {
+  margin: 0 0 12px;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #4a5c53;
+}
+
+.quote {
+  margin: 0;
+  font-family: var(--font-head, 'Cormorant Garamond', serif);
+  font-style: italic;
+  font-size: 1.24rem;
+  line-height: 1.38;
+  color: #4a5c53;
+  max-width: 46ch;
+}
+
+.decorNumeral {
+  font-family: var(--font-head, 'Cormorant Garamond', serif);
+  font-size: clamp(5rem, 9.5vw, 140px);
+  font-weight: 500;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(31, 61, 51, 0.2);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+/* ── Dark Sunbeam & Horizon Center Card (over Light Section BG) ── */
+.panelScroll {
+  width: 100%;
+  border-radius: 34px;
+  background:
+    radial-gradient(circle at 16% 84%, rgba(224, 185, 106, 0.24) 0%, rgba(224, 185, 106, 0.08) 28%, transparent 54%),
+    linear-gradient(95deg, #213c2f 0%, #152b22 50%, #0d1d17 100%);
+  border: 1px solid rgba(224, 185, 106, 0.22);
+  box-shadow: 0 24px 60px rgba(17, 37, 30, 0.22);
+  overflow: hidden;
+  position: relative;
+}
+
+.panelInner {
+  position: relative;
+  width: 100%;
+  min-width: 1120px;
+  height: 540px;
+  overflow: hidden;
+}
+
+/* Radiating Sunbeams */
+.raysLayer {
+  position: absolute;
+  left: -120px;
+  bottom: -240px;
+  width: 1100px;
+  height: 1100px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from -85deg at 50% 50%,
+    rgba(224, 185, 106, 0.07) 0deg 8deg,
+    transparent 8deg 18deg
+  );
+  mask-image: radial-gradient(circle, #000 18%, rgba(0, 0, 0, 0.5) 58%, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle, #000 18%, rgba(0, 0, 0, 0.5) 58%, transparent 80%);
+  pointer-events: none;
+  z-index: 1;
+  animation: raysBreath 14s ease-in-out infinite alternate;
+}
+
+/* Rising Golden Half-Sun at Bottom-Left */
+.risingSun {
+  position: absolute;
+  left: 72px;
+  bottom: 48px;
+  width: 210px;
+  height: 105px;
+  border-radius: 210px 210px 0 0;
+  background: radial-gradient(circle at 50% 100%, #fae9b8 0%, #efc97d 68%, #dcb05a 100%);
+  box-shadow: 0 0 60px 16px rgba(229, 183, 95, 0.34);
+  pointer-events: none;
+  z-index: 2;
+  animation: sunGlow 5s ease-in-out infinite alternate;
+}
+
+/* Drifting Horizon Cloud Puffs */
+.cloudsSvg {
+  position: absolute;
+  left: -4%;
+  bottom: 46px;
+  width: 108%;
+  height: 92px;
+  pointer-events: none;
+  z-index: 3;
+  animation: cloudDrift 18s ease-in-out infinite alternate;
+}
+
+/* Horizon Ground Band & Ticks */
+.horizonBand {
+  position: absolute;
+  inset: auto 0 0;
+  height: 48px;
+  background: #0b1913;
+  border-top: 1.5px solid rgba(224, 185, 106, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 42px;
+  z-index: 5;
+}
+
+.horizonLabel {
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e3c27e;
+}
+
+.ticksSvg {
+  position: absolute;
+  inset: auto 0 36px;
+  width: 100%;
+  height: 16px;
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* ── Staggered Vertical Stems & Text Columns ── */
+.stemsLayer {
+  position: relative;
+  width: 100%;
+  height: 492px;
+  z-index: 4;
+}
+
+.stopCol {
+  position: absolute;
+  bottom: 0;
+  width: 155px;
+}
+
+.stemLine {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1.2px;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(224, 185, 106, 0.85) 0%, rgba(224, 185, 106, 0.42) 100%);
+  transform-origin: bottom center;
+  transform: scaleY(0);
+  animation: stemRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.stemDot {
+  position: absolute;
+  left: -4.5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e0b96a;
+  box-shadow: 0 0 12px 2px rgba(224, 185, 106, 0.72);
+  transform: scale(0);
+  animation: dotPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.dotPulse {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1.2px solid rgba(224, 185, 106, 0.65);
+  animation: pulseRing 3s ease-out infinite;
+}
+
+.stopCopy {
+  padding-left: 14px;
+  padding-top: 2px;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: copyFade 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.stopTime {
+  display: block;
+  font-family: var(--font-head, 'Cormorant Garamond', serif);
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 0.94;
+  color: #f4ecdc;
+  margin-bottom: 5px;
+}
+
+.stopTimeItalic {
+  font-style: italic;
+}
+
+.stopRange {
+  display: block;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e0b96a;
+  margin-bottom: 8px;
+}
+
+.stopTitle {
+  margin: 0 0 5px;
+  font-family: var(--font-head, 'Cormorant Garamond', serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.16;
+  color: #f4ecdc;
+}
+
+.stopDesc {
+  margin: 0;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 0.74rem;
+  line-height: 1.42;
+  color: #b8c8bc;
+}
+
+.scrollHint {
+  display: none;
+  margin: 12px 0 0;
+  text-align: right;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #4a5c53;
+}
+
+/* ── Mobile Vertical List ── */
+.mobileList {
+  display: none;
+}
+
+@media (max-width: 1180px) and (min-width: 769px) {
+  .panelScroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .scrollHint {
+    display: block;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    align-items: center;
+  }
+
+  .decorNumeral {
+    font-size: 4.5rem;
+  }
+
+  .panelScroll,
+  .scrollHint {
+    display: none;
+  }
+
+  .mobileList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mobileCard {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.56);
+    border: 1px solid rgba(122, 90, 20, 0.22);
+  }
+
+  .mobileTimeCol {
+    flex-shrink: 0;
+    width: 96px;
+    border-right: 1px solid rgba(122, 90, 20, 0.22);
+    padding-right: 12px;
+  }
+
+  .mobileTime {
+    display: block;
+    font-family: var(--font-head, 'Cormorant Garamond', serif);
+    font-size: 1.85rem;
+    font-weight: 500;
+    line-height: 1;
+    color: #1b2b24;
+    margin-bottom: 4px;
+  }
+
+  .mobileRange {
+    display: block;
+    font-family: var(--font-body, 'DM Sans', sans-serif);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8a6d1c;
+  }
+
+  .mobileBody {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .mobileTitle {
+    margin: 0 0 4px;
+    font-family: var(--font-head, 'Cormorant Garamond', serif);
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #1f3d33;
+  }
+
+  .mobileDesc {
+    margin: 0;
+    font-family: var(--font-body, 'DM Sans', sans-serif);
+    font-size: 0.84rem;
+    line-height: 1.48;
+    color: #4a5c53;
+  }
+}
+
+/* ── Keyframes ── */
+@keyframes raysBreath {
+  0% {
+    transform: rotate(-3deg) scale(0.98);
+    opacity: 0.78;
+  }
+  100% {
+    transform: rotate(4deg) scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes sunGlow {
+  0% {
+    box-shadow: 0 0 44px 10px rgba(229, 183, 95, 0.34);
+  }
+  100% {
+    box-shadow: 0 0 68px 18px rgba(229, 183, 95, 0.52);
+  }
+}
+
+@keyframes cloudDrift {
+  0% {
+    transform: translateX(-18px);
+  }
+  100% {
+    transform: translateX(18px);
+  }
+}
+
+@keyframes stemRise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes dotPop {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(3.1);
+    opacity: 0;
+  }
+}
+
+@keyframes copyFade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .stemLine {
+    transform: scaleY(1);
+  }
+
+  .stemDot {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  .stopCopy {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
