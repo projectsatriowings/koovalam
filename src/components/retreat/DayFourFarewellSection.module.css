@@ -253,7 +253,7 @@
 }
 
 /* ── Responsive ── */
-@media (max-width: 1120px) {
+@media (max-width: 1120px) and (min-width: 769px) {
   .scrollHint {
     display: block;
   }
@@ -277,6 +277,73 @@
     right: 0;
     top: 0;
     font-size: 5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .scrollWrap {
+    overflow-x: visible;
+  }
+
+  .scrollHint {
+    display: none;
+  }
+
+  .scheduleList {
+    grid-template-columns: 1fr;
+    min-width: 0;
+    gap: 18px;
+    padding: 4px 0 0;
+  }
+
+  .scheduleList::before {
+    top: 16px;
+    bottom: 16px;
+    left: 15px;
+    right: auto;
+    width: 1px;
+    height: auto;
+    border-top: none;
+    border-left: 1px dashed rgba(122, 90, 20, 0.36);
+  }
+
+  .scheduleItem {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: 16px;
+    row-gap: 3px;
+    align-items: start;
+    text-align: left;
+  }
+
+  .scheduleItem:hover {
+    transform: none;
+  }
+
+  .iconCircle {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    margin-bottom: 0;
+    margin-top: 2px;
+    box-shadow: 0 0 0 5px #efe5cf;
+  }
+
+  .itemTime {
+    grid-column: 2;
+    min-height: 0;
+    margin-bottom: 0;
+  }
+
+  .itemTitle {
+    grid-column: 2;
+    max-width: none;
+    font-size: 1.24rem;
+  }
+
+  .itemNote {
+    grid-column: 2;
+    max-width: none;
+    margin-top: 2px;
   }
 }
 

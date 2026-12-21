@@ -572,24 +572,170 @@
   text-align: center;
 }
 
+/* ── Mobile Vertical Timeline ── */
+.mobileTimeline {
+  display: none;
+}
+
 /* ── Mobile Responsive ── */
 @media (max-width: 768px) {
   .header {
     flex-direction: column;
     align-items: flex-start;
+    gap: 18px;
   }
 
-  .column {
-    width: 220px;
+  .headerControls {
+    width: 100%;
+    justify-content: flex-start;
   }
 
-  .card {
-    width: 196px;
-    padding: 12px 13px;
+  .counter {
+    text-align: left;
+    min-width: auto;
+    margin-right: auto;
   }
 
-  .track {
-    padding: 0 36px;
+  .scroller,
+  .bottomBar {
+    display: none;
+  }
+
+  .mobileTimeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mobileTimeline::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 14px;
+    bottom: 14px;
+    width: 1.5px;
+    background-image: repeating-linear-gradient(
+      180deg,
+      #b9c4ad 0 4px,
+      transparent 4px 10px
+    );
+    z-index: 0;
+  }
+
+  .mobileGroupRow {
+    position: relative;
+    z-index: 2;
+    padding-left: 26px;
+    margin-top: 6px;
+  }
+
+  .mobileGroupRow:first-child {
+    margin-top: 0;
+  }
+
+  .mobileGroupPill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background: #1f3a2e;
+    color: #e1e8d8;
+    font-family: var(--font-body, 'DM Sans', sans-serif);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .mobileRow {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .mobileSpineCol {
+    flex-shrink: 0;
+    width: 16px;
+    display: flex;
+    justify-content: center;
+    padding-top: 18px;
+  }
+
+  .mobileNode {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid #8a6d1c;
+    background: #e1e8d8;
+    transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .mobileNodeActive {
+    width: 13px;
+    height: 13px;
+    border-radius: 2px;
+    transform: rotate(45deg);
+    background: #c9a14a;
+    border-color: #f7f1e5;
+    box-shadow: 0 0 0 4px rgba(201, 161, 74, 0.28);
+  }
+
+  .mobileCard {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: rgba(248, 250, 244, 0.84);
+    border: 1px solid #b9c4ad;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .mobileCardActive {
+    background: #1f3a2e;
+    border-color: #c9a14a;
+    color: #f7f1e5;
+    box-shadow: 0 12px 28px rgba(31, 58, 46, 0.2);
+  }
+
+  .mobileCardTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .mobileCardActive .cardNum {
+    color: #c9a14a;
+  }
+
+  .mobileCardActive .cardRange {
+    color: #e3c27e;
+  }
+
+  .mobileCardTitle {
+    margin: 0;
+    font-family: var(--font-head, 'Cormorant Garamond', serif);
+    font-size: 1.24rem;
+    font-weight: 600;
+    line-height: 1.18;
+    color: #1f3a2e;
+  }
+
+  .mobileCardActive .mobileCardTitle {
+    color: #f7f1e5;
+  }
+
+  .mobileCardNote {
+    margin: 8px 0 0;
+    font-family: var(--font-body, 'DM Sans', sans-serif);
+    font-size: 0.82rem;
+    line-height: 1.48;
+    color: rgba(247, 241, 229, 0.88);
   }
 }
 
