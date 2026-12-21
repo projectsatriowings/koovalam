@@ -6,7 +6,7 @@ const ENQUIRE_WHATSAPP_URL = buildWhatsAppLink(
 )
 
 const ENQUIRE_MARCH_WHATSAPP_URL = buildWhatsAppLink(
-  'Hi Team, I would like to enquire about the 16–19 March 2027 Wellness Retreat at Govardhan Ecovillage.'
+  'Hi Team, I would like to enquire about the 16–19 March 2027 Wellness Retreat at Hamarapur, Maharashtra.'
 )
 
 const NOTIFY_WHATSAPP_URL = buildWhatsAppLink(
@@ -46,7 +46,7 @@ export default function UpcomingSessionsSection() {
           <article className={`${styles.cardBase} ${styles.cardActive}`}>
             <span className={styles.pill}>Upcoming</span>
             <h3 className={styles.activeDate}>16–19 March 2027</h3>
-            <p className={styles.activeLocation}>Govardhan Ecovillage</p>
+            <p className={styles.activeLocation}>Hamarapur, Maharashtra</p>
             <a
               href={ENQUIRE_MARCH_WHATSAPP_URL || '/contact'}
               target={ENQUIRE_MARCH_WHATSAPP_URL ? '_blank' : undefined}
