@@ -130,7 +130,7 @@ export default function SleepProgramPopup() {
             </svg>
           </a>
           <a
-            href="https://wa.me/91 9496782296?text=Hello%20Koovalam%2C%20I%20would%20like%20to%20join%20the%20Sleep%20Better%2C%20Live%20Better%204-Day%20Online%20Program%20(22-25%20Jan%202027)."
+            href="https://wa.me/919496782296?text=Hello%20Koovalam%2C%20I%20would%20like%20to%20join%20the%20Sleep%20Better%2C%20Live%20Better%204-Day%20Online%20Program%20(22-25%20Jan%202027)."
             target="_blank"
             rel="noopener noreferrer"
             className={styles.waBtn}

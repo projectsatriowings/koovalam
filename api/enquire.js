@@ -3,13 +3,15 @@
  * Compatible with Vercel Serverless Functions, Netlify Functions, and Node HTTP servers.
  *
  * Supported Email Transports:
- * 1. Gmail SMTP (Recommended): Set GMAIL_APP_PASSWORD and GMAIL_USER (defaults to hello@koovalam.com).
+ * 1. SMTP (Hostinger / Custom SMTP / Gmail): Set SMTP_HOST (or use @gmail.com for Gmail service),
+ *    GMAIL_USER / SMTP_USER (defaults to hello@koovalam.com), and GMAIL_APP_PASSWORD / SMTP_PASS.
  * 2. Resend API: Set EMAIL_API_KEY (re_...).
  *
  * Environment variables:
  * - CLIENT_ENQUIRY_EMAIL: Recipient email address (defaults to hello@koovalam.com).
- * - GMAIL_USER: Gmail account username (defaults to hello@koovalam.com).
- * - GMAIL_APP_PASSWORD / SMTP_PASS: 16-character Google App Password.
+ * - SMTP_HOST / SMTP_PORT / SMTP_SECURE: Custom SMTP settings (defaults to smtp.hostinger.com:465 for non-Gmail accounts).
+ * - GMAIL_USER / SMTP_USER: Mailbox username (defaults to hello@koovalam.com).
+ * - GMAIL_APP_PASSWORD / SMTP_PASS: Mailbox password or App Password.
  * - EMAIL_API_KEY: Resend API key (optional alternative).
  */
 
@@ -163,18 +165,30 @@ export async function processEnquiry(data, clientIp = '') {
   const recipientEmail =
     readEnvVar('CLIENT_ENQUIRY_EMAIL', 'hello@koovalam.com')
 
-  const gmailUser =
-    (readEnvVar('GMAIL_USER') || readEnvVar('SMTP_USER') || recipientEmail).trim()
+  const smtpUser =
+    (readEnvVar('SMTP_USER') || readEnvVar('GMAIL_USER') || recipientEmail).trim()
 
-  const gmailAppPassword = (
-    readEnvVar('GMAIL_APP_PASSWORD') ||
+  const smtpHostEnv = readEnvVar('SMTP_HOST', '').trim()
+  const smtpPortEnv = readEnvVar('SMTP_PORT', '').trim()
+  const smtpSecureEnv = readEnvVar('SMTP_SECURE', '').trim().toLowerCase()
+  const isGmailAddress = /@(gmail|googlemail)\.com$/i.test(smtpUser)
+  const smtpHost = smtpHostEnv || (isGmailAddress ? '' : 'smtp.hostinger.com')
+  const useGmailService = !smtpHost && isGmailAddress
+
+  const rawSmtpPassword = (
     readEnvVar('SMTP_PASS') ||
+    readEnvVar('GMAIL_APP_PASSWORD') ||
     ''
-  ).replace(/[\s-]+/g, '')
+  ).trim()
+
+  // Google App Passwords use spaces as visual separators; Hostinger/custom passwords keep hyphens verbatim
+  const smtpPassword = useGmailService
+    ? rawSmtpPassword.replace(/\s+/g, '')
+    : rawSmtpPassword
 
   const emailFrom =
     readEnvVar('EMAIL_FROM') ||
-    `"Koovalam Retreats" <${gmailUser}>`
+    `"Koovalam Retreats" <${smtpUser}>`
 
   const apiKey =
     readEnvVar('EMAIL_API_KEY') ||
@@ -296,19 +310,33 @@ export async function processEnquiry(data, clientIp = '') {
     .filter(Boolean)
     .join('\n')
 
-  // 7A. Dispatch via Gmail SMTP (Nodemailer) if App Password is provided
-  if (gmailAppPassword) {
+  // 7A. Dispatch via SMTP (Hostinger / Custom SMTP / Gmail) if password is provided
+  if (smtpPassword) {
     try {
-      const transporter = nodemailer.createTransport({
-        service: 'gmail',
-        auth: {
-          user: gmailUser,
-          pass: gmailAppPassword,
-        },
-      })
+      const smtpPort = smtpPortEnv ? parseInt(smtpPortEnv, 10) : 465
+      const smtpSecure = smtpSecureEnv ? smtpSecureEnv === 'true' : smtpPort === 465
+      const transportConfig = useGmailService
+        ? {
+            service: 'gmail',
+            auth: {
+              user: smtpUser,
+              pass: smtpPassword,
+            },
+          }
+        : {
+            host: smtpHost,
+            port: smtpPort,
+            secure: smtpSecure,
+            auth: {
+              user: smtpUser,
+              pass: smtpPassword,
+            },
+          }
+
+      const transporter = nodemailer.createTransport(transportConfig)
 
       const mailOptions = {
-        from: `"Koovalam Retreats" <${gmailUser}>`,
+        from: `"Koovalam Retreats" <${smtpUser}>`,
         to: recipientEmail,
         replyTo: `"${fullName.replace(/"/g, '')}" <${email}>`,
         subject: emailSubject,
@@ -317,7 +345,7 @@ export async function processEnquiry(data, clientIp = '') {
       }
 
       const info = await transporter.sendMail(mailOptions)
-      console.log('[Enquiry API] Gmail SMTP message dispatched successfully. ID:', info.messageId)
+      console.log(`[Enquiry API] SMTP (${useGmailService ? 'gmail' : smtpHost}) message dispatched successfully. ID:`, info.messageId)
 
       return {
         status: 200,
@@ -329,7 +357,7 @@ export async function processEnquiry(data, clientIp = '') {
         },
       }
     } catch (err) {
-      console.error('[Enquiry API] Gmail SMTP dispatch error:', err)
+      console.error('[Enquiry API] SMTP dispatch error:', err)
       return {
         status: 502,
         body: {
@@ -407,7 +435,7 @@ export async function processEnquiry(data, clientIp = '') {
   if (isDev) {
     console.log('[Enquiry API: Local Dev Mock Dispatch]')
     console.log(`• Destination: ${recipientEmail}`)
-    console.log(`• Sender User: ${gmailUser}`)
+    console.log(`• Sender User: ${smtpUser}`)
     console.log(`• Reply-To: ${email}`)
     console.log(`• Subject: ${emailSubject}`)
     console.log(`• Visitor: ${fullName} (${phone})`)
