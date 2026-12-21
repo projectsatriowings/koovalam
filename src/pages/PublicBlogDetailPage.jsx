@@ -278,7 +278,7 @@ export default function PublicBlogDetailPage({ slug }) {
                 <p style={{ color: '#595E57', marginBottom: '20px' }}>
                   This article may have been moved or unpublished.
                 </p>
-                <a href="/blogs" className="btn-primary-editorial" style={{ display: 'inline-block' }}>
+                <a href="/blogs" className="btn btn-primary" style={{ display: 'inline-flex' }}>
                   Browse All Stories
                 </a>
               </div>

@@ -432,8 +432,13 @@
   }
 }
 
-/* ── Responsive Horizontal Scroll below ~1240px ── */
-@media (max-width: 1240px) {
+/* ── Mobile Vertical Trail ── */
+.mobileTrail {
+  display: none;
+}
+
+/* ── Responsive Horizontal Scroll on Tablet (769px–1240px) ── */
+@media (max-width: 1240px) and (min-width: 769px) {
   .panelScroll {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -444,11 +449,90 @@
   }
 }
 
-@media (max-width: 640px) {
-  .panelScroll {
-    border-radius: 26px;
+@media (max-width: 768px) {
+  .header {
+    align-items: center;
   }
 
+  .panelScroll,
+  .scrollHint {
+    display: none;
+  }
+
+  .mobileTrail {
+    display: block;
+    border-radius: 26px;
+    padding: 26px 20px;
+    background:
+      radial-gradient(circle at 15% 12%, rgba(227, 194, 126, 0.22) 0%, transparent 52%),
+      linear-gradient(180deg, #2e5a44 0%, #1f3d33 52%, #14231d 100%);
+    box-shadow: 0 18px 44px rgba(20, 35, 29, 0.16);
+  }
+
+  .mobileTrailList {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .mobileTrailList::before {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 10px;
+    bottom: 10px;
+    width: 1.5px;
+    background-image: repeating-linear-gradient(
+      180deg,
+      rgba(227, 194, 126, 0.65) 0 4px,
+      transparent 4px 10px
+    );
+  }
+
+  .mobileTrailItem {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .mobileMarkerCol {
+    flex-shrink: 0;
+    width: 24px;
+    display: flex;
+    justify-content: center;
+    padding-top: 4px;
+  }
+
+  .mobileBud {
+    position: relative;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #e3c27e;
+    box-shadow: 0 0 10px rgba(227, 194, 126, 0.7);
+  }
+
+  .mobileStopBody {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .mobileStopTitle {
+    margin: 0;
+    font-family: var(--font-head, 'Cormorant Garamond', serif);
+    font-size: 1.45rem;
+    font-weight: 500;
+    line-height: 1.16;
+    color: #f7f1e5;
+  }
+}
+
+@media (max-width: 640px) {
   .decorNumeral {
     font-size: 4.5rem;
   }

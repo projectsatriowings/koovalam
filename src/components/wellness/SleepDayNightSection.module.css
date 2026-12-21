@@ -218,6 +218,61 @@
   }
 }
 
+@media (max-width: 640px) {
+  .sbl {
+    padding: 40px 20px 32px;
+    gap: 20px;
+  }
+
+  .subHeading {
+    font-size: 1.65rem;
+    margin-bottom: 10px;
+  }
+
+  .bodyText {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .row {
+    gap: 28px;
+  }
+
+  .circle {
+    width: min(300px, calc(100vw - 72px));
+    margin: 8px auto;
+  }
+
+  .orb {
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+  }
+
+  .badgeList {
+    gap: 14px;
+  }
+
+  .badgeItem {
+    max-width: 100%;
+  }
+
+  .badgeBtn {
+    font-size: 0.95rem;
+    padding: 10px 18px;
+    max-width: 100%;
+  }
+
+  .controls {
+    gap: 10px;
+  }
+
+  .controlsBtn {
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sbl,
   .sbl * {

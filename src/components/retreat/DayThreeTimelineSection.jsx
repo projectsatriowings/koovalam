@@ -350,6 +350,53 @@ export default function DayThreeTimelineSection() {
           </div>
         </div>
 
+        {/* Mobile Vertical Interactive Timeline */}
+        <div className={styles.mobileTimeline}>
+          {DAY_THREE_ITEMS.map((item, idx) => {
+            const prevGroup = idx > 0 ? DAY_THREE_ITEMS[idx - 1].group : null
+            const showGroupPill = item.group !== prevGroup
+            const isActive = activeIndex === idx
+
+            return (
+              <Fragment key={`m-${item.num}`}>
+                {showGroupPill && (
+                  <div className={styles.mobileGroupRow}>
+                    <span className={styles.mobileGroupPill}>{item.group}</span>
+                  </div>
+                )}
+
+                <div className={styles.mobileRow}>
+                  <div className={styles.mobileSpineCol} aria-hidden="true">
+                    <span
+                      className={`${styles.mobileNode} ${
+                        isActive ? styles.mobileNodeActive : ''
+                      }`}
+                    />
+                  </div>
+
+                  <button
+                    type="button"
+                    className={`${styles.mobileCard} ${
+                      isActive ? styles.mobileCardActive : ''
+                    }`}
+                    aria-expanded={isActive}
+                    onClick={() => selectIndex(idx)}
+                  >
+                    <div className={styles.mobileCardTop}>
+                      <span className={styles.cardNum}>{item.num}</span>
+                      <span className={styles.cardRange}>{item.range}</span>
+                    </div>
+                    <h3 className={styles.mobileCardTitle}>{item.title}</h3>
+                    {isActive && (
+                      <p className={styles.mobileCardNote}>{item.note}</p>
+                    )}
+                  </button>
+                </div>
+              </Fragment>
+            )
+          })}
+        </div>
+
         {/* Auto-Advance Progress & Interaction Hint */}
         <div className={styles.bottomBar}>
           {!reducedMotion && (

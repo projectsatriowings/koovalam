@@ -265,9 +265,12 @@
     box-shadow: -10px 0 35px rgba(10, 26, 18, 0.25);
     z-index: 110;
     transform: translate3d(100%, 0, 0);
-    transition: transform 0.36s var(--ease);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.36s var(--ease), visibility 0s linear 0.36s;
     display: flex;
     flex-direction: column;
+    align-items: stretch;
     padding: 24px 20px;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
@@ -275,6 +278,9 @@
 
   .header-nav.nav-open {
     transform: translate3d(0, 0, 0);
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform 0.36s var(--ease), visibility 0s linear 0s;
   }
 
   .mobile-nav-header {
@@ -351,6 +357,24 @@
     gap: 16px;
     padding-top: 20px;
     border-top: 1px solid var(--line-subtle);
+  }
+
+  .mobile-nav-brand-footer {
+    text-align: center;
+  }
+
+  .mobile-nav-note {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--secondary-text);
+  }
+
+  .mobile-nav-location {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--antique-brass);
   }
 
   .btn-mobile-enquire {
@@ -498,7 +522,7 @@
   min-height: 100svh;
   display: flex;
   align-items: center;
-  overflow: hidden;
+  overflow: clip;
   padding: calc(var(--header-h) + 32px) 0 48px;
   background: var(--dark-evergreen);
   color: var(--warm-ivory);
@@ -506,7 +530,7 @@
 
 .hero-travel-bg {
   position: absolute;
-  inset: -5%;
+  inset: 0;
   z-index: 1;
   pointer-events: none;
   will-change: transform;
@@ -1597,6 +1621,7 @@
   right: -30px;
   width: 132px;
   height: 132px;
+  z-index: 3;
   pointer-events: none;
 }
 
@@ -1707,10 +1732,10 @@
     justify-self: center;
   }
   #stay-travel .rse-badge {
-    width: 104px;
-    height: 104px;
-    right: -14px;
-    top: -24px;
+    width: 96px;
+    height: 96px;
+    right: -6px;
+    top: -18px;
   }
   #stay-travel .rse-in {
     padding-left: 0;
@@ -2196,9 +2221,11 @@
     gap: 36px;
   }
   #location .loc-mapwrap {
-    max-width: 300px;
+    max-width: 310px;
     margin: 0 auto 12px;
-    transform: translateX(-6px);
+  }
+  #location .loc-mapwrap::before {
+    transform: translate(8px, 8px);
   }
   #location .loc-lm .loc-nm,
   #location .loc-lm .loc-sub,
@@ -3088,12 +3115,23 @@
       .travel-sticky-info {
         display: flex;
         flex-direction: column;
+        min-width: 0;
       }
 
       .sticky-price-row {
         display: flex;
         align-items: baseline;
+        flex-wrap: wrap;
         gap: 4px;
+      }
+
+      .sticky-early-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--antique-brass);
+        margin-right: 2px;
       }
 
       .sticky-price {
@@ -3109,14 +3147,19 @@
 
       .sticky-dates-tag {
         font-size: 0.72rem;
-        color: var(--antique-brass);
+        color: var(--secondary-text);
         font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       .btn-sticky-action {
-        padding: 10px 20px;
-        font-size: 0.84rem;
-        min-height: 40px;
+        padding: 10px 16px;
+        font-size: 0.8rem;
+        min-height: 42px;
+        white-space: nowrap;
+        flex-shrink: 0;
       }
 
       @media (min-width: 961px) {
@@ -5159,6 +5202,22 @@
 }
 
 @media (max-width: 900px) {
+  .about-nav-wrap .header-transparent {
+    background: rgba(246, 241, 230, 0.92) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-bottom: 1px solid rgba(161, 132, 77, 0.2) !important;
+  }
+  .about-nav-wrap .header-transparent img,
+  .about-nav-wrap .header-transparent svg {
+    filter: invert(1) hue-rotate(180deg) brightness(0.75);
+  }
+  .about-nav-wrap .header-transparent .menu-btn {
+    border-color: transparent;
+  }
+  #philosophy.ab-hero-banner {
+    padding-top: var(--header-h, 84px);
+  }
   #philosophy.ab-hero-banner .ab-banner-leaf {
     display: none;
   }
