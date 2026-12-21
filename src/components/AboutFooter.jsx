@@ -70,7 +70,7 @@ export default function AboutFooter({ onOpenEnquiry }) {
                 <strong>Email:</strong> [hello@koovalam.com]
               </li>
               <li>
-                <strong>Phone:</strong> [+91 00000 00000]
+                <strong>Phone:</strong> [+91 9496782296 ]
               </li>
               <li>
                 <strong>Location:</strong> [Kerala, India]

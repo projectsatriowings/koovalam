@@ -7,12 +7,12 @@ export const site = {
   tagline: 'Rooted in Nature. Connected to Soul.',
   secondaryTagline: 'Reconnect with Nature. Rediscover Yourself.',
   // Verified organiser WhatsApp & contact email
-  email: 'info.koovalam@gmail.com',
+  email: 'hello@koovalam.com',
   // Real WhatsApp number (country code, digits only, no "+" or spaces) for wa.me links
   whatsappNumber: '917358400296',
   whatsappDisplay: '+91 73584 00296',
   whatsappMessage:
-    'Namaste Koovalam Team, I would like to enquire about the Koovalam January Wellness Retreat (22–25 January 2027 at Oxyfarm Resorts, Wayanad, Kerala) and the Early Bird Offer. Could you please share room availability for Single / Double Occupancy and next steps?',
+    'Hi Team, I would like to enquire about the Koovalam January Wellness Retreat (22–25 January 2027 at Oxyfarm Resorts, Wayanad, Kerala) and the Early Bird Offer. Could you please share room availability for Single / Double Occupancy and next steps?',
   // Functional backend email enquiry endpoint (served by api/enquire.js and dev middleware)
   formEndpoint: '/api/enquire',
   retreat: {
@@ -82,7 +82,7 @@ export function buildWhatsAppLink(message = site.whatsappMessage) {
   if (!isWhatsAppConfigured) return null
   const text =
     message ||
-    'Namaste Koovalam Team, I would like to enquire about the Koovalam January Wellness Retreat (22–25 January 2027, Kerala).'
+    'Hi Team, I would like to enquire about the Koovalam January Wellness Retreat (22–25 January 2027, Kerala).'
   return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(text)}`
 }
 
