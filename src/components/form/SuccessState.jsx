@@ -30,7 +30,7 @@ export default function SuccessState({
   }, [containerRef, disableAutoScroll])
 
   const prefillSummary = [
-    `Hi Koovalam team, I just submitted an enquiry on the website.`,
+    `Hi Team, I just submitted an enquiry on the website.`,
     `Name: ${formData.fullName}`,
     `Participants: ${formData.participants}`,
     formData.origin ? `City / Country: ${formData.origin}` : null,
@@ -43,8 +43,8 @@ export default function SuccessState({
 
   const emailHref = isEmailConfigured
     ? `mailto:${site.email}?subject=${encodeURIComponent(
-        `Koovalam Enquiry Follow-up — ${formData.fullName}`
-      )}&body=${encodeURIComponent(prefillSummary)}`
+      `Koovalam Enquiry Follow-up — ${formData.fullName}`
+    )}&body=${encodeURIComponent(prefillSummary)}`
     : null
 
   return (

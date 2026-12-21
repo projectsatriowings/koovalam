@@ -214,7 +214,7 @@ export default function EnquiryCard({
   }
 
   const recoveryMessage = [
-    `Hi Koovalam team, I'd like to enquire about the retreat:`,
+    `Hi Team, I'd like to enquire about the retreat:`,
     formData.fullName ? `Name: ${formData.fullName}` : null,
     formData.phone ? `Phone: ${formData.phone}` : null,
     formData.email ? `Email: ${formData.email}` : null,
@@ -229,15 +229,15 @@ export default function EnquiryCard({
 
   const errorEmailHref = isEmailConfigured
     ? `mailto:${site.email}?subject=${encodeURIComponent(
-        `Koovalam Retreat Enquiry — ${formData.fullName || 'Guest'}`
-      )}&body=${encodeURIComponent(recoveryMessage)}`
+      `Koovalam Retreat Enquiry — ${formData.fullName || 'Guest'}`
+    )}&body=${encodeURIComponent(recoveryMessage)}`
     : null
 
   const directWhatsAppHref = buildWhatsAppLink()
   const directEmailHref = isEmailConfigured
     ? `mailto:${site.email}?subject=${encodeURIComponent(
-        'Koovalam Kerala Retreat — Direct Enquiry'
-      )}`
+      'Koovalam Kerala Retreat — Direct Enquiry'
+    )}`
     : null
 
   const consentId = `${idPrefix}-consent`
@@ -287,296 +287,292 @@ export default function EnquiryCard({
         </>
       )}
 
-              {/* Network / Service Error Recovery Banner */}
-              {errorMessage && (
-                <div className={styles.errorBanner} role="alert">
-                  <div className={styles.errorBannerTop}>
-                    <svg
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      style={{ flexShrink: 0, marginTop: '2px' }}
-                      aria-hidden="true"
-                    >
-                      <circle cx="12" cy="12" r="10" />
-                      <line x1="12" y1="8" x2="12" y2="12" />
-                      <line x1="12" y1="16" x2="12.01" y2="16" />
-                    </svg>
-                    <span>{errorMessage}</span>
-                  </div>
-                  {errorWhatsAppHref ? (
-                    <a
-                      href={errorWhatsAppHref}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={styles.errorBannerBtn}
-                    >
-                      Message us on WhatsApp with details
-                    </a>
-                  ) : errorEmailHref ? (
-                    <a href={errorEmailHref} className={styles.errorBannerBtn}>
-                      Email your details directly
-                    </a>
-                  ) : null}
-                </div>
+      {/* Network / Service Error Recovery Banner */}
+      {errorMessage && (
+        <div className={styles.errorBanner} role="alert">
+          <div className={styles.errorBannerTop}>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              style={{ flexShrink: 0, marginTop: '2px' }}
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            <span>{errorMessage}</span>
+          </div>
+          {errorWhatsAppHref ? (
+            <a
+              href={errorWhatsAppHref}
+              target="_blank"
+              rel="noreferrer"
+              className={styles.errorBannerBtn}
+            >
+              Message us on WhatsApp with details
+            </a>
+          ) : errorEmailHref ? (
+            <a href={errorEmailHref} className={styles.errorBannerBtn}>
+              Email your details directly
+            </a>
+          ) : null}
+        </div>
+      )}
+
+      <div className={styles.fieldsStack}>
+        {/* Row 1: Full Name + Phone */}
+        <div className={styles.pairRow}>
+          <FormField
+            id={`${idPrefix}-fullName`}
+            label="Full Name"
+            required
+            error={validationErrors.fullName}
+          >
+            {(fieldProps) => (
+              <input
+                {...fieldProps}
+                ref={assignFullNameRef}
+                type="text"
+                name="fullName"
+                required
+                autoComplete="name"
+                value={formData.fullName}
+                onChange={handleInputChange}
+                onBlur={() => handleBlur('fullName')}
+                placeholder="e.g. Priya"
+                className={`${styles.textInput} ${validationErrors.fullName ? styles.inputHasError : ''
+                  }`}
+              />
+            )}
+          </FormField>
+
+          <PhoneField
+            id={`${idPrefix}-phone`}
+            label="WhatsApp / Mobile Number"
+            value={formData.phone}
+            onChange={(val) => handleFieldChange('phone', val)}
+            onBlur={() => handleBlur('phone')}
+            error={validationErrors.phone}
+            inputRef={phoneRef}
+          />
+        </div>
+
+        {/* Row 2: Email + Origin */}
+        <div className={styles.pairRow}>
+          <FormField
+            id={`${idPrefix}-email`}
+            label="Email Address"
+            required
+            error={validationErrors.email}
+          >
+            {(fieldProps) => (
+              <input
+                {...fieldProps}
+                ref={emailRef}
+                type="email"
+                name="email"
+                required
+                autoComplete="email"
+                value={formData.email}
+                onChange={handleInputChange}
+                onBlur={() => handleBlur('email')}
+                placeholder="e.g. priya@example.com"
+                className={`${styles.textInput} ${validationErrors.email ? styles.inputHasError : ''
+                  }`}
+              />
+            )}
+          </FormField>
+
+          <FormField
+            id={`${idPrefix}-origin`}
+            label="City / Country"
+            optional
+          >
+            {(fieldProps) => (
+              <input
+                {...fieldProps}
+                type="text"
+                name="origin"
+                autoComplete="address-level2"
+                value={formData.origin}
+                onChange={handleInputChange}
+                placeholder="e.g. Bengaluru or London"
+                className={styles.textInput}
+              />
+            )}
+          </FormField>
+        </div>
+
+        {/* Number of Participants */}
+        <ParticipantStepper
+          value={formData.participants}
+          onChange={(val) => handleFieldChange('participants', val)}
+          horizontal
+        />
+
+        {/* Optional Message / Questions */}
+        <FormField
+          id={`${idPrefix}-message`}
+          label="Message or Questions"
+          optional
+        >
+          {(fieldProps) => (
+            <textarea
+              {...fieldProps}
+              name="message"
+              rows={isModal ? 1 : 2}
+              value={formData.message}
+              onChange={handleInputChange}
+              placeholder="Any questions about the retreat, schedule, or travel?"
+              className={styles.textArea}
+            />
+          )}
+        </FormField>
+
+        {/* Required Contact Consent (Client-Side Enforced Only) */}
+        <div className={styles.consentWrapper}>
+          <label
+            htmlFor={consentId}
+            className={`${styles.consentLabel} ${consentChecked ? styles.consentChecked : ''
+              } ${validationErrors.consent ? styles.consentError : ''
+              }`}
+          >
+            <input
+              ref={consentRef}
+              type="checkbox"
+              id={consentId}
+              checked={consentChecked}
+              onChange={(e) => {
+                const next = e.target.checked
+                setConsentChecked(next)
+                if (next) clearFieldError('consent')
+              }}
+              aria-required="true"
+              aria-invalid={
+                validationErrors.consent ? 'true' : 'false'
+              }
+              aria-describedby={
+                validationErrors.consent ? consentErrorId : undefined
+              }
+              className={styles.consentNativeCheckbox}
+            />
+            <span className={styles.consentBox} aria-hidden="true">
+              {consentChecked && (
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
               )}
+            </span>
+            <span className={styles.consentText}>
+              I agree to be contacted about this{' '}
+              <span className={styles.consentNoWrap}>
+                enquiry.
+                <span className={styles.reqMark} aria-hidden="true">
+                  {' '}
+                  *
+                </span>
+              </span>
+            </span>
+          </label>
 
-              <div className={styles.fieldsStack}>
-                {/* Row 1: Full Name + Phone */}
-                <div className={styles.pairRow}>
-                  <FormField
-                    id={`${idPrefix}-fullName`}
-                    label="Full Name"
-                    required
-                    error={validationErrors.fullName}
-                  >
-                    {(fieldProps) => (
-                      <input
-                        {...fieldProps}
-                        ref={assignFullNameRef}
-                        type="text"
-                        name="fullName"
-                        required
-                        autoComplete="name"
-                        value={formData.fullName}
-                        onChange={handleInputChange}
-                        onBlur={() => handleBlur('fullName')}
-                        placeholder="e.g. Priya"
-                        className={`${styles.textInput} ${
-                          validationErrors.fullName ? styles.inputHasError : ''
-                        }`}
-                      />
-                    )}
-                  </FormField>
+          {validationErrors.consent && (
+            <span
+              id={consentErrorId}
+              className={styles.errorMessage}
+              role="alert"
+            >
+              {validationErrors.consent}
+            </span>
+          )}
+        </div>
+      </div>
 
-                  <PhoneField
-                    id={`${idPrefix}-phone`}
-                    label="WhatsApp / Mobile Number"
-                    value={formData.phone}
-                    onChange={(val) => handleFieldChange('phone', val)}
-                    onBlur={() => handleBlur('phone')}
-                    error={validationErrors.phone}
-                    inputRef={phoneRef}
-                  />
-                </div>
+      {/* Submit Action + Privacy Note */}
+      <div className={styles.stepActions}>
+        <button
+          type="submit"
+          disabled={submitting}
+          className={styles.primarySubmitBtn}
+        >
+          {submitting ? (
+            <>
+              <span
+                className={styles.spinnerInline}
+                aria-hidden="true"
+              />
+              <span>Sending…</span>
+            </>
+          ) : (
+            <>
+              <span>Send my enquiry</span>
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className={styles.arrowGold}
+                aria-hidden="true"
+              >
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </>
+          )}
+        </button>
 
-                {/* Row 2: Email + Origin */}
-                <div className={styles.pairRow}>
-                  <FormField
-                    id={`${idPrefix}-email`}
-                    label="Email Address"
-                    required
-                    error={validationErrors.email}
-                  >
-                    {(fieldProps) => (
-                      <input
-                        {...fieldProps}
-                        ref={emailRef}
-                        type="email"
-                        name="email"
-                        required
-                        autoComplete="email"
-                        value={formData.email}
-                        onChange={handleInputChange}
-                        onBlur={() => handleBlur('email')}
-                        placeholder="e.g. priya@example.com"
-                        className={`${styles.textInput} ${
-                          validationErrors.email ? styles.inputHasError : ''
-                        }`}
-                      />
-                    )}
-                  </FormField>
-
-                  <FormField
-                    id={`${idPrefix}-origin`}
-                    label="City / Country"
-                    optional
-                  >
-                    {(fieldProps) => (
-                      <input
-                        {...fieldProps}
-                        type="text"
-                        name="origin"
-                        autoComplete="address-level2"
-                        value={formData.origin}
-                        onChange={handleInputChange}
-                        placeholder="e.g. Bengaluru or London"
-                        className={styles.textInput}
-                      />
-                    )}
-                  </FormField>
-                </div>
-
-                {/* Number of Participants */}
-                <ParticipantStepper
-                  value={formData.participants}
-                  onChange={(val) => handleFieldChange('participants', val)}
-                  horizontal
-                />
-
-                {/* Optional Message / Questions */}
-                <FormField
-                  id={`${idPrefix}-message`}
-                  label="Message or Questions"
-                  optional
-                >
-                  {(fieldProps) => (
-                    <textarea
-                      {...fieldProps}
-                      name="message"
-                      rows={isModal ? 1 : 2}
-                      value={formData.message}
-                      onChange={handleInputChange}
-                      placeholder="Any questions about the retreat, schedule, or travel?"
-                      className={styles.textArea}
-                    />
-                  )}
-                </FormField>
-
-                {/* Required Contact Consent (Client-Side Enforced Only) */}
-                <div className={styles.consentWrapper}>
-                  <label
-                    htmlFor={consentId}
-                    className={`${styles.consentLabel} ${
-                      consentChecked ? styles.consentChecked : ''
-                    } ${
-                      validationErrors.consent ? styles.consentError : ''
-                    }`}
-                  >
-                    <input
-                      ref={consentRef}
-                      type="checkbox"
-                      id={consentId}
-                      checked={consentChecked}
-                      onChange={(e) => {
-                        const next = e.target.checked
-                        setConsentChecked(next)
-                        if (next) clearFieldError('consent')
-                      }}
-                      aria-required="true"
-                      aria-invalid={
-                        validationErrors.consent ? 'true' : 'false'
-                      }
-                      aria-describedby={
-                        validationErrors.consent ? consentErrorId : undefined
-                      }
-                      className={styles.consentNativeCheckbox}
-                    />
-                    <span className={styles.consentBox} aria-hidden="true">
-                      {consentChecked && (
-                        <svg
-                          width="13"
-                          height="13"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="3"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <polyline points="20 6 9 17 4 12" />
-                        </svg>
-                      )}
-                    </span>
-                    <span className={styles.consentText}>
-                      I agree to be contacted about this{' '}
-                      <span className={styles.consentNoWrap}>
-                        enquiry.
-                        <span className={styles.reqMark} aria-hidden="true">
-                          {' '}
-                          *
-                        </span>
-                      </span>
-                    </span>
-                  </label>
-
-                  {validationErrors.consent && (
-                    <span
-                      id={consentErrorId}
-                      className={styles.errorMessage}
-                      role="alert"
-                    >
-                      {validationErrors.consent}
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              {/* Submit Action + Privacy Note */}
-              <div className={styles.stepActions}>
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className={styles.primarySubmitBtn}
-                >
-                  {submitting ? (
-                    <>
-                      <span
-                        className={styles.spinnerInline}
-                        aria-hidden="true"
-                      />
-                      <span>Sending…</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Send my enquiry</span>
-                      <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className={styles.arrowGold}
-                        aria-hidden="true"
-                      >
-                        <line x1="5" y1="12" x2="19" y2="12" />
-                        <polyline points="12 5 19 12 12 19" />
-                      </svg>
-                    </>
-                  )}
-                </button>
-
-                {isModal ? (
-                  <div className={styles.modalUtilityRow}>
-                    <p className={styles.modalPrivacyText}>
-                      Your details are used only to reply.
-                    </p>
-                    {directWhatsAppHref ? (
-                      <a
-                        href={directWhatsAppHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={styles.modalDirectLink}
-                        onClick={() => track('enquiry_modal_whatsapp_click')}
-                      >
-                        <WhatsAppIcon size={15} />
-                        <span>Prefer WhatsApp? Message directly</span>
-                      </a>
-                    ) : directEmailHref ? (
-                      <a
-                        href={directEmailHref}
-                        className={styles.modalDirectLink}
-                        onClick={() => track('enquiry_modal_email_click')}
-                      >
-                        <span>Email {site.email} directly</span>
-                      </a>
-                    ) : null}
-                  </div>
-                ) : (
-                  <p className={styles.privacyNote}>
-                    Your details are used only to reply to your enquiry. We never share them.
-                  </p>
-                )}
-              </div>
-            </form>
+        {isModal ? (
+          <div className={styles.modalUtilityRow}>
+            <p className={styles.modalPrivacyText}>
+              Your details are used only to reply.
+            </p>
+            {directWhatsAppHref ? (
+              <a
+                href={directWhatsAppHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.modalDirectLink}
+                onClick={() => track('enquiry_modal_whatsapp_click')}
+              >
+                <WhatsAppIcon size={15} />
+                <span>Prefer WhatsApp? Message directly</span>
+              </a>
+            ) : directEmailHref ? (
+              <a
+                href={directEmailHref}
+                className={styles.modalDirectLink}
+                onClick={() => track('enquiry_modal_email_click')}
+              >
+                <span>Email {site.email} directly</span>
+              </a>
+            ) : null}
+          </div>
+        ) : (
+          <p className={styles.privacyNote}>
+            Your details are used only to reply to your enquiry. We never share them.
+          </p>
+        )}
+      </div>
+    </form>
   )
 
   if (isModal) {

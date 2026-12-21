@@ -3,12 +3,12 @@
  * Compatible with Vercel Serverless Functions, Netlify Functions, and Node HTTP servers.
  *
  * Supported Email Transports:
- * 1. Gmail SMTP (Recommended): Set GMAIL_APP_PASSWORD and GMAIL_USER (defaults to info.koovalam@gmail.com).
+ * 1. Gmail SMTP (Recommended): Set GMAIL_APP_PASSWORD and GMAIL_USER (defaults to hello@koovalam.com).
  * 2. Resend API: Set EMAIL_API_KEY (re_...).
  *
  * Environment variables:
- * - CLIENT_ENQUIRY_EMAIL: Recipient email address (defaults to info.koovalam@gmail.com).
- * - GMAIL_USER: Gmail account username (defaults to info.koovalam@gmail.com).
+ * - CLIENT_ENQUIRY_EMAIL: Recipient email address (defaults to hello@koovalam.com).
+ * - GMAIL_USER: Gmail account username (defaults to hello@koovalam.com).
  * - GMAIL_APP_PASSWORD / SMTP_PASS: 16-character Google App Password.
  * - EMAIL_API_KEY: Resend API key (optional alternative).
  */
@@ -29,7 +29,7 @@ function readEnvVar(key, fallback = '') {
         if (val && !val.includes('your_16_digit')) return val
       }
     }
-  } catch {}
+  } catch { }
   return process.env[key] || fallback
 }
 
@@ -161,7 +161,7 @@ export async function processEnquiry(data, clientIp = '') {
 
   // 5. Environment configuration (reads from .env or process.env)
   const recipientEmail =
-    readEnvVar('CLIENT_ENQUIRY_EMAIL', 'info.koovalam@gmail.com')
+    readEnvVar('CLIENT_ENQUIRY_EMAIL', 'hello@koovalam.com')
 
   const gmailUser =
     (readEnvVar('GMAIL_USER') || readEnvVar('SMTP_USER') || recipientEmail).trim()
@@ -170,7 +170,7 @@ export async function processEnquiry(data, clientIp = '') {
     readEnvVar('GMAIL_APP_PASSWORD') ||
     readEnvVar('SMTP_PASS') ||
     ''
-  ).replace(/\s+/g, '')
+  ).replace(/[\s-]+/g, '')
 
   const emailFrom =
     readEnvVar('EMAIL_FROM') ||
@@ -238,38 +238,35 @@ export async function processEnquiry(data, clientIp = '') {
           <td class="label">City / Country of Origin</td>
           <td class="value">${escapeHtml(origin || 'Not specified')}</td>
         </tr>
-        ${
-          pickup
-            ? `<tr>
+        ${pickup
+      ? `<tr>
           <td class="label">Pickup Preference</td>
           <td class="value">${escapeHtml(pickup)}</td>
         </tr>`
-            : ''
-        }
-        ${
-          accommodation
-            ? `<tr>
+      : ''
+    }
+        ${accommodation
+      ? `<tr>
           <td class="label">Accommodation Preference</td>
           <td class="value">${escapeHtml(accommodation)}</td>
         </tr>`
-            : ''
-        }
+      : ''
+    }
         <tr>
           <td class="label">Submission Timestamp</td>
           <td class="value">${escapeHtml(timestampFormatted)} (IST)<br><small style="color: #888;">${escapeHtml(timestampIso)}</small></td>
         </tr>
       </table>
 
-      ${
-        message
-          ? `
+      ${message
+      ? `
         <div style="margin-top: 16px;">
           <strong style="display: block; margin-bottom: 8px; font-size: 14px; color: #5C5449;">Guest Message / Questions:</strong>
           <div class="message-box">${escapeHtml(message).replace(/\n/g, '<br>')}</div>
         </div>
       `
-          : ''
-      }
+      : ''
+    }
     </div>
     <div class="footer">
       This notification was automatically dispatched from the Koovalam retreat website enquiry system.
@@ -425,7 +422,7 @@ export async function processEnquiry(data, clientIp = '') {
           'Thank you for your enquiry! Your details have been sent successfully. Our team will contact you shortly.',
         mock: true,
         devNotice:
-          'Enquiry accepted in local preview mode. Add GMAIL_APP_PASSWORD to .env to deliver real emails via info.koovalam@gmail.com.',
+          'Enquiry accepted in local preview mode. Add GMAIL_APP_PASSWORD to .env to deliver real emails via hello@koovalam.com.',
       },
     }
   }

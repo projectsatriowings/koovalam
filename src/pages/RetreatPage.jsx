@@ -5,6 +5,7 @@ import DayOneTrailSection from '../components/retreat/DayOneTrailSection.jsx'
 import DayTwoSunArcSection from '../components/retreat/DayTwoSunArcSection.jsx'
 import DayThreeTimelineSection from '../components/retreat/DayThreeTimelineSection.jsx'
 import DayFourFarewellSection from '../components/retreat/DayFourFarewellSection.jsx'
+import UpcomingSessionsSection from '../components/retreat/UpcomingSessionsSection.jsx'
 import AboutFooter from '../components/AboutFooter.jsx'
 import EnquiryModal from '../components/form/EnquiryModal.jsx'
 import SleepProgramPopup from '../components/SleepProgramPopup.jsx'
@@ -64,6 +65,7 @@ export default function RetreatPage() {
         <DayTwoSunArcSection />
         <DayThreeTimelineSection />
         <DayFourFarewellSection />
+        <UpcomingSessionsSection />
       </main>
 
       <AboutFooter onOpenEnquiry={openEnquiryModal} />
