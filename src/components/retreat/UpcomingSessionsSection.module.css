@@ -245,14 +245,28 @@
   }
 
   .cardBase {
-    min-height: 260px;
-    padding: 32px 28px;
-    border-radius: 36px 36px 36px 80px;
+    min-height: 240px;
+    padding: 30px 24px;
+    border-radius: 32px 32px 32px 72px;
   }
 
   .bottomRow {
     flex-direction: column;
     text-align: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .cardBase {
+    min-height: 210px;
+    padding: 26px 20px;
+    border-radius: 26px 26px 26px 54px;
+  }
+
+  .enquireBtn,
+  .notifyBtn {
+    width: 100%;
+    min-height: 46px;
   }
 }
 

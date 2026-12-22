@@ -67,11 +67,11 @@ export default function StickyCta() {
       <div className="travel-sticky-wrap">
         <div className="travel-sticky-info">
           <div className="sticky-price-row">
-            <span style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.75)', marginRight: '3px' }}>Early Bird</span>
+            <span className="sticky-early-label">Early Bird</span>
             <strong className="sticky-price">₹12,999</strong>
             <span className="sticky-unit">/ person</span>
           </div>
-          <span className="sticky-dates-tag">Wayanad · Jan 22–25, 2027 · Until 31 Dec</span>
+          <span className="sticky-dates-tag">Wayanad · Jan 22–25, 2027</span>
         </div>
 
         <a

@@ -680,10 +680,21 @@
 
 /* ── Mobile Responsive ── */
 @media (max-width: 768px) {
+  .wellnessNavWrap :global(.header-transparent) {
+    background: rgba(247, 244, 236, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(161, 132, 77, 0.18);
+  }
+
+  .wellnessNavWrap :global(.header-transparent .menu-btn) {
+    border-color: transparent;
+  }
+
   .hero {
     min-height: auto;
     align-items: flex-end;
-    padding: calc(var(--header-h, 84px) + clamp(160px, 42vw, 240px)) 0 40px;
+    padding: calc(var(--header-h, 84px) + clamp(160px, 42vw, 230px)) 0 40px;
   }
 
   .heroImage {
@@ -694,11 +705,15 @@
     background: linear-gradient(
       180deg,
       rgba(247, 244, 236, 0) 0%,
-      rgba(247, 244, 236, 0.12) 26%,
-      rgba(247, 244, 236, 0.88) 46%,
-      rgba(247, 244, 236, 0.97) 60%,
-      var(--warm-ivory) 76%
+      rgba(247, 244, 236, 0.18) 20%,
+      rgba(247, 244, 236, 0.9) 38%,
+      rgba(247, 244, 236, 0.98) 54%,
+      var(--warm-ivory) 72%
     );
+  }
+
+  .heroLabel {
+    color: #82652E;
   }
 
   .heroContent {

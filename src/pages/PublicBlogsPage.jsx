@@ -97,7 +97,7 @@ export default function PublicBlogsPage() {
               ))}
             </div>
 
-            <div style={{ position: 'relative' }}>
+            <div style={{ position: 'relative', flex: '1 1 220px', maxWidth: '320px' }}>
               <Search
                 size={15}
                 style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#595E57' }}
@@ -116,7 +116,8 @@ export default function PublicBlogsPage() {
                   border: '1px solid rgba(24, 61, 50, 0.2)',
                   background: '#FFFFFF',
                   fontSize: '0.88rem',
-                  minWidth: '220px',
+                  width: '100%',
+                  boxSizing: 'border-box',
                 }}
               />
             </div>
@@ -183,7 +184,7 @@ export default function PublicBlogsPage() {
             <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', marginTop: '40px' }}>
               <button
                 type="button"
-                className="btn-outline-editorial"
+                className="btn btn-secondary btn-sm"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => p - 1)}
               >
@@ -191,7 +192,7 @@ export default function PublicBlogsPage() {
               </button>
               <button
                 type="button"
-                className="btn-outline-editorial"
+                className="btn btn-secondary btn-sm"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => p + 1)}
               >

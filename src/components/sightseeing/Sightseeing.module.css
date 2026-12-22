@@ -703,6 +703,22 @@
 }
 
 @media (max-width: 600px) {
+  .sunriseTimeBadge {
+    top: 12px;
+    left: 12px;
+    padding: 5px 10px;
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+    max-width: calc(100% - 76px);
+  }
+
+  .sunriseIndexBadge {
+    top: 12px;
+    right: 12px;
+    padding: 5px 10px;
+    font-size: 0.78rem;
+  }
+
   .sightseeingTile {
     aspect-ratio: 1 / 1;
     min-height: 340px;

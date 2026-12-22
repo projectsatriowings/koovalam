@@ -206,6 +206,28 @@ export default function DayOneTrailSection() {
         <p className={styles.scrollHint} aria-hidden="true">
           Swipe or scroll sideways →
         </p>
+
+        {/* Mobile Vertical Trail */}
+        <div className={styles.mobileTrail}>
+          <ol className={styles.mobileTrailList}>
+            {STOPS.map((stop, idx) => (
+              <li key={idx} className={styles.mobileTrailItem}>
+                <div className={styles.mobileMarkerCol} aria-hidden="true">
+                  <span className={styles.mobileBud}>
+                    <span
+                      className={styles.budPulse}
+                      style={{ animationDelay: stop.delay }}
+                    />
+                  </span>
+                </div>
+                <div className={styles.mobileStopBody}>
+                  <span className={styles.stopTime}>{stop.time}</span>
+                  <h3 className={styles.mobileStopTitle}>{stop.title}</h3>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   )
