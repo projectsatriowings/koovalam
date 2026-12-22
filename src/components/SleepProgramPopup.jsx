@@ -31,12 +31,30 @@ function isInitialLoadOrReload() {
   return true
 }
 
+const POPUP_DELAY_MS = 5000
+
 export default function SleepProgramPopup() {
-  const [open, setOpen] = useState(() => isPromoActiveNow() && isInitialLoadOrReload())
+  const [open, setOpen] = useState(false)
   const closeBtnRef = useRef(null)
 
   const dismiss = useCallback(() => {
     setOpen(false)
+  }, [])
+
+  useEffect(() => {
+    if (!isPromoActiveNow() || !isInitialLoadOrReload()) {
+      return undefined
+    }
+
+    const timer = window.setTimeout(() => {
+      if (isPromoActiveNow()) {
+        setOpen(true)
+      }
+    }, POPUP_DELAY_MS)
+
+    return () => {
+      window.clearTimeout(timer)
+    }
   }, [])
 
   useEffect(() => {
