@@ -9,8 +9,8 @@ export const site = {
   // Verified organiser WhatsApp & contact email
   email: 'hello@koovalam.com',
   // Real WhatsApp number (country code, digits only, no "+" or spaces) for wa.me links
-  whatsappNumber: '917358400296',
-  whatsappDisplay: '+91 73584 00296',
+  whatsappNumber: '919496782296',
+  whatsappDisplay: '+91 9496782296',
   whatsappMessage:
     'Hi Team, I would like to enquire about the Koovalam January Wellness Retreat (22–25 January 2027 at Oxyfarm Resorts, Wayanad, Kerala) and the Early Bird Offer. Could you please share room availability for Single / Double Occupancy and next steps?',
   // Functional backend email enquiry endpoint (served by api/enquire.js and dev middleware)
