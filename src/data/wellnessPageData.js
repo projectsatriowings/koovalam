@@ -3,6 +3,7 @@ export const wellnessNavItems = [
   { href: '/about', id: 'about', label: 'About' },
   { href: '/wellness', id: 'wellness', label: 'Wellness' },
   { href: '/retreat', id: 'retreat', label: 'Retreat' },
+  { href: '/blogs', id: 'blogs', label: 'Blogs' },
   { href: '/contact', id: 'contact', label: 'Contact' },
 ]
 

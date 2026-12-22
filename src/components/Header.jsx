@@ -22,13 +22,14 @@ export default function Header({
   const closeBtnRef = useRef(null)
   const prevOpenRef = useRef(open)
 
-  // Primary multipage & section navigation: Home, About, Wellness, Retreat, Contact
+  // Primary multipage & section navigation: Home, About, Wellness, Retreat, Blogs, Contact
   const prefix = isHome ? '' : '/'
   const links = navItems || [
     { href: '/', id: 'home', label: 'Home' },
     { href: '/about', id: 'about', label: 'About' },
     { href: '/wellness', id: 'wellness', label: 'Wellness' },
     { href: '/retreat', id: 'retreat', label: 'Retreat' },
+    { href: '/blogs', id: 'blogs', label: 'Blogs' },
     { href: '/contact', id: 'contact', label: 'Contact' },
   ]
 
