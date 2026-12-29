@@ -118,7 +118,7 @@ export default function Footer() {
                 <strong>Dining:</strong> Wholesome vegetarian meals planned
               </li>
               <li>
-                <strong>Early Bird (Until 31 Dec):</strong> Double ₹12,999 (Reg. ₹14,499) · Single ₹15,499 (Reg. ₹17,399)
+                <strong>Investment:</strong> Double ₹14,499 · Single ₹17,399
               </li>
             </ul>
           </div>

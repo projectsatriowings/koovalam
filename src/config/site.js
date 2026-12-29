@@ -12,7 +12,7 @@ export const site = {
   whatsappNumber: '919496782296',
   whatsappDisplay: '+91 9496782296',
   whatsappMessage:
-    'Hi Team, I would like to enquire about the Koovalam January Wellness Retreat (22–25 January 2027 at Oxyfarm Resorts, Wayanad, Kerala) and the Early Bird Offer. Could you please share room availability for Single / Double Occupancy and next steps?',
+    'Hi Team, I would like to enquire about the Koovalam January Wellness Retreat (22–25 January 2027 at Oxyfarm Resorts, Wayanad, Kerala). Could you please share room availability for Single / Double Occupancy and next steps?',
   // Functional backend email enquiry endpoint (served by api/enquire.js and dev middleware)
   formEndpoint: '/api/enquire',
   retreat: {
@@ -38,7 +38,7 @@ export const site = {
     priceSingleRegular: '₹17,399',
     earlyBirdDeadline: '31 December 2026',
     earlyBirdLimit: 'First 5 confirmed bookings',
-    priceNote: 'Early Bird (until 31 Dec 2026): Double ₹12,999 (Reg. ₹14,499) · Single ₹15,499 (Reg. ₹17,399) per person',
+    priceNote: 'Double ₹14,499 · Single ₹17,399 per person',
     accommodation: 'Single & Twin-Sharing Accommodation at Oxyfarm Resorts (Private or 2 guests/room)',
     food: 'Vegetarian meals are part of the planned retreat experience. Final meal arrangements will be confirmed by the organiser.',
     pickup: 'Requested pickup point: Kuttipuram Railway Station (Transport inclusion pending confirmation)',
