@@ -150,13 +150,13 @@ export default function Hero({ onOpenEnquiry }) {
             </div>
 
             <div className="trip-strip-item trip-strip-price-item">
-              <span className="trip-strip-label">Early Bird Offer (Until 31 Dec)</span>
+              <span className="trip-strip-label">Retreat Investment</span>
               <div className="trip-strip-price-row">
                 <span style={{ fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'rgba(255,255,255,0.7)', marginRight: '3px' }}>From</span>
                 <strong className="trip-strip-price">{site.retreat.price}</strong>
                 <span className="trip-strip-unit">/ person</span>
               </div>
-              <span className="trip-strip-sub">Double ₹12,999 (Reg. ₹14,499) · Single ₹15,499 (Reg. ₹17,399)</span>
+              <span className="trip-strip-sub">Double ₹14,499 · Single ₹17,399</span>
             </div>
           </div>
         </div>

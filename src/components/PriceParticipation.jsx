@@ -121,17 +121,8 @@ export default function PriceParticipation() {
                   <div className="pp-vsep" aria-hidden="true" />
 
                   <div className="pp-price-col">
-                    <span className="pp-badge pp-badge-early">
-                      Early Bird (until 31 Dec 2026)
-                    </span>
-                    <span className="pp-amount">₹12,999</span>
-                  </div>
-
-                  <div className="pp-vsep" aria-hidden="true" />
-
-                  <div className="pp-price-col">
                     <span className="pp-badge pp-badge-reg">
-                      From 1 Jan 2027
+                      All-Inclusive
                     </span>
                     <span className="pp-amount pp-amount-reg">₹14,499</span>
                   </div>
@@ -169,17 +160,8 @@ export default function PriceParticipation() {
                   <div className="pp-vsep" aria-hidden="true" />
 
                   <div className="pp-price-col">
-                    <span className="pp-badge pp-badge-early">
-                      Early Bird (until 31 Dec 2026)
-                    </span>
-                    <span className="pp-amount">₹15,499</span>
-                  </div>
-
-                  <div className="pp-vsep" aria-hidden="true" />
-
-                  <div className="pp-price-col">
                     <span className="pp-badge pp-badge-reg">
-                      From 1 Jan 2027
+                      All-Inclusive
                     </span>
                     <span className="pp-amount pp-amount-reg">₹17,399</span>
                   </div>

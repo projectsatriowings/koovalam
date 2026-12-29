@@ -282,7 +282,7 @@ export default function EnquiryCard({
             Send a Retreat Enquiry
           </h3>
           <p className={styles.stepSubtitle}>
-            Share your details below — our organiser replies personally with room availability for 22–25 January 2027 &amp; Early Bird Offer details.
+            Share your details below — our organiser replies personally with room availability for 22–25 January 2027.
           </p>
         </>
       )}

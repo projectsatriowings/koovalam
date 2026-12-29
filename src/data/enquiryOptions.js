@@ -49,14 +49,14 @@ export const PICKUP_OPTIONS = [
 
 export const ACCOMMODATION_OPTIONS = [
   {
-    value: 'Double Sharing (Early Bird ₹12,999 / Reg. ₹14,499 per person)',
+    value: 'Double Sharing (₹14,499 per person)',
     title: 'Double Sharing (Twin Sharing)',
-    description: 'Early Bird ₹12,999 (Reg. ₹14,499) per person — two guests sharing room',
+    description: '₹14,499 per person — two guests sharing room',
   },
   {
-    value: 'Single Occupancy (Early Bird ₹15,499 / Reg. ₹17,399 per person)',
+    value: 'Single Occupancy (₹17,399 per person)',
     title: 'Single Occupancy (Private Room)',
-    description: 'Early Bird ₹15,499 (Reg. ₹17,399) per person — dedicated private room for one guest',
+    description: '₹17,399 per person — dedicated private room for one guest',
   },
   {
     value: 'Need Guidance / Flexible',

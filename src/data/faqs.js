@@ -33,7 +33,7 @@ export const faqCategories = [
     questions: [
       {
         q: 'What accommodation is provided?',
-        a: 'Three nights of quiet nature cottage accommodation at Oxyfarm Resorts, Wayanad are included. Both Double Sharing (Early Bird ₹12,999 / Regular ₹14,499 per person) and Single Occupancy (Early Bird ₹15,499 / Regular ₹17,399 per person) are available.',
+        a: 'Three nights of quiet nature cottage accommodation at Oxyfarm Resorts, Wayanad are included. Both Double Sharing (₹14,499 per person) and Single Occupancy (₹17,399 per person) are available.',
       },
       {
         q: 'Are meals vegetarian?',
@@ -109,11 +109,11 @@ export const faqCategories = [
     questions: [
       {
         q: 'What are the confirmed retreat dates?',
-        a: 'The retreat is confirmed for 22–25 January 2027 (4 days / 3 nights). Early Bird pricing is valid until 31 December 2026 for the first 5 confirmed bookings.',
+        a: 'The retreat is confirmed for 22–25 January 2027 (4 days / 3 nights).',
       },
       {
         q: 'What is the retreat investment and what is included?',
-        a: 'With the Early Bird Offer (valid until 31 December 2026 for the first 5 confirmed bookings), Double Sharing is ₹12,999 per person (Regular ₹14,499) and Single Occupancy is ₹15,499 per person (Regular ₹17,399). Regular pricing applies from 1 January 2027 onwards. This covers 3 nights accommodation in Wayanad, all scheduled vegetarian meals, guided yoga, meditation, breathwork, excursions, and take-home materials.',
+        a: 'Double Sharing is ₹14,499 per person and Single Occupancy is ₹17,399 per person. This covers 3 nights accommodation in Wayanad, all scheduled vegetarian meals, guided yoga, meditation, breathwork, excursions, and take-home materials.',
       },
       {
         q: 'How does the reservation process work?',

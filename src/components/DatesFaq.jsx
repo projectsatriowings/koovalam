@@ -77,15 +77,15 @@ export function DatesCard() {
             {/* Pillar 03: Pricing */}
             <div className="dates-status-pillar-card">
               <div className="pillar-header">
-                <span className="pillar-eyebrow">EARLY BIRD OFFER</span>
-                <span className="pillar-badge badge-confirmed">Until 31 Dec 2026</span>
+                <span className="pillar-eyebrow">RETREAT INVESTMENT</span>
+                <span className="pillar-badge badge-confirmed">All-Inclusive</span>
               </div>
-              <h3 className="pillar-title">Early Bird — Double ₹12,999 · Single ₹15,499</h3>
+              <h3 className="pillar-title">Double ₹14,499 · Single ₹17,399</h3>
               <p className="pillar-text">
-                Special early bird pricing for the first 5 confirmed bookings until 31 December 2026 (Regular: Double ₹14,499 · Single ₹17,399 from 1 Jan 2027).
+                All-inclusive 3-night retreat pricing per person (accommodation, vegetarian meals, yoga, meditation &amp; excursions).
               </p>
               <div className="pillar-footer">
-                <span className="pillar-status-note">Book before 31 Dec 2026 &amp; Save</span>
+                <span className="pillar-status-note">22–25 Jan 2027 · Wayanad</span>
               </div>
             </div>
           </div>
@@ -113,7 +113,7 @@ export function DatesCard() {
               </div>
               <div className="spec-item">
                 <span className="spec-label">Investment</span>
-                <span className="spec-value">Early Bird (until 31 Dec): Double ₹12,999 · Single ₹15,499 (Reg. ₹14,499 / ₹17,399)</span>
+                <span className="spec-value">Double ₹14,499 · Single ₹17,399 (All-Inclusive)</span>
               </div>
               <div className="spec-item">
                 <span className="spec-label">Check-In</span>

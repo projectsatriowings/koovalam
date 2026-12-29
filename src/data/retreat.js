@@ -548,21 +548,21 @@ export const stayFoodTravel = {
 
 // 4. Investment & Participation
 export const investment = {
-  price: '₹12,999',
-  doublePrice: '₹12,999',
+  price: '₹14,499',
+  doublePrice: '₹14,499',
   doubleRegularPrice: '₹14,499',
-  singlePrice: '₹15,499',
+  singlePrice: '₹17,399',
   singleRegularPrice: '₹17,399',
   unit: 'per person',
-  statusTag: 'Early Bird Offer · Valid Until 31 Dec 2026',
-  earlyBirdNote: 'Special early bird pricing for the first 5 confirmed bookings. Regular rates (Double ₹14,499 · Single ₹17,399) apply from 1 Jan 2027.',
+  statusTag: 'All-Inclusive · 22–25 Jan 2027',
+  earlyBirdNote: 'All-inclusive retreat pricing: Double ₹14,499 · Single ₹17,399 per person.',
   clarityNote:
-    'Early Bird Offer (valid until 31 December 2026 for the first 5 confirmed bookings): Double Sharing ₹12,999 (Regular ₹14,499) · Single Occupancy ₹15,499 (Regular ₹17,399) per person.',
+    'Double Sharing ₹14,499 · Single Occupancy ₹17,399 per person.',
   tiers: [
     {
       name: 'Double Occupancy',
       tag: 'Twin-Sharing',
-      price: '₹12,999',
+      price: '₹14,499',
       regularPrice: '₹14,499',
       unit: 'per person',
       desc: 'Two guests sharing a spacious room with twin beds',
@@ -570,7 +570,7 @@ export const investment = {
     {
       name: 'Single Occupancy',
       tag: 'Private Room',
-      price: '₹15,499',
+      price: '₹17,399',
       regularPrice: '₹17,399',
       unit: 'per person',
       desc: 'Dedicated private room for one guest',
@@ -607,7 +607,7 @@ export const compactFaqs = [
   },
   {
     q: 'What are the stay and meal arrangements?',
-    a: 'Accommodation is provided at Oxyfarm Resorts, Wayanad in both Double Sharing (Early Bird ₹12,999 / Regular ₹14,499 per person) and Single Occupancy (Early Bird ₹15,499 / Regular ₹17,399 per person) for 3 nights. Early Bird pricing is valid until 31 December 2026 for the first 5 confirmed bookings.',
+    a: 'Accommodation is provided at Oxyfarm Resorts, Wayanad in both Double Sharing (₹14,499 per person) and Single Occupancy (₹17,399 per person) for 3 nights.',
   },
   {
     q: 'Are the temple visits and cultural performances included?',
